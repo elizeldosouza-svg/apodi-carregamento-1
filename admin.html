@@ -67,6 +67,44 @@ body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;min-hei
 .fix-btn-confirm{padding:9px 18px;border:none;border-radius:8px;background:var(--gr);color:#00170d;font-size:12px;font-weight:800;cursor:pointer}
 .fix-btn-confirm:disabled{opacity:.4;cursor:not-allowed}
 .fix-btn-cancel{padding:9px 18px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:var(--t2);font-size:12px;font-weight:700;cursor:pointer}
+/* ═══ Marcar Unidade no histórico (prefixo mu-) ═══ */
+.mu-box{max-width:720px;max-height:90vh;overflow-y:auto}
+.mu-box h3{color:var(--pu)}
+.mu-box code{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--tx);background:var(--bg3);padding:1px 5px;border-radius:4px}
+.mu-passo{border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--bg3)}
+.mu-passo.ok{border-color:rgba(0,232,150,.35)}
+.mu-passo.bloq{border-color:rgba(255,68,102,.4)}
+.mu-passo.off{opacity:.4;pointer-events:none}
+.mu-ph{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mu-pn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 12px 'Rajdhani',sans-serif;background:var(--bg4);color:var(--t2);flex:none}
+.mu-passo.ok .mu-pn{background:var(--gr);color:#00170d}
+.mu-passo.bloq .mu-pn{background:var(--rd);color:#fff}
+.mu-pt{font-size:13px;font-weight:700}
+.mu-ps{font-size:12px;color:var(--t2);line-height:1.6}
+.mu-ps strong{color:var(--tx)}
+.mu-btn{padding:9px 16px;border:none;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif}
+.mu-btn-bl{background:var(--bl);color:#001a22}
+.mu-btn-pu{background:var(--pu);color:#160b33}
+.mu-btn-pu:disabled{opacity:.35;cursor:not-allowed}
+.mu-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.mu-table th{font-size:9.5px;color:#b0c8e8;text-transform:uppercase;letter-spacing:.4px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--b2);background:#0d1f35;position:static;cursor:default}
+.mu-table th:first-child,.mu-table td:first-child{text-align:left}
+.mu-table td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap;font-size:12px}
+.mu-table td small{display:block;color:var(--t3);font-size:10.5px}
+.mu-table td.mk{color:var(--pu);font-weight:800}
+.mu-table td.zero{color:var(--t3)}
+.mu-table tfoot td{font-weight:800;border-bottom:none}
+.mu-conf{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.mu-conf input{background:var(--bg);border:2px solid var(--bd);border-radius:8px;color:var(--tx);padding:9px 12px;font:700 15px 'JetBrains Mono',monospace;letter-spacing:2px;width:170px;text-transform:uppercase;outline:none}
+.mu-conf input:focus{border-color:var(--pu)}
+.mu-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin:4px 0 10px}
+.mu-bar i{display:block;height:100%;width:0;background:var(--pu);border-radius:4px;transition:width .2s}
+.mu-bl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--t2)}
+.mu-res{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:800;color:var(--gr);line-height:1.1}
+.mu-res.er{color:var(--rd)}
+.mu-nota{font-size:11.5px;color:var(--t3);line-height:1.6;margin-top:6px}
+.mu-inv{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ye);max-height:120px;overflow-y:auto;margin-top:8px}
+.mu-acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .mrel-overlay.show{display:flex}
 .mrel-box{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);width:100%;max-width:1500px;margin:auto;overflow:hidden}
 .mrel-head{padding:14px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -230,6 +268,13 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
 .senha-info{font-size:11px;color:var(--t3);background:var(--bg3);border:1px dashed var(--bd);border-radius:var(--rs);padding:9px 12px}
 .senha-info b{color:var(--tx)}
 .tela-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.un-chk[data-unidade=quixere].checked{border-color:#00d4ff;background:rgba(0,212,255,.08)}
+.un-chk[data-unidade=quixere] input{accent-color:#00d4ff}
+.un-chk[data-unidade=pecem].checked{border-color:#a78bfa;background:rgba(167,139,250,.1)}
+.un-chk[data-unidade=pecem] input{accent-color:#a78bfa}
+.uchip{font-size:8.5px;font-weight:800;padding:2px 8px;border-radius:10px;white-space:nowrap;border:1px solid}
+.uchip-quixere{color:#00d4ff;border-color:rgba(0,212,255,.45);background:rgba(0,212,255,.12)}
+.uchip-pecem{color:#a78bfa;border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.14)}
 .tchip{font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(0,212,255,.1);color:var(--bl);border:1px solid rgba(0,212,255,.25);white-space:nowrap}
 .op-list-toolbar{display:flex;gap:10px;padding:12px 18px;border-bottom:1px solid var(--bd);align-items:center}
 .op-search{flex:1;background:var(--bg3);border:1px solid var(--b2);border-radius:var(--rs);color:var(--tx);padding:8px 12px;font-size:12px;outline:none}
@@ -506,6 +551,7 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
     <button class="nav-btn" onclick="abrirConfigParadas()" style="cursor:pointer">⚙️ Config. Paradas</button>
     <button class="nav-btn" onclick="abrirParadas()" style="cursor:pointer;border-color:var(--tm);color:var(--tm)">⚠️ Paradas</button>
     <button class="nav-btn" onclick="abrirBackup()" style="cursor:pointer;border-color:var(--bl);color:var(--bl)">💾 Backup</button>
+    <button class="nav-btn" onclick="abrirMarcarUnidade()" style="cursor:pointer;border-color:var(--pu);color:var(--pu)">🏷️ Marcar Unidade</button>
     <button class="sair-btn" onclick="doLogout()">Sair</button>
   </div>
   <div class="wrap">
@@ -713,15 +759,24 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
                 <option value="Reforme Paletes">Reforme Paletes</option>
                 <option value="Ambipar">Ambipar</option>
                 <option value="Sousa Clean">Sousa Clean</option>
+                <option value="Renaux">Renaux</option>
               </select>
               <span class="op-err-msg" id="op-empresa-err">⚠️ Selecione a empresa do operador</span>
             </div>
           </div>
           <div class="op-form-row" style="flex-direction:column;align-items:stretch;gap:8px">
+            <span class="telas-label">Unidades com acesso (marque uma ou as duas)</span>
+            <div class="telas-grid" id="op-unidades-grid">
+              <label class="tela-chk un-chk" data-unidade="quixere"><input type="checkbox" value="quixere"/><div><div class="tname">Quixeré</div><div class="tsub">Fábrica · com Portaria</div></div></label>
+              <label class="tela-chk un-chk" data-unidade="pecem"><input type="checkbox" value="pecem"/><div><div class="tname">Pecém</div><div class="tsub">Fábrica · sem Portaria</div></div></label>
+            </div>
+            <span class="op-err-msg" id="op-unidade-err">⚠️ Marque ao menos uma unidade</span>
+          </div>
+          <div class="op-form-row" style="flex-direction:column;align-items:stretch;gap:8px">
             <span class="telas-label">Telas com acesso (marque uma ou mais)</span>
             <div class="telas-grid" id="op-telas-grid">
               <label class="tela-chk" data-tela="posto1"><input type="checkbox" value="posto1"/><div><div class="tname">Posto 1</div><div class="tsub">Apodi</div></div></label>
-              <label class="tela-chk" data-tela="portaria"><input type="checkbox" value="portaria"/><div><div class="tname">Portaria</div><div class="tsub">Seguro Segurança</div></div></label>
+              <label class="tela-chk" data-tela="portaria"><input type="checkbox" value="portaria"/><div><div class="tname">Portaria</div><div class="tsub">Seguro Segurança · só Quixeré</div></div></label>
               <label class="tela-chk" data-tela="triagem"><input type="checkbox" value="triagem"/><div><div class="tname">Triagem</div><div class="tsub">Reforme Paletes</div></div></label>
               <label class="tela-chk" data-tela="carregamento"><input type="checkbox" value="carregamento"/><div><div class="tname">Carregamento</div><div class="tsub">Ambipar</div></div></label>
               <label class="tela-chk" data-tela="enlonamento"><input type="checkbox" value="enlonamento"/><div><div class="tname">Enlonamento</div><div class="tsub">Sousa Clean</div></div></label>
@@ -749,6 +804,11 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
             <option value="faturamento">Faturamento — Apodi</option>
             <option value="justificativas">Justificativas — Supervisão</option>
           </select>
+          <select class="op-filtro-tela" id="op-filtro-unidade" onchange="renderOperadoresList()">
+            <option value="">— Filtrar por unidade —</option>
+            <option value="quixere">Quixeré</option>
+            <option value="pecem">Pecém</option>
+          </select>
           <select class="op-filtro-tela" id="op-filtro-empresa" onchange="renderOperadoresList()">
             <option value="">— Filtrar por empresa —</option>
             <option value="Apodi">Apodi</option>
@@ -756,6 +816,7 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
             <option value="Reforme Paletes">Reforme Paletes</option>
             <option value="Ambipar">Ambipar</option>
             <option value="Sousa Clean">Sousa Clean</option>
+                <option value="Renaux">Renaux</option>
           </select>
           <span class="op-count" id="op-count">—</span>
         </div>
@@ -1197,6 +1258,33 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
   </div>
 </div>
 
+<!-- MODAL MARCAR UNIDADE NO HISTORICO -->
+<div class="fix-overlay" id="mu-overlay">
+  <div class="fix-box mu-box" role="dialog" aria-labelledby="mu-title">
+    <h3 id="mu-title">🏷️ Marcar unidade no histórico — Quixeré</h3>
+    <p>Grava <code>unidade: "quixere"</code> só nos registros que ainda não têm o campo. Nenhum outro campo é alterado e nada é apagado. Pode ser executado de novo com segurança: o que já tem unidade é ignorado.</p>
+    <div class="mu-passo off" id="mu-p1">
+      <div class="mu-ph"><span class="mu-pn">1</span><span class="mu-pt">Backup completo obrigatório</span></div>
+      <div class="mu-ps" id="mu-p1txt">Verificando...</div>
+    </div>
+    <div class="mu-passo off" id="mu-p2">
+      <div class="mu-ph"><span class="mu-pn">2</span><span class="mu-pt">Diagnóstico por coleção</span></div>
+      <table class="mu-table">
+        <thead><tr><th>Coleção</th><th>Total</th><th>Já com unidade</th><th>A marcar</th><th>Valor inválido</th></tr></thead>
+        <tbody id="mu-tb"><tr><td colspan="5" class="zero">Contando registros...</td></tr></tbody>
+        <tfoot id="mu-tf"></tfoot>
+      </table>
+      <div id="mu-inv-wrap"></div>
+      <div class="mu-nota">Valor inválido = campo <code>unidade</code> com texto diferente de quixere/pecem. Esses não são alterados: corrija pelo drawer do registro.</div>
+    </div>
+    <div class="mu-passo off" id="mu-p3">
+      <div class="mu-ph"><span class="mu-pn">3</span><span class="mu-pt" id="mu-p3t">Confirmar e gravar</span></div>
+      <div id="mu-p3body"></div>
+    </div>
+    <div class="mu-acts"><button class="fix-btn-cancel" id="mu-fechar" onclick="fecharMarcarUnidade()">Cancelar</button></div>
+  </div>
+</div>
+
 <!-- MODAL PDF ADMIN -->
 <div class="mrel-overlay" id="mrel-overlay">
   <div class="mrel-box">
@@ -1230,7 +1318,8 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-import{getFirestore,collection,onSnapshot,query,orderBy,where,addDoc,getDocs,updateDoc,deleteDoc,deleteField,doc,getDoc,setDoc,Timestamp,getCountFromServer,limit}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+import{UNIDADES,unidadesDoOperador}from"./unidade.js";
+import{getFirestore,collection,onSnapshot,query,orderBy,where,addDoc,getDocs,updateDoc,deleteDoc,deleteField,doc,getDoc,setDoc,Timestamp,getCountFromServer,limit,writeBatch}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCMacFP0kGkgOTCqdWzf6Y65LN2q4tw28Y",authDomain:"cimento-6163b.firebaseapp.com",projectId:"cimento-6163b",storageBucket:"cimento-6163b.firebasestorage.app",messagingSenderId:"773785464621",appId:"1:773785464621:web:02dc9de04a7e2af231ada4"});
 const db=getFirestore(app);
 const CREDS={user:"administrador",pwd:"admin2026"};
@@ -2998,7 +3087,17 @@ window.abrirNovoOperador=()=>{
     l.classList.remove("checked");
     l.querySelector("input").checked=false;
   });
+  opMarcarUnidades([]);
 };
+// Unidades do operador no formulario (multiunidade)
+function opMarcarUnidades(lista){
+  document.getElementById("op-unidade-err").classList.remove("show");
+  document.querySelectorAll("#op-unidades-grid .un-chk").forEach(l=>{
+    const marcado=lista.includes(l.dataset.unidade);
+    l.classList.toggle("checked",marcado);
+    l.querySelector("input").checked=marcado;
+  });
+}
 window.fecharNovoOperador=()=>{
   document.getElementById("op-form").classList.remove("show");
   EDIT_OPERADOR_ID=null;
@@ -3019,6 +3118,7 @@ window.editarOperador=(id)=>{
   document.getElementById("op-empresa-err").classList.remove("show");
   document.getElementById("op-senha-preview").textContent=o.senha||slugSenha(o.nome||"");
   document.getElementById("op-save-btn").textContent="💾 Atualizar Operador";
+  opMarcarUnidades(unidadesDoOperador(o));
   const telasAtuais=telasDoOperador(o);
   document.querySelectorAll("#op-telas-grid .tela-chk").forEach(l=>{
     const marcado=telasAtuais.includes(l.dataset.tela);
@@ -3041,6 +3141,7 @@ window.salvarNovoOperador=async()=>{
   let usuario=document.getElementById("op-usuario-in").value.trim().toLowerCase();
   const empresa=document.getElementById("op-empresa-in").value;
   const telas=[...document.querySelectorAll("#op-telas-grid .tela-chk input:checked")].map(i=>i.value);
+  const unidades=[...document.querySelectorAll("#op-unidades-grid .un-chk input:checked")].map(i=>i.value);
   const usuarioInEl=document.getElementById("op-usuario-in");
   const usuarioErrEl=document.getElementById("op-usuario-err");
   const empresaInEl=document.getElementById("op-empresa-in");
@@ -3050,7 +3151,9 @@ window.salvarNovoOperador=async()=>{
   if(!nome){alert("Informe o nome do operador.");return;}
   if(!usuario){alert("Informe o usuário de acesso.");return;}
   if(!empresa){empresaInEl.classList.add("err");empresaErrEl.classList.add("show");return;}
+  if(unidades.length===0){document.getElementById("op-unidade-err").classList.add("show");return;}
   if(telas.length===0){alert("Marque ao menos uma tela para o operador.");return;}
+  if(telas.includes("portaria")&&!unidades.includes("quixere")){alert("A tela Portaria só existe em Quixeré. Marque a unidade Quixeré ou desmarque a Portaria.");return;}
   // Valida usuário único no sistema (exceto o próprio registro em edição)
   const duplicados=OPERADORES_CACHE.filter(o=>o.usuario===usuario&&o.id!==EDIT_OPERADOR_ID);
   if(duplicados.length){
@@ -3070,12 +3173,12 @@ window.salvarNovoOperador=async()=>{
   try{
     if(EDIT_OPERADOR_ID){
       await updateDoc(doc(db,"operadores_acesso",EDIT_OPERADOR_ID),{
-        telas,usuario,nome,empresa,tela:deleteField()
+        telas,unidades,usuario,nome,empresa,tela:deleteField()
       });
     }else{
       const senha=slugSenha(nome);
       await addDoc(collection(db,"operadores_acesso"),{
-        telas,usuario,nome,empresa,senha,
+        telas,unidades,usuario,nome,empresa,senha,
         primeiroAcesso:true,ativo:true,criadoEm:Timestamp.fromDate(new Date())
       });
     }
@@ -3109,10 +3212,12 @@ window.renderOperadoresList=function(){
   const termo=(document.getElementById("op-search")?.value||"").trim().toLowerCase();
   const filtroTela=document.getElementById("op-filtro-tela")?.value||"";
   const filtroEmpresa=document.getElementById("op-filtro-empresa")?.value||"";
+  const filtroUnidade=document.getElementById("op-filtro-unidade")?.value||"";
   let lista=OPERADORES_CACHE;
   if(termo)lista=lista.filter(o=>(o.nome||"").toLowerCase().includes(termo)||(o.usuario||"").toLowerCase().includes(termo));
   if(filtroTela)lista=lista.filter(o=>telasDoOperador(o).includes(filtroTela));
   if(filtroEmpresa)lista=lista.filter(o=>o.empresa===filtroEmpresa);
+  if(filtroUnidade)lista=lista.filter(o=>unidadesDoOperador(o).includes(filtroUnidade));
   document.getElementById("op-count").textContent=lista.length+" operador"+(lista.length!==1?"es":"");
   if(lista.length===0){
     wrapEl.innerHTML=`<div class="op-row" style="color:var(--t3)">Nenhum operador encontrado.</div>`;
@@ -3120,12 +3225,13 @@ window.renderOperadoresList=function(){
   }
   wrapEl.innerHTML=lista.map(o=>{
     const statusBadge=o.ativo===false?'<span class="op-badge inativo">Inativo</span>':(o.primeiroAcesso?'<span class="op-badge pend">1º acesso pendente</span>':'<span class="op-badge ok">Ativo</span>');
+    const unChips=unidadesDoOperador(o).map(u=>`<span class="uchip uchip-${u}">📍 ${UNIDADES[u].nome}</span>`).join("");
     const chips=telasDoOperador(o).map(t=>`<span class="tchip">${(TELA_LABEL[t]||t).split(" — ")[0]}</span>`).join("");
     const empresaChip=o.empresa?`<span class="tchip" style="color:var(--pu);border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.08)">🏢 ${o.empresa}</span>`:`<span class="tchip" style="color:var(--rd);border-color:rgba(255,68,102,.3);background:rgba(255,68,102,.08)">sem empresa</span>`;
     return`<div class="op-row">
       <div class="op-nome-col"><b>${o.nome||"—"}</b>
         <div class="op-meta">usuário: ${o.usuario||"—"} ${statusBadge}</div>
-        <div class="tela-chips">${empresaChip}${chips||'<span class="tchip" style="color:var(--rd);border-color:rgba(255,68,102,.3);background:rgba(255,68,102,.08)">sem tela</span>'}</div>
+        <div class="tela-chips">${unChips}${empresaChip}${chips||'<span class="tchip" style="color:var(--rd);border-color:rgba(255,68,102,.3);background:rgba(255,68,102,.08)">sem tela</span>'}</div>
       </div>
       <div class="op-actions">
         <button class="pb" onclick="editarOperador('${o.id}')">✏️ Editar telas</button>
@@ -3933,5 +4039,171 @@ window.bdGerar=async function(dias){
     }
     BK_RODANDO=false;BD_GERANDO=null;BD_SEL=null;bdRender();bdCarregarLog();
   }
+};
+
+// -- Marcar unidade no historico (etapa 2 multiunidade) --
+// Grava unidade:"quixere" somente onde o campo esta ausente. Nao altera outros campos.
+// Exige backup completo (sem periodo, com JSON) registrado em backups_log na ultima 1h.
+const MU_COLS=[
+  {n:"caminhoes_rastreio",d:"caminhões + paradas de sistema"},
+  {n:"caminhoes_excluidos",d:"ACs excluídas"},
+  {n:"chamadas_fila",d:"chamadas da TV"},
+  {n:"justificativas",d:"não comparecimento"}
+];
+const MU_VALIDAS=["quixere","pecem"];
+const MU_JANELA_BK_MS=60*60*1000;
+const MU_LOTE=400;
+let MU_BK=null,MU_DIAG=null,MU_RODANDO=false;
+const muEl=id=>document.getElementById(id);
+const muN=n=>Number(n||0).toLocaleString("pt-BR");
+const muEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function muPasso(id,estado){muEl(id).className="mu-passo"+(estado?" "+estado:"");}
+
+window.abrirMarcarUnidade=async()=>{
+  if(MU_RODANDO){muEl("mu-overlay").classList.add("show");return;}
+  MU_BK=null;MU_DIAG=null;
+  muPasso("mu-p1","");muPasso("mu-p2","off");muPasso("mu-p3","off");
+  muEl("mu-p1txt").textContent="Verificando backup...";
+  muEl("mu-tb").innerHTML='<tr><td colspan="5" class="zero">Contando registros...</td></tr>';
+  muEl("mu-tf").innerHTML="";muEl("mu-inv-wrap").innerHTML="";
+  muEl("mu-p3t").textContent="Confirmar e gravar";muEl("mu-p3body").innerHTML="";
+  muEl("mu-fechar").textContent="Cancelar";
+  muEl("mu-overlay").classList.add("show");
+  await muVerificarBackup();
+  await muDiagnostico();
+  muRenderConfirmacao();
+};
+window.fecharMarcarUnidade=()=>{
+  if(MU_RODANDO){alert("Aguarde a gravação terminar antes de fechar.");return;}
+  muEl("mu-overlay").classList.remove("show");
+};
+window.muIrBackup=()=>{muEl("mu-overlay").classList.remove("show");abrirBackup();};
+
+async function muVerificarBackup(){
+  try{
+    const snap=await getDocs(query(collection(db,"backups_log"),orderBy("geradoEm","desc"),limit(20)));
+    const r=snap.docs.map(d=>d.data()).find(x=>!x.modo&&!x.periodo&&Array.isArray(x.formatos)&&x.formatos.includes("json"));
+    const ts=r&&r.geradoEm&&r.geradoEm.toDate?r.geradoEm.toDate():null;
+    const fmt=d=>d.toLocaleString("pt-BR",{timeZone:"America/Fortaleza",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+    if(ts&&(Date.now()-ts.getTime())<=MU_JANELA_BK_MS){
+      MU_BK={ts,total:r.totalDocs||0};
+      muPasso("mu-p1","ok");
+      muEl("mu-p1txt").innerHTML="✅ Backup completo gerado em <strong>"+fmt(ts)+"</strong> · "+muN(r.totalDocs)+" documentos · registrado em <code>backups_log</code>.";
+    }else{
+      muPasso("mu-p1","bloq");
+      muEl("mu-p1txt").innerHTML="❌ <strong>Nenhum backup completo na última 1 hora.</strong> "+(ts?"Último completo: "+fmt(ts)+". ":"Nenhum backup completo registrado. ")+"Gere um backup completo (sem filtro de período, com JSON) antes de continuar.<div class='mu-conf'><button class='mu-btn mu-btn-bl' onclick='muIrBackup()'>💾 Ir para Backup</button></div>";
+    }
+  }catch(e){
+    console.error("Marcar unidade (backup)",e);
+    muPasso("mu-p1","bloq");
+    muEl("mu-p1txt").textContent="❌ Não foi possível verificar o backup: "+e.message;
+  }
+}
+
+async function muDiagnostico(){
+  try{
+    const res=[];
+    for(const c of MU_COLS){
+      const snap=await getDocs(collection(db,c.n));
+      const marcar=[],inval=[];let jaOk=0;
+      snap.docs.forEach(d=>{
+        const u=d.data().unidade;
+        if(u===undefined||u===null||u==="")marcar.push(d.id);
+        else if(MU_VALIDAS.includes(u))jaOk++;
+        else inval.push({id:d.id,u,placa:d.data().placa||""});
+      });
+      res.push({...c,total:snap.size,jaOk,marcar,inval});
+    }
+    MU_DIAG=res;
+    muRenderDiag(false);
+    muPasso("mu-p2",MU_BK?"ok":"off");
+  }catch(e){
+    console.error("Marcar unidade (diagnostico)",e);
+    muEl("mu-tb").innerHTML='<tr><td colspan="5" style="color:var(--rd)">Erro ao contar: '+muEsc(e.message)+'</td></tr>';
+  }
+}
+
+function muRenderDiag(){
+  if(!MU_DIAG)return;
+  const tot=k=>MU_DIAG.reduce((a,c)=>a+(Array.isArray(c[k])?c[k].length:c[k]),0);
+  muEl("mu-tb").innerHTML=MU_DIAG.map(c=>{
+    const m=c.marcar.length,i=c.inval.length;
+    return "<tr><td>"+c.n+"<small>"+c.d+"</small></td><td>"+muN(c.total)+"</td><td>"+muN(c.jaOk)+"</td><td class='"+(m?"mk":"zero")+"'>"+muN(m)+"</td><td class='"+(i?"":"zero")+"'>"+muN(i)+"</td></tr>";
+  }).join("");
+  muEl("mu-tf").innerHTML="<tr><td>Total</td><td>"+muN(tot("total"))+"</td><td>"+muN(tot("jaOk"))+"</td><td class='mk'>"+muN(tot("marcar"))+"</td><td>"+muN(tot("inval"))+"</td></tr>";
+  const inv=MU_DIAG.flatMap(c=>c.inval.map(x=>c.n+" · "+x.id+(x.placa?" · "+x.placa:"")+" · unidade="+x.u));
+  muEl("mu-inv-wrap").innerHTML=inv.length?"<div class='mu-inv'>"+inv.slice(0,50).map(muEsc).join("<br>")+(inv.length>50?"<br>... e mais "+(inv.length-50):"")+"</div>":"";
+}
+
+function muTotalMarcar(){return MU_DIAG?MU_DIAG.reduce((a,c)=>a+c.marcar.length,0):0;}
+
+function muRenderConfirmacao(){
+  if(!MU_BK||!MU_DIAG){muPasso("mu-p3","off");return;}
+  const t=muTotalMarcar();
+  muPasso("mu-p3","");
+  if(!t){
+    muPasso("mu-p3","ok");
+    muEl("mu-p3t").textContent="Nada a marcar";
+    muEl("mu-p3body").innerHTML="<div class='mu-ps'>✅ Todos os registros já têm unidade. Nenhuma gravação necessária.</div>";
+    muEl("mu-fechar").textContent="Fechar";
+    return;
+  }
+  muEl("mu-p3body").innerHTML="<div class='mu-ps'>Serão marcados <strong>"+muN(t)+" registros</strong> em lotes de "+MU_LOTE+". Para confirmar, digite <strong>QUIXERE</strong>:</div><div class='mu-conf'><input id='mu-cf' aria-label='Digite QUIXERE para confirmar' autocomplete='off' placeholder='QUIXERE'><button class='mu-btn mu-btn-pu' id='mu-go' disabled onclick='muExecutar()'>🏷️ Marcar "+muN(t)+" registros</button></div>";
+  muEl("mu-cf").addEventListener("input",()=>{muEl("mu-go").disabled=muEl("mu-cf").value.trim().toUpperCase()!=="QUIXERE";});
+}
+
+window.muExecutar=async()=>{
+  if(MU_RODANDO||!MU_BK||!MU_DIAG)return;
+  if(muEl("mu-cf").value.trim().toUpperCase()!=="QUIXERE")return;
+  MU_RODANDO=true;
+  const inicio=Date.now();
+  muEl("mu-fechar").disabled=true;
+  muEl("mu-p3t").textContent="Gravando em lotes de "+MU_LOTE;
+  muEl("mu-p3body").innerHTML=MU_DIAG.map((c,k)=>"<div class='mu-bl'><span>"+c.n+"</span><span id='mu-pc"+k+"'>0%</span></div><div class='mu-bar'><i id='mu-pb"+k+"'></i></div>").join("")+"<div class='mu-ps'>Não feche esta janela. Se a conexão cair, rode de novo: continua de onde parou, porque só marca o que ainda está sem unidade.</div>";
+  const porColecao={};let totalMarcados=0,totalFalhas=0;
+  for(let k=0;k<MU_DIAG.length;k++){
+    const c=MU_DIAG[k],ids=c.marcar;let feitos=0,falhas=0;
+    const prog=()=>{const p=ids.length?Math.round((feitos+falhas)/ids.length*100):100;muEl("mu-pb"+k).style.width=p+"%";muEl("mu-pc"+k).textContent=p+"%";};
+    prog();
+    for(let i=0;i<ids.length;i+=MU_LOTE){
+      const lote=ids.slice(i,i+MU_LOTE);
+      try{
+        const b=writeBatch(db);
+        lote.forEach(id=>b.update(doc(db,c.n,id),{unidade:"quixere"}));
+        await b.commit();
+        feitos+=lote.length;
+      }catch(e){
+        // Lote falhou (ex.: documento apagado no meio): tenta um a um
+        console.warn("Marcar unidade: lote falhou, tentando individual",c.n,e);
+        for(const id of lote){
+          try{await updateDoc(doc(db,c.n,id),{unidade:"quixere"});feitos++;}
+          catch(e2){falhas++;console.error("Marcar unidade: falha",c.n,id,e2);}
+        }
+      }
+      prog();
+    }
+    porColecao[c.n]={marcados:feitos,falhas};
+    totalMarcados+=feitos;totalFalhas+=falhas;
+  }
+  // Verificacao final: recontagem completa
+  await muDiagnostico();
+  const pendentes=muTotalMarcar();
+  const dur=Math.round((Date.now()-inicio)/1000);
+  const durTxt=dur>=60?Math.floor(dur/60)+"min "+(dur%60)+"s":dur+"s";
+  let logOk=true;
+  try{
+    await addDoc(collection(db,"migracoes_log"),{
+      tipo:"marcar_unidade_quixere",executadoEm:Timestamp.fromDate(new Date()),executadoPor:CREDS.user,
+      backupReferencia:Timestamp.fromDate(MU_BK.ts),porColecao,totalMarcados,totalFalhas,
+      pendentesAposVerificacao:pendentes,duracaoSegundos:dur
+    });
+  }catch(e){logOk=false;console.error("migracoes_log",e);}
+  const okFinal=!totalFalhas&&!pendentes;
+  muPasso("mu-p3",okFinal?"ok":"bloq");
+  muEl("mu-p3t").textContent=okFinal?"Gravação concluída":"Gravação concluída com pendências";
+  muEl("mu-p3body").innerHTML="<div class='mu-res"+(okFinal?"":" er")+"'>"+(okFinal?"✅ ":"⚠️ ")+muN(totalMarcados)+" registros marcados</div><div class='mu-ps' style='margin-top:6px'>"+muN(totalFalhas)+" falhas · verificação final: <strong>"+muN(pendentes)+" registros sem unidade</strong> · duração "+durTxt+" · "+(logOk?"registro salvo em <code>migracoes_log</code>.":"<span style='color:var(--rd)'>falha ao salvar em migracoes_log</span>.")+"</div>"+(okFinal?"":"<div class='mu-nota'>Rode o botão de novo para concluir as pendências.</div>")+"<div class='mu-nota'>Rode este botão de novo logo após publicar o novo Posto 1 (etapa 4), para marcar os caminhões criados nesse intervalo.</div>";
+  MU_RODANDO=false;
+  muEl("mu-fechar").disabled=false;
+  muEl("mu-fechar").textContent="Fechar";
 };
 </script>
