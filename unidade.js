@@ -1,0 +1,210 @@
+// unidade.js - Configuracao multiunidade do TMAC Online (Quixere + Pecem)
+// Modulo unico: nenhuma tela deve ter logica propria de unidade.
+// Regra de ouro: registro sem o campo "unidade" pertence a Quixere (historico).
+// Este arquivo nao acessa o Firestore e nao altera nenhuma tela ao ser publicado.
+
+export const UNIDADE_PADRAO = "quixere";
+
+const MIN = 60 * 1000;
+
+export const UNIDADES = {
+  quixere: {
+    id: "quixere",
+    nome: "Quixeré",
+    sigla: "QXR",
+    cor: "#00d4ff",
+    etapas: ["posto1", "portaria", "triagem", "carregamento", "enlonamento", "faturamento"],
+    temPortaria: true,
+    granelSemEnlonamento: true,
+    empresas: {
+      posto1: "Apodi",
+      portaria: "Seguro Segurança",
+      triagem: "Reforme Paletes",
+      carregamento: "Ambipar",
+      enlonamento: "Sousa Clean",
+      faturamento: "Apodi"
+    },
+    cargas: [
+      { id: "ensacado", label: "Ensacado" },
+      { id: "granel", label: "Granel" },
+      { id: "bigbag", label: "Big Bag" }
+    ],
+    subtiposPorCarga: {
+      ensacado: ["Paletizado", "Caricamat", "Container"],
+      granel: ["Granel"],
+      bigbag: ["Paletizado", "Container"]
+    },
+    cimentos: ["CP II F", "CP III", "CP V"],
+    metas: {
+      tmac: 130 * MIN,
+      tmti: 5 * MIN,
+      tmci: 20 * MIN,
+      tmei: 15 * MIN,
+      tmf: 8 * MIN,
+      tma: 40 * MIN
+    },
+    pastaBackup: "Faturamento_Quixere",
+    nomeBackup: "Quixere"
+  },
+  pecem: {
+    id: "pecem",
+    nome: "Pecém",
+    sigla: "PCM",
+    cor: "#a78bfa",
+    etapas: ["posto1", "triagem", "carregamento", "enlonamento", "faturamento"],
+    temPortaria: false,
+    granelSemEnlonamento: true,
+    empresas: {
+      posto1: "Apodi",
+      portaria: null,
+      triagem: "Reforme Paletes",
+      carregamento: "Ambipar",
+      enlonamento: "Renaux",
+      faturamento: "Apodi"
+    },
+    cargas: [
+      { id: "ensacado", label: "Ensacado" },
+      { id: "granel", label: "Granel" }
+    ],
+    subtiposPorCarga: {
+      ensacado: ["Paletizado", "Despaletizado", "Container"],
+      granel: ["Granel"]
+    },
+    cimentos: ["CP II F", "CP III", "CP IV"],
+    metas: {
+      tmac: 90 * MIN,
+      tmti: 5 * MIN,
+      tmci: 20 * MIN,
+      tmei: 15 * MIN,
+      tmf: 8 * MIN,
+      tma: 40 * MIN
+    },
+    pastaBackup: "Faturamento_Pecem",
+    nomeBackup: "Pecem"
+  }
+};
+
+export const LISTA_UNIDADES = Object.keys(UNIDADES);
+
+// Turnos sao iguais nas duas unidades
+export const TURNOS = {
+  A: { label: "A · 23h–07h", ini: 23, fim: 7 },
+  B: { label: "B · 07h–15h", ini: 7, fim: 15 },
+  C: { label: "C · 15h–23h", ini: 15, fim: 23 }
+};
+
+// ---------- Identificacao da unidade de um registro ----------
+
+export function ehUnidadeValida(u) {
+  return Object.prototype.hasOwnProperty.call(UNIDADES, u);
+}
+
+// Unica forma permitida de ler a unidade de um documento
+export function unidadeDe(c) {
+  const u = c && c.unidade;
+  return ehUnidadeValida(u) ? u : UNIDADE_PADRAO;
+}
+
+export function getConfig(u) {
+  return UNIDADES[ehUnidadeValida(u) ? u : UNIDADE_PADRAO];
+}
+
+// filtro: "quixere" | "pecem" | "todas"
+export function filtrarPorUnidade(lista, filtro) {
+  if (!Array.isArray(lista)) return [];
+  if (filtro === "todas") return lista;
+  const alvo = ehUnidadeValida(filtro) ? filtro : UNIDADE_PADRAO;
+  return lista.filter(c => unidadeDe(c) === alvo);
+}
+
+// ---------- Operadores ----------
+
+// Operador sem o campo "unidades" pertence a Quixere
+export function unidadesDoOperador(op) {
+  const lista = op && Array.isArray(op.unidades) ? op.unidades.filter(ehUnidadeValida) : [];
+  return lista.length ? lista : [UNIDADE_PADRAO];
+}
+
+// ---------- Unidade ativa nas telas de gestao (seletor) ----------
+
+const CHAVE_GESTAO = "tmac_unidade_gestao";
+
+export function getUnidadeGestao() {
+  try {
+    const v = localStorage.getItem(CHAVE_GESTAO);
+    if (v === "todas" || ehUnidadeValida(v)) return v;
+  } catch (ignore) {}
+  return UNIDADE_PADRAO;
+}
+
+export function setUnidadeGestao(v) {
+  const valor = v === "todas" || ehUnidadeValida(v) ? v : UNIDADE_PADRAO;
+  try { localStorage.setItem(CHAVE_GESTAO, valor); } catch (ignore) {}
+  return valor;
+}
+
+// ---------- TV de chamada (senha.html?unidade=pecem) ----------
+
+export function unidadeDaURL() {
+  try {
+    const v = new URLSearchParams(location.search).get("unidade");
+    if (ehUnidadeValida(v)) return v;
+  } catch (ignore) {}
+  return UNIDADE_PADRAO;
+}
+
+// Quixere mantem os nomes atuais; demais unidades recebem sufixo
+export function canalTV(u) {
+  const id = getConfig(u).id;
+  return id === UNIDADE_PADRAO ? "tmac_chamada" : "tmac_chamada_" + id;
+}
+
+export function docContadorChamadas(u, dia) {
+  const id = getConfig(u).id;
+  return id === UNIDADE_PADRAO ? "chamadas_contador_" + dia : "chamadas_contador_" + id + "_" + dia;
+}
+
+// ---------- Atalhos de configuracao ----------
+
+export function metaMs(u, chave) {
+  const m = getConfig(u).metas[chave];
+  return typeof m === "number" ? m : null;
+}
+
+export function empresaDaEtapa(u, etapa) {
+  return getConfig(u).empresas[etapa] || null;
+}
+
+export function temEtapa(u, etapa) {
+  return getConfig(u).etapas.includes(etapa);
+}
+
+export function cargasDe(u) {
+  return getConfig(u).cargas.slice();
+}
+
+export function subtiposDe(u, carga) {
+  return (getConfig(u).subtiposPorCarga[carga] || []).slice();
+}
+
+export function cimentosDe(u) {
+  return getConfig(u).cimentos.slice();
+}
+
+// Visao "todas": uniao das opcoes, sem repetir, na ordem de cadastro
+export function cargasTodas() {
+  const vistos = new Set();
+  const out = [];
+  LISTA_UNIDADES.forEach(u => getConfig(u).cargas.forEach(c => {
+    if (!vistos.has(c.id)) { vistos.add(c.id); out.push(c); }
+  }));
+  return out;
+}
+
+export function cimentosTodos() {
+  return [...new Set(LISTA_UNIDADES.flatMap(u => getConfig(u).cimentos))];
+}
+
+export function subtiposTodos() {
+  return [...new Set(LISTA_UNIDADES.flatMap(u => Object.values(getConfig(u).subtiposPorCarga).flat()))];
+}
