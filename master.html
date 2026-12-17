@@ -52,6 +52,23 @@ body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;min-hei
 .ttb-cp2f.on{border-color:#ffd000;color:#ffd000;background:rgba(255,208,0,.10)}
 .ttb-cp3.on{border-color:#ffd000;color:#ffd000;background:rgba(255,208,0,.10)}
 .ttb-cp5.on{border-color:#ffd000;color:#ffd000;background:rgba(255,208,0,.10)}
+.ttb-cp4.on{border-color:#ffd000;color:#ffd000;background:rgba(255,208,0,.10)}
+.ttb-despaletizado.on{border-color:#fb923c;color:#fb923c;background:rgba(251,146,60,.10)}
+.useg{display:flex;border:1px solid var(--b2);border-radius:22px;overflow:hidden;flex-shrink:0}
+.useg button{background:transparent;border:0;color:var(--t2);font:800 10.5px 'Inter',sans-serif;letter-spacing:.5px;text-transform:uppercase;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.useg button+button{border-left:1px solid var(--b2)}
+.useg .u-quixere.on{background:rgba(0,212,255,.14);color:#00d4ff}
+.useg .u-pecem.on{background:rgba(167,139,250,.16);color:#a78bfa}
+.useg .u-todas.on{background:rgba(255,208,0,.12);color:var(--ye)}
+.un-chip{font-size:8.5px;font-weight:800;padding:1px 6px;border-radius:9px;border:1px solid;margin-left:5px;vertical-align:middle;letter-spacing:.4px}
+.un-chip.u-quixere{color:#00d4ff;border-color:rgba(0,212,255,.45);background:rgba(0,212,255,.1)}
+.un-chip.u-pecem{color:#a78bfa;border-color:rgba(167,139,250,.5);background:rgba(167,139,250,.12)}
+.stats-tmfi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:20px}
+.stats-tmfi .st::before{background:#5eead4}
+.stats-tmfi .st.tg::before{background:var(--ye)}
+.stats-tmfi .sv{color:#5eead4}
+.stats-tmfi .sv.ok{color:var(--gr)}.stats-tmfi .sv.al{color:var(--rd)}
+.stats-tmfi .nm{font-size:10px;color:var(--t3);margin-top:3px;font-variant-numeric:tabular-nums}
 .ttb-cim-todos.on{border-color:#ffd000;color:#ffd000;background:rgba(255,208,0,.07)}
 .tmpo-btn{padding:6px 0;border:1px solid var(--bd);border-radius:20px;background:transparent;color:var(--t2);font-size:10px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;letter-spacing:.3px;min-width:110px;text-align:center}
 .tmpo-btn:hover:not(.on){border-color:var(--t2);color:var(--tx)}
@@ -227,6 +244,9 @@ tr.alerta .turno{opacity:.7}
 <body>
 <div class="top">
   <div class="logo">👁️ MASTER — TMAC ONLINE</div>
+  <div class="useg" id="useg" role="group" aria-label="Unidade">
+    <button class="u-quixere" data-un="quixere" onclick="setUnidadeM('quixere')">📍 Quixeré</button><button class="u-pecem" data-un="pecem" onclick="setUnidadeM('pecem')">📍 Pecém</button><button class="u-todas" data-un="todas" onclick="setUnidadeM('todas')">Todas</button>
+  </div>
   <a href="/patio" style="padding:6px 14px;border:1px solid rgba(0,232,150,.4);border-radius:20px;background:rgba(0,232,150,.07);color:var(--gr);font-size:11px;font-weight:700;text-decoration:none;letter-spacing:.4px;white-space:nowrap;transition:all .2s" onmouseover="this.style.background='rgba(0,232,150,.15)'" onmouseout="this.style.background='rgba(0,232,150,.07)'">🏭 Pátio</a>
   <a href="/carregamento-armazem" style="padding:6px 14px;border:1px solid var(--tm);border-radius:20px;background:rgba(255,159,67,.08);color:var(--tm);font-size:11px;font-weight:700;text-decoration:none;letter-spacing:.4px;white-space:nowrap;transition:all .2s" onmouseover="this.style.background='rgba(255,159,67,.15)'" onmouseout="this.style.background='rgba(255,159,67,.08)'">🏗️ Armazém</a>
   <a href="/faturamento-fila" style="padding:6px 14px;border:1px solid rgba(0,212,255,.4);border-radius:20px;background:rgba(0,212,255,.07);color:var(--bl);font-size:11px;font-weight:700;text-decoration:none;letter-spacing:.4px;white-space:nowrap;transition:all .2s" onmouseover="this.style.background='rgba(0,212,255,.15)'" onmouseout="this.style.background='rgba(0,212,255,.07)'">🧾 Faturamento Fila</a>
@@ -250,7 +270,14 @@ tr.alerta .turno{opacity:.7}
   <div class="stats-sec">
     <div class="st s11"><div class="sv" id="s11">—</div><div class="sl">TML · Liberação</div><div class="slegend"><b>TML</b> = Tempo Médio de Liberação (Posto1)</div></div>
     <div class="st s12"><div class="sv" id="s12">—</div><div class="sl">TMA · Armazém</div><div class="slegend"><b>TMA</b> = Tempo Médio do Armazém (Triagem+Carga+Enlone)</div></div>
-    <div class="st s13"><div class="sv" id="s13">—</div><div class="sl">TMF · Fila</div><div class="slegend"><b>TMF</b> = Tempo Médio de Fila (Enlone → Faturamento)</div></div>
+    <div class="st s13"><div class="sv" id="s13">—</div><div class="sl">TMF · Fila</div><div class="slegend"><b>TMF</b> = Tempo Médio de Fila (Enlone → Faturamento · Granel e Container: Carga → Faturamento)</div></div>
+  </div>
+
+  <div class="stats-tmfi">
+    <div class="st"><div class="sv" id="tmfi-tri">—</div><div class="sl">TMFI · Triagem</div><div class="nm" id="tmfi-tri-n"></div><div class="slegend"><b>TMFI Triagem</b> = saída de uma placa → início da próxima, que já aguardava</div></div>
+    <div class="st"><div class="sv" id="tmfi-car">—</div><div class="sl">TMFI · Carregamento</div><div class="nm" id="tmfi-car-n"></div><div class="slegend"><b>TMFI Carregamento</b> = saída de uma placa → início da próxima, que já aguardava</div></div>
+    <div class="st"><div class="sv" id="tmfi-enl">—</div><div class="sl">TMFI · Enlonamento</div><div class="nm" id="tmfi-enl-n"></div><div class="slegend"><b>TMFI Enlonamento</b> = saída de uma placa → início da próxima, que já aguardava</div></div>
+    <div class="st tg"><div class="sv" id="tmfi-ger">—</div><div class="sl">TMFI · Geral</div><div class="nm" id="tmfi-ger-n"></div><div class="slegend"><b>TMFI Geral</b> = média dos TMFI de Triagem, Carregamento e Enlonamento · meta ≤ 20 min</div></div>
   </div>
 
   <div class="filters-toggle-row">
@@ -308,6 +335,7 @@ tr.alerta .turno{opacity:.7}
     <button class="ttb ttb-sub-todos on" onclick="setSubtipo('t',this)">Todos (<span id="cnt-sub-t">0</span>)</button>
     <button class="ttb ttb-paletizado" onclick="setSubtipo('Paletizado',this)">Paletizado (<span id="cnt-sub-paletizado">0</span>)</button>
     <button class="ttb ttb-caricamat" onclick="setSubtipo('Caricamat',this)">Caricamat (<span id="cnt-sub-caricamat">0</span>)</button>
+    <button class="ttb ttb-despaletizado" onclick="setSubtipo('Despaletizado',this)">Despaletizado (<span id="cnt-sub-despaletizado">0</span>)</button>
     <button class="ttb ttb-container" onclick="setSubtipo('Container',this)">Container (<span id="cnt-sub-container">0</span>)</button>
     <button class="ttb ttb-granel-sub" onclick="setSubtipo('Granel',this)">Granel (<span id="cnt-sub-granel">0</span>)</button>
   </div>
@@ -335,6 +363,7 @@ tr.alerta .turno{opacity:.7}
     <button class="ttb ttb-cp2f" onclick="setTipoCimento('CP II F',this)">CP II F (<span id="cnt-cp2f">0</span>)</button>
     <button class="ttb ttb-cp3" onclick="setTipoCimento('CP III',this)">CP III (<span id="cnt-cp3">0</span>)</button>
     <button class="ttb ttb-cp5" onclick="setTipoCimento('CP V',this)">CP V (<span id="cnt-cp5">0</span>)</button>
+    <button class="ttb ttb-cp4" onclick="setTipoCimento('CP IV',this)">CP IV (<span id="cnt-cp4">0</span>)</button>
   </div>
 
   <div class="filter-row">
@@ -430,6 +459,7 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-ap
 import{getFirestore,collection,onSnapshot,query,orderBy}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 import{turnoDe,diaDoTurno,isoDiaDoTurno,periodoTemLegado,turnosDoPeriodo,mostrarTurnosLegados,injetarCssTurnos,rotuloTurno,TURNOS_INFO,TURNOS_TODOS,vincularTurnosLegados}from"./turnos.js";
 injetarCssTurnos();
+import{UNIDADES,getConfig,unidadeDe,filtrarPorUnidade,getUnidadeGestao,setUnidadeGestao}from"./unidade.js";
 
 const app=initializeApp({apiKey:"AIzaSyCMacFP0kGkgOTCqdWzf6Y65LN2q4tw28Y",authDomain:"cimento-6163b.firebaseapp.com",projectId:"cimento-6163b",storageBucket:"cimento-6163b.firebasestorage.app",messagingSenderId:"773785464621",appId:"1:773785464621:web:02dc9de04a7e2af231ada4"});
 const db=getFirestore(app);
@@ -519,10 +549,13 @@ function calcTMA(c){
   const p=[calcTMTI(c),calcTMCI(c),calcTMEI(c)].filter(v=>v!=null);
   return p.length?p.reduce((a,b)=>a+b,0):null;
 }
-// TMF = Tempo Médio de Fila = Enlone Fim → Faturamento (mesma fórmula usada no card s9 anterior)
+// TMF = Tempo Médio de Fila = Enlone Fim → Faturamento
+// Granel e Container nao tem Enlonamento: contam a partir do fim do Carregamento
+function semEnlonamento(c){return c.tipoCarga==="granel"||c.subtipoCarga==="Granel"||c.subtipoCarga==="Container";}
 function calcTMF(c){
-  const enF=getTS(c,"enlonamento","fim"),sa=getTS(c,"faturamento","ts");
-  return(enF&&sa)?sa-enF:null;
+  const base=semEnlonamento(c)?getTS(c,"carregamento","fim"):getTS(c,"enlonamento","fim");
+  const sa=getTS(c,"faturamento","ts");
+  return(base&&sa&&sa>=base)?sa-base:null;
 }
 function isAlerta(c){
   // So nao pulsa se concluido ou com saída registrada
@@ -572,6 +605,7 @@ document.addEventListener("click",e=>{
   MPAGE=1;updateSortHeaders();render();
 });
 
+let MUN=getUnidadeGestao(); // unidade escolhida no seletor: quixere | pecem | todas
 let ALL=[],MF="t",MP="hoje",MT="t",MTC="t",MTCIM="t",MSUB="t",MDATA=null,MDATA_FIM=null,CAL_AGUARD_INI=false,MTEMPO="t";
 let CAL_Y_M=0,CAL_M_M=0;
 // Cache de período (evita recalcular ALL.filter(noperiodo) múltiplas vezes por render)
@@ -742,11 +776,13 @@ onSnapshot(query(collection(db,"caminhoes_rastreio"),orderBy("criadoEm","desc"))
     }
     return data;
   });
+  calcularTMFI();
   render();
   calRenderM();
   document.getElementById("ld").style.display="none";
   document.getElementById("tbl").style.display="block";
 });
+aplicarUnidadeMaster();
 // Inicializa calendário assim que página carrega
 calInitM();
 
@@ -754,8 +790,8 @@ window.setPeriod=(p,el)=>{MP=p;MDATA=null;MDATA_FIM=null;CAL_AGUARD_INI=false;MP
 window.setF=(f,el)=>{MF=f;MPAGE=1;document.querySelectorAll(".fb").forEach(b=>b.classList.remove("on"));el.classList.add("on");render();};
 window.setTurno=(t,el)=>{MT=t;MPAGE=1;document.querySelectorAll(".tb").forEach(b=>b.classList.remove("on"));el.classList.add("on");render();};
 window.setTipoCarga=(t,el)=>{MTC=t;MPAGE=1;document.querySelectorAll(".ttb").forEach(b=>b.classList.remove("on"));el.classList.add("on");render();};
-window.setTipoCimento=(t,el)=>{MTCIM=t;MPAGE=1;document.querySelectorAll(".ttb-cim-todos,.ttb-cp2f,.ttb-cp3,.ttb-cp5").forEach(b=>b.classList.remove("on"));el.classList.add("on");render();};
-window.setSubtipo=(t,el)=>{MSUB=t;MPAGE=1;document.querySelectorAll(".ttb-sub-todos,.ttb-paletizado,.ttb-caricamat,.ttb-container,.ttb-granel-sub").forEach(b=>b.classList.remove("on"));el.classList.add("on");render();};
+window.setTipoCimento=(t,el)=>{MTCIM=t;MPAGE=1;document.querySelectorAll(".ttb-cim-todos,.ttb-cp2f,.ttb-cp3,.ttb-cp5,.ttb-cp4").forEach(b=>b.classList.remove("on"));el.classList.add("on");render();};
+window.setSubtipo=(t,el)=>{MSUB=t;MPAGE=1;document.querySelectorAll(".ttb-sub-todos,.ttb-paletizado,.ttb-caricamat,.ttb-despaletizado,.ttb-container,.ttb-granel-sub").forEach(b=>b.classList.remove("on"));el.classList.add("on");render();};
 window.setTempo=(t,el)=>{MTEMPO=t;MPAGE=1;document.querySelectorAll(".tmpo-btn").forEach(b=>b.classList.remove("on"));el.classList.add("on");render();};
 
 
@@ -795,7 +831,7 @@ function tempoDisp(c,tipo){
   if(tipo==="tmac")return !!(en&&sa);
   if(tipo==="tme"){return !!(en&&(ptI||trI));}
   if(tipo==="tmc")return !!(trI&&enF);
-  if(tipo==="tmf")return !!(enF&&sa);
+  if(tipo==="tmf")return calcTMF(c)!=null;
   if(tipo==="tmp")return !!(ptI&&ptF);
   return true;
 }
@@ -830,12 +866,85 @@ function getFiltered(){
   return list;
 }
 
+// -- Unidade (seletor do topo) ----------------------------------------------
+function unChip(c){if(MUN!=="todas")return"";const u=unidadeDe(c);return`<span class="un-chip u-${u}">${UNIDADES[u].sigla}</span>`;}
+function aplicarUnidadeMaster(){
+  document.querySelectorAll("#useg button").forEach(b=>b.classList.toggle("on",b.dataset.un===MUN));
+  const lista=MUN==="todas"?Object.keys(UNIDADES):[MUN];
+  const cfgs=lista.map(u=>getConfig(u));
+  const temCarga=v=>cfgs.some(g=>g.cargas.some(x=>x.id===v));
+  const temCim=v=>cfgs.some(g=>g.cimentos.includes(v));
+  const temSub=v=>cfgs.some(g=>Object.values(g.subtiposPorCarga).some(a=>a.includes(v)));
+  const vis=(sel,ok)=>{const b=document.querySelector(sel);if(!b)return;b.style.display=ok?"":"none";if(!ok&&b.classList.contains("on")){const onc=b.getAttribute("onclick").replace(/\('[^']*'/,"('t'");const todos=[...b.parentElement.querySelectorAll("button")].find(x=>(x.getAttribute("onclick")||"").startsWith(onc.split("(")[0]+"('t'"));if(todos)todos.click();}};
+  vis(".ttb-bigbag",temCarga("bigbag"));
+  vis(".ttb-cp5",temCim("CP V"));vis(".ttb-cp4",temCim("CP IV"));
+  vis(".ttb-caricamat",temSub("Caricamat"));vis(".ttb-despaletizado",temSub("Despaletizado"));
+}
+window.setUnidadeM=u=>{MUN=setUnidadeGestao(u);MPAGE=1;aplicarUnidadeMaster();render();};
+
+// -- TMFI: Tempo Medio de Fila Interna ----------------------------------------
+// Etapas com posto: intervalo = inicio da placa - ultima saida (fim) de outra placa
+// na mesma etapa e unidade. So conta se a placa ja estava pronta para a etapa
+// quando a ultima saida aconteceu (fila de verdade).
+// O Faturamento fica no TMF (Tempo Medio de Fila), que ja existe.
+const META_TMFI_MS=20*60*1000;
+let TMFI_MAP=new Map(); // id -> {tri,car,enl} em ms
+function prontoPara(c,etapa){
+  if(etapa==="triagem")return getTS(c,"portaria","fim")||(c.posto1ConfirmadoEm?.toDate?c.posto1ConfirmadoEm.toDate():null);
+  if(etapa==="carregamento")return getTS(c,"triagem","fim");
+  if(etapa==="enlonamento")return getTS(c,"carregamento","fim");
+  return null;
+}
+function fimAntesDe(arr,t){ // maior valor de arr (ordenado) <= t
+  let lo=0,hi=arr.length-1,r=-1;
+  while(lo<=hi){const m=(lo+hi)>>1;if(arr[m]<=t){r=m;lo=m+1;}else hi=m-1;}
+  return r>=0?arr[r]:null;
+}
+function calcularTMFI(){
+  TMFI_MAP=new Map();
+  const porUn={};
+  ALL.forEach(c=>{const u=unidadeDe(c);(porUn[u]=porUn[u]||[]).push(c);});
+  Object.values(porUn).forEach(lista=>{
+    const etapas={tri:"triagem",car:"carregamento",enl:"enlonamento"};
+    const fins={};
+    Object.entries(etapas).forEach(([k,et])=>{fins[k]=lista.map(c=>getTS(c,et,"fim")).filter(Boolean).map(d=>d.getTime()).sort((a,b)=>a-b);});
+    lista.forEach(c=>{
+      const r={};
+      Object.entries(etapas).forEach(([k,et])=>{
+        const ini=getTS(c,et,"inicio");if(!ini)return;
+        const t=ini.getTime();
+        const ult=fimAntesDe(fins[k],t);if(ult==null)return;
+        const pr=prontoPara(c,et);if(!pr||pr.getTime()>ult)return; // nao estava aguardando
+        r[k]=t-ult;
+      });
+      TMFI_MAP.set(c.id,r);
+    });
+  });
+}
+function renderTMFI(period){
+  const meds=[];
+  [["tri","tmfi-tri"],["car","tmfi-car"],["enl","tmfi-enl"]].forEach(([k,id])=>{
+    const vals=period.map(c=>TMFI_MAP.get(c.id)?.[k]).filter(v=>v!=null);
+    const m=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
+    if(m!=null)meds.push(m);
+    const el=document.getElementById(id);
+    el.textContent=m!=null?durStr(m):"—";
+    el.className="sv"+(m==null?"":(m<=META_TMFI_MS?" ok":" al"));
+    document.getElementById(id+"-n").textContent=vals.length?vals.length+" intervalo"+(vals.length!==1?"s":""):"sem intervalos";
+  });
+  const g=meds.length?meds.reduce((a,b)=>a+b,0)/meds.length:null;
+  const eg=document.getElementById("tmfi-ger");
+  eg.textContent=g!=null?durStr(g):"—";
+  eg.className="sv"+(g==null?"":(g<=META_TMFI_MS?" ok":" al"));
+  document.getElementById("tmfi-ger-n").textContent=meds.length?"média de "+meds.length+" etapa"+(meds.length!==1?"s":""):"";
+}
+
 // Calcula uma única vez por render(): base = período (data), period = base + turno/carga/cimento
 function computeBaseAndPeriod(){
   const{s,e}=periodDates(MP);
   const mdata=MDATA||null;
   const mdataFim=MDATA_FIM||null;
-  let base=ALL.filter(c=>noperiodo(c,s,e,mdata,mdataFim));
+  let base=filtrarPorUnidade(ALL,MUN).filter(c=>noperiodo(c,s,e,mdata,mdataFim));
   const seen=new Set();
   base=base.filter(c=>{if(seen.has(c.id))return false;seen.add(c.id);return true;});
   CACHE_BASE=base;
@@ -860,6 +969,7 @@ window.render=()=>{
   document.getElementById("cnt-cp2f").textContent=allP.filter(c=>c.tipoCimento==="CP II F").length;
   document.getElementById("cnt-cp3").textContent=allP.filter(c=>c.tipoCimento==="CP III").length;
   document.getElementById("cnt-cp5").textContent=allP.filter(c=>c.tipoCimento==="CP V").length;
+  document.getElementById("cnt-cp4").textContent=allP.filter(c=>c.tipoCimento==="CP IV").length;
 
   document.getElementById("cnt-tmpo-t").textContent=period.length;
   document.getElementById("cnt-tmpo-tmac").textContent=period.filter(c=>tempoDisp(c,"tmac")).length;
@@ -880,6 +990,7 @@ window.render=()=>{
   document.getElementById("cnt-sub-t").textContent=allP.length;
   document.getElementById("cnt-sub-paletizado").textContent=allP.filter(c=>c.subtipoCarga==="Paletizado").length;
   document.getElementById("cnt-sub-caricamat").textContent=allP.filter(c=>c.subtipoCarga==="Caricamat").length;
+  document.getElementById("cnt-sub-despaletizado").textContent=allP.filter(c=>c.subtipoCarga==="Despaletizado").length;
   document.getElementById("cnt-sub-container").textContent=allP.filter(c=>c.subtipoCarga==="Container").length;
   document.getElementById("cnt-sub-granel").textContent=allP.filter(c=>c.subtipoCarga==="Granel").length;
 
@@ -938,6 +1049,7 @@ window.render=()=>{
   // TMF — Tempo Médio de Fila (mesma fórmula/escopo do antigo card s9: apenas concluídos)
   const tmfVals=concluidos.map(c=>calcTMF(c)).filter(v=>v!=null);
   document.getElementById("s13").textContent=tmfVals.length?durStr(tmfVals.reduce((a,b)=>a+b,0)/tmfVals.length):"—";
+  renderTMFI(period);
 
   const tmpVals=period.map(c=>{
     const ptI=getTS(c,"portaria","inicio"),ptF=getTS(c,"portaria","fim");
@@ -994,7 +1106,7 @@ window.render=()=>{
     const incompleto=c.data&&c.data<hoje2&&c.setorAtual!=="concluido";
     return`<tr${alerta?' class="alerta"':incompleto?' class="incompleto"':''}>
       <td style="color:var(--t3);font-size:10px;text-align:center">${pageStart+i+1}</td>
-      <td><span class="ptag">${c.placa}</span>${turnoPill(en)}${tipoPill(c)}${subtipoPill(c)}${alerta?'<span class="alerta-badge">+1h30</span>':''}</td>
+      <td><span class="ptag">${c.placa}</span>${unChip(c)}${turnoPill(en)}${tipoPill(c)}${subtipoPill(c)}${alerta?'<span class="alerta-badge">+1h30</span>':''}</td>
       <td style="font-size:11px;font-family:monospace;font-weight:700;color:var(--ye);letter-spacing:.3px">${c.tipoCimento||'<span style="color:var(--t3)">—</span>'}</td>
       <td style="color:var(--t2)">${c.ac}</td>
       <td style="color:var(--t2);font-size:10px">${c.data||"—"}</td>
@@ -1038,7 +1150,7 @@ window.render=()=>{
       </div>`;
     }).join("");
     return`<div class="crd${alerta?" alerta":""}">
-      <div class="crd-top"><span class="crd-pl">${c.placa}${alerta?'<span class="alerta-badge" style="font-size:8px">+1h30</span>':''}</span>${pill(c.setorAtual)}</div>
+      <div class="crd-top"><span class="crd-pl">${c.placa}${unChip(c)}${alerta?'<span class="alerta-badge" style="font-size:8px">+1h30</span>':''}</span>${pill(c.setorAtual)}</div>
       <div class="crd-sub">AC: ${c.ac} · ${c.data||""} · Entrada: ${en?fmtT(en):"—"} ${turnoPill(en)} ${tipoPill(c)} ${subtipoPill(c)}</div>
       <div class="crd-grid">${etapas}</div>
       ${sa?`<div style="font-size:11px;color:var(--gr);margin-top:8px;font-weight:700">🧾 Saída: ${fmtT(sa)}</div>`:""}
@@ -1062,7 +1174,7 @@ window.exportExcel=()=>{
     const tmac=calcTMAC(c);
     const tml=calcTML(c),tma=calcTMA(c),tmf=calcTMF(c);
     return{
-      "Nº":i+1,"Placa":c.placa,"Turno":getTurno(en)||"","AC":c.ac,
+      "Nº":i+1,"Unidade":getConfig(unidadeDe(c)).nome,"Placa":c.placa,"Turno":getTurno(en)||"","AC":c.ac,
       "Carga":({granel:"Granel",ensacado:"Ensacado",bigbag:"Big Bag"}[c.tipoCarga]||c.tipoCarga||""),
       "Tipo de Carregamento":c.subtipoCarga||"","Cimento":c.tipoCimento||"","Data":fmtDataBR(c.data),
       "Entrada":fmtEx(en),"Setor Atual":c.setorAtual||"",
@@ -1155,7 +1267,7 @@ function buildRelInfo(){
   const cargas={t:"Todos",granel:"Granel",ensacado:"Ensacado",bigbag:"Big Bag"};
   const cimentos={t:"Todos","CP II F":"CP II F","CP III":"CP III","CP V":"CP V"};
   const status={t:"Todos",a:"Em Processo",c:"Concluidos"};
-  const per=MDATA||periodos[MP]||MP;
+  const per=(MDATA||periodos[MP]||MP)+" · Unidade: "+(MUN==="todas"?"Todas":getConfig(MUN).nome);
   const list=getFiltered();
   return{per,list,turno:turnos[MT]||MT,carga:cargas[MTC]||MTC,cim:cimentos[MTCIM]||MTCIM,st:status[MF]||MF};
 }
