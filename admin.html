@@ -523,7 +523,11 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
 .bd-useg button{flex:1;background:var(--bg3);border:1px solid var(--bd);border-radius:10px;color:var(--t2);font:800 11px 'Inter',sans-serif;padding:8px 10px;cursor:pointer}
 .bd-useg button.on.u-quixere{border-color:#00d4ff;color:#00d4ff;background:rgba(0,212,255,.1)}
 .bd-useg button.on.u-pecem{border-color:#a78bfa;color:#a78bfa;background:rgba(167,139,250,.12)}
-.bk-useg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bk-useg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.bk-useg .pb{min-width:0;white-space:normal;line-height:1.25;padding:7px 8px;text-align:center;overflow-wrap:anywhere}
+.bk-ct{flex-wrap:wrap}
+.bk-ct .sp{white-space:normal}
+@media(max-width:420px){.bk-useg{grid-template-columns:repeat(2,minmax(0,1fr))}.bk-useg .bk-un[data-un=todas]{grid-column:1/-1}}
 </style>
 </head>
 <body>
