@@ -27,7 +27,7 @@ export function verificarSessao(tela){
       // Sessao antiga (antes da multiunidade) nao tem unidades salvas: vale Quixere
       const unidades=lerUnidades(localStorage.getItem(k.unidades));
       const salva=localStorage.getItem(k.unidade);
-      const unidade=unidades.includes(salva)?salva:(unidades.length===1?unidades[0]:null);
+      const unidade=unidades[0];
       return{logado:true,usuario:localStorage.getItem(k.user),nome:localStorage.getItem(k.nome),docId:localStorage.getItem(k.doc),unidades,unidade};
     }
     Object.values(k).forEach(key=>localStorage.removeItem(key));
@@ -35,27 +35,27 @@ export function verificarSessao(tela){
   return{logado:false};
 }
 
+// Cada operador pertence a uma unica unidade: vale sempre a primeira da lista
+function unidadeUnica(op){return unidadesDoOperador(op).slice(0,1);}
 function lerUnidades(txt){
   try{
     const arr=JSON.parse(txt||"null");
-    return unidadesDoOperador({unidades:Array.isArray(arr)?arr:[]});
-  }catch(ignore){return unidadesDoOperador({});}
+    return unidadeUnica({unidades:Array.isArray(arr)?arr:[]});
+  }catch(ignore){return unidadeUnica({});}
 }
 
 function salvarSessao(tela,usuario,nome,docId,unidades){
   const k=keys(tela);
-  const lista=unidadesDoOperador({unidades:unidades||[]});
+  const lista=unidadeUnica({unidades:unidades||[]});
   localStorage.setItem(k.user,usuario);
   localStorage.setItem(k.nome,nome);
   localStorage.setItem(k.doc,docId);
   localStorage.setItem(k.ts,Date.now().toString());
   localStorage.setItem(k.unidades,JSON.stringify(lista));
-  // Uma unidade so: fica definida. Duas: a tela pergunta (definirUnidadeSessao)
-  if(lista.length===1)localStorage.setItem(k.unidade,lista[0]);
-  else localStorage.removeItem(k.unidade);
+  localStorage.setItem(k.unidade,lista[0]);
 }
 
-// Operador com acesso as duas unidades escolhe em qual vai trabalhar nesta tela
+// Mantida por compatibilidade: so aceita a propria unidade do operador
 export function definirUnidadeSessao(tela,unidade){
   const k=keys(tela);
   const lista=lerUnidades(localStorage.getItem(k.unidades));
@@ -80,12 +80,12 @@ export async function fazerLogin(db,tela,usuario,senha){
   if(!d)return{ok:false,erro:"Usuário ou senha incorretos."};
   const data=d.data();
   if(data.senha!==senha)return{ok:false,erro:"Usuário ou senha incorretos."};
-  const unidades=unidadesDoOperador(data);
+  const unidades=unidadeUnica(data);
   if(data.primeiroAcesso){
     return{ok:true,primeiroAcesso:true,docId:d.id,usuario:data.usuario,nome:data.nome,unidades};
   }
   salvarSessao(tela,data.usuario,data.nome,d.id,unidades);
-  return{ok:true,primeiroAcesso:false,logado:true,docId:d.id,usuario:data.usuario,nome:data.nome,unidades,unidade:unidades.length===1?unidades[0]:null};
+  return{ok:true,primeiroAcesso:false,logado:true,docId:d.id,usuario:data.usuario,nome:data.nome,unidades,unidade:unidades[0]};
 }
 
 export async function salvarNovaSenha(db,tela,docId,usuario,nome,novaSenha,unidades){
@@ -98,12 +98,12 @@ export async function salvarNovaSenha(db,tela,docId,usuario,nome,novaSenha,unida
     try{
       const s=await getDocs(query(collection(db,"operadores_acesso"),where("usuario","==",usuario)));
       const d=s.docs.find(x=>x.id===docId);
-      lista=unidadesDoOperador(d?d.data():{});
-    }catch(ignore){lista=unidadesDoOperador({});}
+      lista=unidadeUnica(d?d.data():{});
+    }catch(ignore){lista=unidadeUnica({});}
   }
   salvarSessao(tela,usuario,nome,docId,lista);
-  const ul=unidadesDoOperador({unidades:lista});
-  return{logado:true,usuario,nome,docId,unidades:ul,unidade:ul.length===1?ul[0]:null};
+  const ul=unidadeUnica({unidades:lista});
+  return{logado:true,usuario,nome,docId,unidades:ul,unidade:ul[0]};
 }
 
 export function fazerLogout(tela){
