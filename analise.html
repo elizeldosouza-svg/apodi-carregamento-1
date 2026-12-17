@@ -279,6 +279,8 @@ table.hm{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fix
 @keyframes fpIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .fph{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin:2px 2px 8px}
 .fopt{display:flex!important;align-items:center;gap:8px;width:100%;padding:7px 9px!important;border:none!important;border-radius:6px!important;background:transparent!important;cursor:pointer;font-size:12px!important;font-weight:500!important;color:var(--t2)!important;text-transform:none!important;letter-spacing:0!important;text-align:left;font-family:'Inter',sans-serif;white-space:nowrap}
+#tab-stat.bloq>:not(#aviso-stat-todas){display:none!important}
+#tab-stat:not(.bloq)>#aviso-stat-todas{display:none}
 .fopt:hover{background:var(--bg3)!important;color:var(--tx)!important}
 .fopt.on{background:rgba(0,212,255,.08)!important;color:var(--bl)!important;font-weight:700!important}
 .fopt small{color:var(--t3);font-size:9px;font-weight:500}
@@ -408,6 +410,13 @@ table.hm{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fix
 <!-- ═════════ CABEÇALHO FIXO (todas as abas) ═════════ -->
 <div class="hdr">
   <div class="t"><h1><span class="ic">📊</span> <span id="h-tit">Tempo de Atendimento</span></h1><p id="h-sub">Visão Executiva — Performance e Tendências</p></div>
+  <div class="fwrap"><div class="chip" id="chip-w-unidade" onclick="openFPop('fp-unidade',event)"><small>📍 Unidade</small><b id="chip-unidade">Quixeré</b></div>
+    <div class="fpop" id="fp-unidade">
+      <div class="fph">Unidade · qtd no período</div>
+      <button class="fopt un-opt" data-un="quixere" onclick="setUnidadeA('quixere')"><span class="fic" style="color:#00d4ff">●</span>Quixeré<span class="fct" id="ct-un-quixere"></span></button>
+      <button class="fopt un-opt" data-un="pecem" onclick="setUnidadeA('pecem')"><span class="fic" style="color:#a78bfa">●</span>Pecém<span class="fct" id="ct-un-pecem"></span></button>
+      <button class="fopt un-opt" data-un="todas" onclick="setUnidadeA('todas')"><span class="fic" style="color:var(--ye)">●</span>Todas<span class="fct" id="ct-un-todas"></span></button>
+    </div></div>
   <div class="fwrap"><div class="chip" id="chip-w-periodo" onclick="openFPop('fp-periodo',event)"><small>📅 Período</small><b id="chip-periodo">Hoje</b></div>
     <div class="fpop" id="fp-periodo" style="min-width:320px">
       <div class="fph">Período rápido · data · horário</div>
@@ -463,6 +472,7 @@ table.hm{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fix
       <button class="fopt ci-opt" data-ci="CP II F" onclick="toggleCimento('CP II F',event)"><span class="fchk"></span><div class="fbx">CP II F<div class="fbar"><i id="br-ci-CP_II_F" style="background:var(--bl)"></i></div></div><span class="fct" id="ct-ci-CP_II_F"></span></button>
       <button class="fopt ci-opt" data-ci="CP III" onclick="toggleCimento('CP III',event)"><span class="fchk"></span><div class="fbx">CP III<div class="fbar"><i id="br-ci-CP_III" style="background:var(--or)"></i></div></div><span class="fct" id="ct-ci-CP_III"></span></button>
       <button class="fopt ci-opt" data-ci="CP V" onclick="toggleCimento('CP V',event)"><span class="fchk"></span><div class="fbx">CP V<div class="fbar"><i id="br-ci-CP_V" style="background:var(--gr)"></i></div></div><span class="fct" id="ct-ci-CP_V"></span></button>
+      <button class="fopt ci-opt" data-ci="CP IV" onclick="toggleCimento('CP IV',event)"><span class="fchk"></span><div class="fbx">CP IV<div class="fbar"><i id="br-ci-CP_IV" style="background:var(--gr)"></i></div></div><span class="fct" id="ct-ci-CP_IV"></span></button>
     </div></div>
   <div class="fwrap"><div class="chip" id="chip-w-empresa" onclick="openFPop('fp-empresa',event)"><small>🏢 Empresa</small><b id="chip-empresa">Todas</b></div>
     <div class="fpop fpop-r" id="fp-empresa" style="min-width:260px">
@@ -532,10 +542,14 @@ table.hm{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fix
 <section class="tab on" id="tab-exec" data-titulo="🏠 Visão Executiva — Performance e Tendências">
   <div class="kstrip">
     <div class="kc"><div class="ki" style="background:rgba(255,159,67,.12)">⏱️</div><div><div class="kl">TMAC Médio</div><div class="kv" style="color:var(--tm)" id="k-tmac">—</div><div class="kd" id="k-tmac-d">—</div></div><svg class="spark" width="70" height="22" id="k-spark"></svg></div>
-    <div class="kc"><div class="ki" style="background:rgba(167,139,250,.12)">🎯</div><div><div class="kl">Meta TMAC</div><div class="kv">≤ 2h10</div><div class="kd" id="k-meta-s">—</div></div></div>
+    <div class="kc"><div class="ki" style="background:rgba(167,139,250,.12)">🎯</div><div><div class="kl">Meta TMAC</div><div class="kv" id="k-meta-v">≤ <span class="meta-txt">2h10</span></div><div class="kd" id="k-meta-s">—</div></div></div>
     <div class="kc"><div class="ki" style="background:rgba(0,212,255,.12)">🚛</div><div><div class="kl">Caminhões</div><div class="kv" style="color:var(--bl)" id="k-total">—</div><div class="kd" id="k-total-d">—</div></div></div>
     <div class="kc"><div class="ki" style="background:rgba(0,232,150,.12)">✅</div><div><div class="kl">Concluídos</div><div class="kv" style="color:var(--gr)" id="k-conc">—</div><div class="kd" style="color:var(--t2)">Taxa de conclusão <span id="k-taxa">—</span></div></div></div>
-    <div class="kc"><div class="ki" style="background:rgba(0,232,150,.12)">📈</div><div><div class="kl">SLA (≤ 2h10)</div><div class="kv" style="color:var(--gr)" id="k-sla">—</div><div class="kd" id="k-sla-d">—</div></div></div>
+    <div class="kc"><div class="ki" style="background:rgba(0,232,150,.12)">📈</div><div><div class="kl">SLA (<span id="k-sla-meta">≤ <span class="meta-txt">2h10</span></span>)</div><div class="kv" style="color:var(--gr)" id="k-sla">—</div><div class="kd" id="k-sla-d">—</div></div></div>
+  </div>
+  <div class="card" id="cmp-unidades" style="display:none;margin-bottom:14px">
+    <div class="ct"><span class="i">🏭</span> Comparativo por unidade<span class="sc sc-p">PERÍODO</span></div>
+    <div id="cmp-unidades-body"></div>
   </div>
 
   <div class="row" style="grid-template-columns:2.1fr 1fr 1.1fr">
@@ -693,7 +707,7 @@ table.hm{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fix
   <div class="kstrip" style="grid-template-columns:repeat(4,1fr)">
     <div class="kc"><div class="ki" style="background:rgba(255,159,67,.12)">⏱️</div><div><div class="kl">TMAC Médio Geral</div><div class="kv" style="color:var(--tm)" id="pk-tmac">—</div><div class="kd" id="pk-tmac-d">—</div></div></div>
     <div class="kc"><div class="ki" style="background:rgba(255,208,0,.12)">⭐</div><div><div class="kl">Placa mais frequente (semana)</div><div class="kv" style="color:var(--bl);letter-spacing:1px" id="pk-placa">—</div><div class="kd" style="color:var(--t2)" id="pk-placa-s">—</div></div></div>
-    <div class="kc"><div class="ki" style="background:rgba(255,68,102,.12)">🚨</div><div><div class="kl">Acima de 2h10</div><div class="kv" style="color:var(--rd)" id="pk-acima">—</div><div class="kd" style="color:var(--t2)" id="pk-acima-s">—</div></div></div>
+    <div class="kc"><div class="ki" style="background:rgba(255,68,102,.12)">🚨</div><div><div class="kl">Acima de <span class="meta-txt">2h10</span></div><div class="kv" style="color:var(--rd)" id="pk-acima">—</div><div class="kd" style="color:var(--t2)" id="pk-acima-s">—</div></div></div>
     <div class="kc"><div class="ki" style="background:rgba(0,232,150,.12)">📋</div><div><div class="kl">Taxa de justificativa</div><div class="kv" style="color:var(--ye)" id="pk-just">—</div><div class="kd" id="pk-just-s">—</div></div></div>
   </div>
   <div class="row" style="grid-template-columns:1.2fr 1fr 1fr">
@@ -728,6 +742,7 @@ table.hm{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fix
 
 <!-- ═════════════ ABA 5 — ESTATÍSTICA & PREVISÃO ═════════════ -->
 <section class="tab" id="tab-stat" data-titulo="📐 Estatística & Previsão — Distribuição do TMAC e tendência futura">
+  <div id="aviso-stat-todas"></div>
   <div class="card" style="margin-bottom:12px">
     <div class="ct"><span class="i">📐</span> Estatísticas Descritivas<span class="sc sc-w">SEMANA</span></div>
     <div id="stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px"></div>
@@ -818,6 +833,9 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-ap
 import{getFirestore,collection,onSnapshot,query,orderBy,getDocs}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 import{turnoDe,diaDoTurno,isoDiaDoTurno,periodoTemLegado,turnosDoPeriodo,mostrarTurnosLegados,injetarCssTurnos,rotuloTurno,TURNOS_INFO,TURNOS_TODOS,vincularTurnosLegados}from"./turnos.js";
 injetarCssTurnos();
+import{UNIDADES,getConfig,unidadeDe,filtrarPorUnidade,getUnidadeGestao,setUnidadeGestao}from"./unidade.js";
+let MUN=getUnidadeGestao(); // quixere | pecem | todas (mesma escolha do Master)
+let RAW=[];                 // todos os caminhoes; ALL = RAW filtrado pela unidade
 
 const app=initializeApp({apiKey:"AIzaSyCMacFP0kGkgOTCqdWzf6Y65LN2q4tw28Y",authDomain:"cimento-6163b.firebaseapp.com",projectId:"cimento-6163b",storageBucket:"cimento-6163b.firebasestorage.app",messagingSenderId:"773785464621",appId:"1:773785464621:web:02dc9de04a7e2af231ada4"});
 const db=getFirestore(app);
@@ -940,7 +958,9 @@ document.addEventListener("visibilitychange",()=>{
 // Leitura do Firestore só começa depois do login do Administrador
 function iniciarDados(){
 onSnapshot(query(collection(db,"caminhoes_rastreio"),orderBy("criadoEm","desc")),snap=>{
-  ALL=snap.docs.map(d=>({id:d.id,...d.data()}));
+  RAW=snap.docs.map(d=>({id:d.id,...d.data()}));
+  ALL=filtrarPorUnidade(RAW,MUN);
+  calcularTMFI();
   invalidarCache();
   document.getElementById("loading-wrap").style.display="none";
   document.getElementById("content").style.display="block";
@@ -997,7 +1017,7 @@ window.showTab=(id,el)=>{
   document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("on",n.dataset.t===id));
   document.querySelectorAll("#content .tab").forEach(t=>t.classList.toggle("on",t.id===id));
   document.getElementById("h-tit").textContent=TAB_TIT[id][0];
-  document.getElementById("h-sub").textContent=TAB_TIT[id][1];
+  document.getElementById("h-sub").textContent=TAB_TIT[id][1].split("2h10").join(META_TXT);
   if(NOVAS.includes(id))renderNova(id);else renderAnalisesAntigas(id);
   window.scrollTo({top:0,behavior:"smooth"});
 };
@@ -1025,6 +1045,7 @@ function atualizarChips(){
   set("chip-carga",CAR[MTC]||MTC);
   set("chip-cimento",!MCI.size?"Todos":MCI.size===1?[...MCI][0]:[...MCI].join(" + "));
   set("chip-empresa",EMP[MEMP]||MEMP);
+  act("chip-w-unidade",MUN!=="quixere");
   act("chip-w-periodo",horaOn);act("chip-w-turno",MT!=="t");act("chip-w-carga",MTC!=="t");
   act("chip-w-cimento",MCI.size);act("chip-w-empresa",MEMP!=="t");
   // Cimento: marca as opções
@@ -1062,6 +1083,8 @@ function atualizarContagens(){
   const{s,e}=getPeriodRange();
   const base=memo("baseData",()=>ALL.filter(c=>{const dr=dataRef(c);return dr&&dr>=s&&dr<=e;}));
   const put=(id,n)=>{const el=document.getElementById(id);if(el)el.textContent=n;};
+  {const rb=RAW.filter(c=>{const dr=dataRef(c);return dr&&dr>=s&&dr<=e;});
+   Object.keys(UNIDADES).forEach(u=>put("ct-un-"+u,rb.filter(c=>unidadeDe(c)===u).length));put("ct-un-todas",rb.length);}
   const lt=applyNonDateFilters(base,"turno");
   put("ct-tu-t",lt.length);
   TURNOS_TODOS.forEach(t=>put("ct-tu-"+t,lt.filter(c=>getTurno(getTS(c,"entrada","ts"))===t).length));
@@ -1074,7 +1097,7 @@ function atualizarContagens(){
   put("ct-ci-t",tot);
   const br=(id,n)=>{const el=document.getElementById(id);if(el)el.style.width=(tot?Math.round(n/tot*100):0)+"%";};
   br("br-ci-t",tot);
-  ["CP II F","CP III","CP V"].forEach(v=>{const k=v.replace(/ /g,"_");const n=li.filter(c=>cimentoDe(c)===v).length;put("ct-ci-"+k,n);br("br-ci-"+k,n);});
+  ["CP II F","CP III","CP V","CP IV"].forEach(v=>{const k=v.replace(/ /g,"_");const n=li.filter(c=>cimentoDe(c)===v).length;put("ct-ci-"+k,n);br("br-ci-"+k,n);});
 }
 
 // ── Popovers dos chips ──────────────────────────────────────────────────
@@ -1415,11 +1438,29 @@ function computeEtapaData(list){
 }
 
 // ── Helpers do layout executivo ─────────────────────────────────────────
-const META_TMAC_MS=130*60*1000; // 2h10
+// Meta de TMAC da unidade escolhida (Quixere 2h10, Pecem 1h30).
+// Em "Todas": cada caminhao e medido pela meta da sua unidade (metaDe) e os
+// indicadores agregados usam a meta media ponderada pelos caminhoes do periodo.
+let META_TMAC_MS=130*60*1000,META_MIN=130,META_TXT="2h10";
+function metaDe(c){return getConfig(unidadeDe(c)).metas.tmac;}
+function txtMeta(ms){const m=Math.round(ms/60000);return Math.floor(m/60)+"h"+String(m%60).padStart(2,"0");}
+function atualizarMeta(lista){
+  if(MUN!=="todas"){META_TMAC_MS=getConfig(MUN).metas.tmac;META_TXT=txtMeta(META_TMAC_MS);}
+  else{
+    const l=(lista||[]).filter(c=>c.setorAtual==="concluido");
+    META_TMAC_MS=l.length?l.reduce((s,c)=>s+metaDe(c),0)/l.length:getConfig("quixere").metas.tmac;
+    META_TXT=Object.keys(UNIDADES).map(u=>txtMeta(getConfig(u).metas.tmac)).join("/");
+  }
+  META_MIN=META_TMAC_MS/60000;
+  document.querySelectorAll(".meta-txt").forEach(s=>s.textContent=META_TXT);
+  const mv=document.getElementById("k-meta-v");
+  if(mv)mv.innerHTML=MUN==="todas"?Object.keys(UNIDADES).map(u=>`<span style="font-size:15px">${getConfig(u).sigla} ≤ ${txtMeta(getConfig(u).metas.tmac)}</span>`).join(" · "):`≤ <span class="meta-txt">${META_TXT}</span>`;
+  const sm=document.getElementById("k-sla-meta");if(sm)sm.textContent=MUN==="todas"?"meta de cada unidade":"≤ "+META_TXT;
+}
 function kpiStats(l){
   const tt=l.map(calcTMAC).filter(v=>v!=null);
   return{n:l.length,conc:l.filter(c=>c.setorAtual==="concluido").length,tmac:avg(tt),
-    sla:tt.length?Math.round(tt.filter(t=>t<=META_TMAC_MS).length/tt.length*100):null};
+    sla:tt.length?Math.round(l.filter(c=>{const t=calcTMAC(c);return t!=null&&t<=metaDe(c);}).length/tt.length*100):null};
 }
 // Variação formatada. invert=true quando cair é bom (tempo). pp=true mostra em pontos percentuais.
 function deltaHtml(cur,prev,invert,pp,suf){
@@ -1458,11 +1499,75 @@ function donutHtml(itens,centro){
 }
 
 // ── Render ────────────────────────────────────────────────────────────────
+// ── Unidade ─────────────────────────────────────────────────────────────
+function cargasVisiveis(){const l=MUN==="todas"?Object.keys(UNIDADES):[MUN];return[...new Set(l.flatMap(u=>getConfig(u).cargas.map(x=>x.id)))];}
+function cimentosVisiveis(){const l=MUN==="todas"?Object.keys(UNIDADES):[MUN];return[...new Set(l.flatMap(u=>getConfig(u).cimentos))];}
+function aplicarFiltrosUnidade(){
+  const cv=cargasVisiveis(),ci=cimentosVisiveis();
+  document.querySelectorAll("#fp-carga .ttb").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/'([^']+)'/);if(!m||m[1]==="t")return;const ok=cv.includes(m[1]);b.style.display=ok?"":"none";if(!ok&&MTC===m[1]){MTC="t";document.querySelectorAll(".ttb").forEach(x=>x.classList.toggle("on",(x.getAttribute("onclick")||"").includes("'t'")));}});
+  document.querySelectorAll("#fp-cimento .ci-opt").forEach(b=>{const v=b.dataset.ci;if(v==="t")return;const ok=ci.includes(v);b.style.display=ok?"":"none";if(!ok&&MCI.has(v)){MCI.delete(v);b.classList.remove("on");}});
+  document.querySelectorAll("#fp-unidade .un-opt").forEach(b=>b.classList.toggle("on",b.dataset.un===MUN));
+  const ch=document.getElementById("chip-unidade");if(ch)ch.textContent=MUN==="todas"?"Todas":getConfig(MUN).nome;
+  const ts=document.getElementById("tab-stat");
+  if(ts){ts.classList.toggle("bloq",MUN==="todas");const av=document.getElementById("aviso-stat-todas");if(av&&MUN==="todas")av.innerHTML=avisoEscolherUnidade();}
+}
+window.setUnidadeA=u=>{
+  MUN=setUnidadeGestao(u);closeFPops();
+  ALL=filtrarPorUnidade(RAW,MUN);
+  aplicarFiltrosUnidade();invalidarCache();render();
+};
+function avisoEscolherUnidade(){
+  return`<div class="card" style="text-align:center;padding:40px 20px"><div style="font-size:34px;margin-bottom:8px">📍</div><div style="font:800 18px 'Rajdhani',sans-serif;margin-bottom:6px">Escolha uma unidade</div><div style="color:var(--t2);font-size:13px;max-width:520px;margin:0 auto 16px">Esta aba usa médias históricas, limites de controle e previsões. Elas são calculadas separadamente para cada unidade, porque Quixeré e Pecém têm metas e processos diferentes.</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="metric-btn on" onclick="setUnidadeA('quixere')">📍 Ver Quixeré</button><button class="metric-btn on" onclick="setUnidadeA('pecem')" style="border-color:#a78bfa;color:#a78bfa">📍 Ver Pecém</button></div></div>`;
+}
+// TMFI (mesma regra do Master): inicio - ultima saida de outra placa na mesma etapa e unidade, so se a placa ja estava pronta
+let TMFI_MAP=new Map();
+function prontoPara(c,et){
+  if(et==="triagem")return getTS(c,"portaria","fim")||(c.posto1ConfirmadoEm?.toDate?c.posto1ConfirmadoEm.toDate():null);
+  if(et==="carregamento")return getTS(c,"triagem","fim");
+  if(et==="enlonamento")return getTS(c,"carregamento","fim");
+  return null;
+}
+function fimAntesDe(arr,t){let lo=0,hi=arr.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(arr[m]<=t){r=m;lo=m+1;}else hi=m-1;}return r>=0?arr[r]:null;}
+function calcularTMFI(){
+  TMFI_MAP=new Map();const porUn={};
+  RAW.forEach(c=>{const u=unidadeDe(c);(porUn[u]=porUn[u]||[]).push(c);});
+  const et={tri:"triagem",car:"carregamento",enl:"enlonamento"};
+  Object.values(porUn).forEach(l=>{
+    const fins={};Object.entries(et).forEach(([k,n])=>{fins[k]=l.map(c=>getTS(c,n,"fim")).filter(Boolean).map(d=>d.getTime()).sort((a,b)=>a-b);});
+    l.forEach(c=>{const r={};Object.entries(et).forEach(([k,n])=>{const ini=getTS(c,n,"inicio");if(!ini)return;const t=ini.getTime();const u=fimAntesDe(fins[k],t);if(u==null)return;const p=prontoPara(c,n);if(!p||p.getTime()>u)return;r[k]=t-u;});TMFI_MAP.set(c.id,r);});
+  });
+}
+function tmfDe(c){
+  const semEnl=c.tipoCarga==="granel"||c.subtipoCarga==="Granel"||c.subtipoCarga==="Container";
+  const b=semEnl?getTS(c,"carregamento","fim"):getTS(c,"enlonamento","fim"),f=getTS(c,"faturamento","ts");
+  return(b&&f&&f>=b)?f-b:null;
+}
+function renderComparativoUnidades(){
+  const box=document.getElementById("cmp-unidades");if(!box)return;
+  if(MUN!=="todas"){box.style.display="none";return;}
+  box.style.display="";
+  const l=getList();
+  const linhas=Object.keys(UNIDADES).map(u=>{
+    const cfg=getConfig(u),lu=l.filter(c=>unidadeDe(c)===u);
+    const tt=lu.map(calcTMAC).filter(v=>v!=null),tmac=avg(tt);
+    const sla=tt.length?Math.round(lu.filter(c=>{const t=calcTMAC(c);return t!=null&&t<=cfg.metas.tmac;}).length/tt.length*100):null;
+    const meds=["tri","car","enl"].map(k=>avg(lu.map(c=>TMFI_MAP.get(c.id)?.[k]).filter(v=>v!=null))).filter(v=>v!=null);
+    const tmfi=meds.length?meds.reduce((a,b)=>a+b,0)/meds.length:null;
+    const tmf=avg(lu.filter(c=>c.setorAtual==="concluido").map(tmfDe).filter(v=>v!=null));
+    const cor=(v,m)=>v==null?"":v<=m?"color:var(--gr);font-weight:700":"color:var(--rd);font-weight:700";
+    return`<tr><td style="color:${cfg.cor};font-weight:800">📍 ${cfg.nome}</td><td class="c">${lu.length}</td><td class="c">${lu.filter(c=>c.setorAtual==="concluido").length}</td><td class="c" style="${cor(tmac,cfg.metas.tmac)}">${tmac?durStr(tmac):"—"}</td><td class="c">≤ ${txtMeta(cfg.metas.tmac)}</td><td class="c" style="${sla==null?"":sla>=90?"color:var(--gr);font-weight:700":"color:var(--rd);font-weight:700"}">${sla!=null?sla+"%":"—"}</td><td class="c" style="${cor(tmfi,20*60000)}">${tmfi!=null?durStr(tmfi):"—"}</td><td class="c" style="${cor(tmf,cfg.metas.tmf)}">${tmf!=null?durStr(tmf):"—"}</td></tr>`;
+  }).join("");
+  document.getElementById("cmp-unidades-body").innerHTML=`<table class="dt"><tr><th>Unidade</th><th class="c">Caminhões</th><th class="c">Concluídos</th><th class="c">TMAC</th><th class="c">Meta</th><th class="c">SLA (meta 90%)</th><th class="c">TMFI Geral (≤ 20 min)</th><th class="c">TMF · Fila</th></tr>${linhas}</table>`;
+}
+aplicarFiltrosUnidade();
+
 function render(){
   // [PERF] Novo ciclo: descarta render agendado (este já cobre) e recalcula as listas uma vez
   if(RENDER_TIMER){clearTimeout(RENDER_TIMER);RENDER_TIMER=null;}
   invalidarCache();
   const list=getList();
+  atualizarMeta(list);
+  renderComparativoUnidades();
   const conc=list.filter(c=>c.setorAtual==="concluido");
 
   // TMAC geral
@@ -1528,10 +1633,10 @@ function render(){
     elGauge.innerHTML=`<svg viewBox="0 0 220 135" style="width:100%;max-width:260px">
       <path d="M25,115 A85,85 0 0 1 195,115" fill="none" stroke="var(--bg4)" stroke-width="18" stroke-linecap="round"/>
       ${tmacMedio?`<path d="M25,115 A85,85 0 0 1 ${pt(tmacMedio/ESC)}" fill="none" stroke="${cor}" stroke-width="18" stroke-linecap="round"/>`:""}
-      <circle cx="${mx}" cy="${my}" r="4" fill="var(--tm)" stroke="var(--bg2)" stroke-width="2"><title>Meta 2h10</title></circle>
+      <circle cx="${mx}" cy="${my}" r="4" fill="var(--tm)" stroke="var(--bg2)" stroke-width="2"><title>Meta ${META_TXT}</title></circle>
       ${dif?`<rect x="150" y="10" width="64" height="20" rx="10" fill="${cor}"/><text x="182" y="24" text-anchor="middle" font-size="10" font-weight="800" fill="#04140c">${dif}</text>`:""}
       <text x="110" y="100" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="34" font-weight="800" fill="var(--tx)">${tmacMedio?durStr(tmacMedio):"—"}</text>
-      <text x="110" y="118" text-anchor="middle" font-size="10" fill="var(--t2)">Meta: 2h10</text>
+      <text x="110" y="118" text-anchor="middle" font-size="10" fill="var(--t2)">Meta: ${META_TXT}</text>
       <text x="18" y="132" font-size="9" fill="var(--t3)">0</text><text x="188" y="132" font-size="9" fill="var(--t3)">3h00</text>
     </svg>
     <div class="mini" style="margin-top:6px;grid-template-columns:1fr 1fr">
@@ -1590,6 +1695,7 @@ function render(){
     {id:"bigbag",  lb:"<img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjAwIDI0MCIgcm9sZT0iaW1nIj4KPHRpdGxlPkJpZyBiYWc8L3RpdGxlPgo8ZGVzYz5JbHVzdHJhw6fDo28gZGUgdW0gYmlnIGJhZyBicmFuY28gY29tIGFsw6dhczwvZGVzYz4KPCEtLSBBbMOnYXMgLS0+CjxyZWN0IHg9IjU1IiB5PSIxNSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI2RkZDhkMCIgc3Ryb2tlPSIjYmJiOGIwIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSIxMjciIHk9IjE1IiB3aWR0aD0iMTgiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZGRkOGQwIiBzdHJva2U9IiNiYmI4YjAiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjwhLS0gQWJlcnR1cmEgYWzDp2FzIChsb29wcykgLS0+CjxyZWN0IHg9IjUzIiB5PSI4IiB3aWR0aD0iMjIiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYmI4YjAiIHN0cm9rZS13aWR0aD0iMyIvPgo8cmVjdCB4PSIxMjUiIHk9IjgiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JiYjhiMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjwhLS0gQ29ycG8gcHJpbmNpcGFsIC0tPgo8cmVjdCB4PSIyMCIgeT0iNDgiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTY1IiByeD0iNiIgZmlsbD0iI2U4ZTRkZSIvPgo8IS0tIEZhY2UgZnJvbnRhbCBtYWlzIGNsYXJhIC0tPgo8cmVjdCB4PSIyNSIgeT0iNTMiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTU1IiByeD0iNCIgZmlsbD0iI2YwZWNlNiIvPgo8IS0tIENvc3R1cmFzIHZlcnRpY2FpcyAtLT4KPGxpbmUgeDE9IjM1IiB5MT0iNTMiIHgyPSIzNSIgeTI9IjIwOCIgc3Ryb2tlPSIjZDBjY2M2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIi8+CjxsaW5lIHgxPSIxNjUiIHkxPSI1MyIgeDI9IjE2NSIgeTI9IjIwOCIgc3Ryb2tlPSIjZDBjY2M2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIi8+CjwhLS0gQ29zdHVyYXMgaG9yaXpvbnRhaXMgLS0+CjxsaW5lIHgxPSIyNSIgeTE9IjEwMCIgeDI9IjE3NSIgeTI9IjEwMCIgc3Ryb2tlPSIjZDBjY2M2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIi8+CjxsaW5lIHgxPSIyNSIgeTE9IjE2MCIgeDI9IjE3NSIgeTI9IjE2MCIgc3Ryb2tlPSIjZDBjY2M2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIi8+CjwhLS0gUmVmb3LDp28gdG9wbyAtLT4KPHJlY3QgeD0iMjAiIHk9IjQ4IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE0IiByeD0iNCIgZmlsbD0iI2Q4ZDRjZSIvPgo8IS0tIFJlZm9yw6dvIGJhc2UgLS0+CjxyZWN0IHg9IjIwIiB5PSIyMDAiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTMiIHJ4PSI0IiBmaWxsPSIjZDBjY2M2Ii8+CjwhLS0gUmVmb3LDp28gY2FudG9zIC0tPgo8cmVjdCB4PSIyMCIgeT0iNDgiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNjUiIHJ4PSI0IiBmaWxsPSIjZDhkNGNlIi8+CjxyZWN0IHg9IjE2NCIgeT0iNDgiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNjUiIHJ4PSI0IiBmaWxsPSIjZDhkNGNlIi8+CjwhLS0gVGV4dG8gQklHIEJBRyAtLT4KPHRleHQgeD0iMTAwIiB5PSIxMzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNhOGE0OWUiIGxldHRlci1zcGFjaW5nPSIxIj5CSUcgQkFHPC90ZXh0Pgo8dGV4dCB4PSIxMDAiIHk9IjE1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZpbGw9IiNiOGI0YWUiPjEwMDAga2c8L3RleHQ+CjwhLS0gU29tYnJhIGJhc2UgLS0+CjxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMTgiIHJ4PSI3OCIgcnk9IjciIGZpbGw9IiNjMGJjYjYiIG9wYWNpdHk9IjAuNSIvPgo8L3N2Zz4K' style='width:13px;height:16px;object-fit:contain;vertical-align:middle;margin-right:4px'> Big Bag", cls:"tipo-bb tipo-crd", cor:"#00e896"},
   ];
 
+  {const cv=cargasVisiveis();for(let k=tipos.length-1;k>=0;k--)if(!cv.includes(tipos[k].id))tipos.splice(k,1);}
   const allPeriod=ALL.filter(c=>{const{s,e}=periodDates(MP);const dr=dataRef(c);return dr&&dr>=s&&dr<=e;});
 
   // Participação no volume (rosca) — mesma base do antigo "Volume por Tipo de Carga"
@@ -1606,7 +1712,7 @@ function render(){
 
   setH("tipo-tmac-chart",tipoTmacs.some(t=>t.qtd)
     ?tipoTmacs.map(t=>`<div class="hb"><span class="l">${t.lb}</span><div class="tr"><div class="f" style="width:${t.avg?Math.max(Math.round(t.avg/maxTipo*100),6):0}%;background:${t.avg&&t.avg>META_TMAC_MS?"var(--rd)":t.cor}"></div></div><span class="v">${t.avg?durStr(t.avg):"—"} · ${t.qtd}</span></div>`).join("")
-      +`<div style="font-size:9px;color:var(--t3);margin-top:6px">TMAC médio · quantidade de caminhões. Barra vermelha = acima de 2h10.</div>`
+      +`<div style="font-size:9px;color:var(--t3);margin-top:6px">TMAC médio · quantidade de caminhões. Barra vermelha = acima de ${META_TXT}.</div>`
     :`<div class="empty-state">Sem dados suficientes</div>`);
 
   const crossTurnos=turnosDoPeriodo(periodDates(MP).s).map(id=>({id,lb:"Turno "+id+(TURNOS_INFO[id].legado?" (até 16/12)":"")}));
@@ -1636,14 +1742,14 @@ function render(){
   if(elCross) elCross.innerHTML=tbl;
 
   // ── Justificativas ────────────────────────────────────────────────────
-  const LIMITE_MS=130*60*1000;
+  // limite = meta da unidade de cada caminhao
   const MOTIVOS=["Motivo 1","Motivo 2","Motivo 3","Motivo 4","Motivo 5","Motivo 6","Motivo 7","Outros"];
   const atrasados=ALL.filter(c=>{
     const{s,e}=periodDates(MP);
     const dr=dataRef(c);
     if(!dr||dr<s||dr>e||!tmacElegivel(c))return false;
     const t=calcTMAC(c);
-    return t!=null&&t>LIMITE_MS;
+    return t!=null&&t>metaDe(c);
   });
   const comJust=atrasados.filter(c=>c.justificativa&&c.justificativa.motivo);
   const semJust=atrasados.filter(c=>!(c.justificativa&&c.justificativa.motivo));
@@ -1678,7 +1784,7 @@ function render(){
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
         <div class="bar-row" style="flex-direction:column;align-items:flex-start;background:var(--bg3);border-radius:var(--rs);padding:10px;gap:2px">
           <span style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:800;color:var(--rd)">${atrasados.length}</span>
-          <span style="font-size:9px;color:var(--t2);text-transform:uppercase;letter-spacing:.4px">Acima de 2h10</span>
+          <span style="font-size:9px;color:var(--t2);text-transform:uppercase;letter-spacing:.4px">Acima de ${META_TXT}</span>
         </div>
         <div class="bar-row" style="flex-direction:column;align-items:flex-start;background:var(--bg3);border-radius:var(--rs);padding:10px;gap:2px">
           <span style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:800;color:var(--gr)">${comJust.length}</span>
@@ -1706,7 +1812,7 @@ function render(){
   const motOutros=motivoEntries.slice(4).reduce((a,[,n])=>a+n,0);
   if(motOutros)motTop.push({lb:"Outros",v:motOutros,cor:"var(--t3)"});
   setH("motivos-donut",motTop.length?donutHtml(motTop,[comJust.length,"justificados"])
-    :`<div class="empty-state" style="padding:20px 0">${atrasados.length?"Nenhum atraso justificado ainda":"Sem atrasos acima de 2h10 no período"}</div>`);
+    :`<div class="empty-state" style="padding:20px 0">${atrasados.length?"Nenhum atraso justificado ainda":"Sem atrasos acima de "+META_TXT+" no período"}</div>`);
 
   // ── Fatores de impacto + Recomendações (período filtrado) ─────────────
   const picoQtd=hourMap[pico]||0;
@@ -1723,7 +1829,7 @@ function render(){
   const recs=[];
   if(picoQtd>=3)recs.push(`Escalonar as entradas das ${String(pico).padStart(2,"0")}h–${String((pico+1)%24).padStart(2,"0")}h (pico de ${picoQtd} caminhões).`);
   if(gargEtapa&&gargEtapa.exc>0)recs.push(`Reforçar ${gargEtapa.nome} (${gargEtapa.empresa}): média ${durStr(gargEtapa.avg)}, meta ≤ ${gargEtapa.meta} min.`);
-  if(piorTurnoP&&piorTurnoP.tmac>META_TMAC_MS)recs.push(`Revisar a escala do Turno ${piorTurnoP.id}: TMAC ${durStr(piorTurnoP.tmac)}, acima de 2h10.`);
+  if(piorTurnoP&&piorTurnoP.tmac>META_TMAC_MS)recs.push(`Revisar a escala do Turno ${piorTurnoP.id}: TMAC ${durStr(piorTurnoP.tmac)}, acima de ${META_TXT}.`);
   if(semJust.length)recs.push(`Registrar ${semJust.length} justificativa${semJust.length>1?"s":""} pendente${semJust.length>1?"s":""} → <a href="/justificativas" style="color:var(--bl)">/justificativas</a>`);
   setH("recomendacoes",recs.length
     ?recs.map(r=>`<div class="ins"><span class="ok">✔</span><span>${r}</span></div>`).join("")
@@ -1779,7 +1885,7 @@ function renderRankingEGargalo(list,tmacMedio){
     const it=[];
     if(top)it.push(`<span class="ok">✔</span><span><b>${top.pl}</b> é a placa mais recorrente da semana (${top.count} visitas).</span>`);
     if(melhor)it.push(`<span class="ok">✔</span><span>Melhor TMAC entre as recorrentes: <b>${melhor.pl}</b> (${durStr(melhor.tmac)}).</span>`);
-    if(acimaMeta.length)it.push(`<span class="wr">⚠</span><span>${acimaMeta.map(r=>"<b>"+r.pl+"</b>").join(", ")} recorrente${acimaMeta.length>1?"s":""} acima de 2h10.</span>`);
+    if(acimaMeta.length)it.push(`<span class="wr">⚠</span><span>${acimaMeta.map(r=>"<b>"+r.pl+"</b>").join(", ")} recorrente${acimaMeta.length>1?"s":""} acima de ${META_TXT}.</span>`);
     it.push(`<span class="nt">ℹ</span><span>${recorr} placa${recorr!==1?"s":""} voltaram mais de uma vez na semana.</span>`);
     elPi.innerHTML=ranking.length?it.map(x=>`<div class="ins">${x}</div>`).join(""):`<div class="empty-state">Sem dados na semana atual</div>`;
   }
@@ -1971,7 +2077,7 @@ function renderAvancados(){
   renderRankingEGargalo(list,tmacMedio);
 
   // Insights automáticos
-  const SLA_MS=2*60*60*1000+10*60*1000; // 2h10 (regra de negócio do sistema)
+  const SLA_MS=META_TMAC_MS; // meta da unidade
   const acimaSLA=tmacs.filter(t=>t>SLA_MS).length;
   const pctSLA=tmacs.length?Math.round(acimaSLA/tmacs.length*100):0;
   const piorDia=porSemana.filter(d=>d.count>0).sort((a,b)=>(b.avg||0)-(a.avg||0))[0];
@@ -1988,7 +2094,7 @@ function renderAvancados(){
     insights.push(`📆 <b>${piorDia.lbl}</b> é o dia com maior TMAC médio dentro da semana atual (${durStr(piorDia.avg)}).`);
   }
   if(tmacs.length){
-    insights.push(pctSLA>0?`⏱ ${pctSLA}% dos caminhões concluídos na semana ultrapassaram o SLA de 2h10 (${acimaSLA} de ${tmacs.length}).`:`✅ Nenhum caminhão concluído ultrapassou o SLA de 2h10 na semana atual.`);
+    insights.push(pctSLA>0?`⏱ ${pctSLA}% dos caminhões concluídos na semana ultrapassaram o SLA de ${META_TXT} (${acimaSLA} de ${tmacs.length}).`:`✅ Nenhum caminhão concluído ultrapassou o SLA de ${META_TXT} na semana atual.`);
   }
   const elIns=document.getElementById("insights-box");
   if(elIns){
@@ -2008,7 +2114,7 @@ function renderAvancados(){
 //  - Volume meta: média histórica diária x dias do período filtrado
 function renderExecutivo(ctx){
   const{list,conc,tmacs,tmacMedio,ontemList,ontemConc,ontemTmacs,ontemTmacMedio,empresaData}=ctx;
-  const SLA_MS=2*60*60*1000+10*60*1000;
+  const SLA_MS=META_TMAC_MS;
 
   const dentroSLA=tmacs.length?Math.round(tmacs.filter(t=>t<=SLA_MS).length/tmacs.length*100):0;
   const ontemDentroSLA=ontemTmacs.length?Math.round(ontemTmacs.filter(t=>t<=SLA_MS).length/ontemTmacs.length*100):0;
@@ -2061,7 +2167,7 @@ function renderExecutivo(ctx){
       ekCard("Caminhões Recebidos",list.length,metaVolume,trendPct(list.length,ontemList.length,false),metaVolume?Math.round(list.length/metaVolume*100):null)+
       ekCard("Caminhões Concluídos",conc.length,"—",trendPct(conc.length,ontemConc.length,false),null)+
       ekCard("TMAC Médio",tmacMedio?durStr(tmacMedio):"—",durStr(metaTMAC),trendPct(tmacMedio,ontemTmacMedio,true),tmacMedio?Math.round(metaTMAC/tmacMedio*100):null)+
-      ekCard("SLA (dentro de 2h10)",dentroSLA+"%",metaSLA+"%",trendPct(dentroSLA,ontemDentroSLA,false),Math.round(dentroSLA/metaSLA*100))+
+      ekCard("SLA (dentro de "+META_TXT+")",dentroSLA+"%",metaSLA+"%",trendPct(dentroSLA,ontemDentroSLA,false),Math.round(dentroSLA/metaSLA*100))+
       ekCard("Produtividade/Hora",prodHora,metaProd+"/h",trendPct(prodHora,prodHoraOntem,false),metaProd?Math.round(prodHora/metaProd*100):null)+
       ekCard("Tempo Produtivo Médio",tProdutivo?durStr(tProdutivo):"—","—",trendPct(tProdutivo,tProdutivoOntem,false),null)+
       ekCard("Tempo Ocioso Médio",tOcioso?durStr(tOcioso):"—","—",trendPct(tOcioso,tOciosoOntem,true),null);
@@ -2110,7 +2216,7 @@ function renderExecutivo(ctx){
     const pct=Math.round((tmacMedio-ontemTmacMedio)/ontemTmacMedio*100);
     bullets.push(pct>0?`TMAC aumentou ${pct}% em relação ao D-1.`:pct<0?`TMAC caiu ${Math.abs(pct)}% em relação ao D-1.`:`TMAC estável em relação ao D-1.`);
   }
-  bullets.push(ontemDentroSLA?(dentroSLA<ontemDentroSLA?`SLA caiu para ${dentroSLA}% (era ${ontemDentroSLA}% no D-1).`:dentroSLA>ontemDentroSLA?`SLA subiu para ${dentroSLA}% (era ${ontemDentroSLA}% no D-1).`:`SLA estável em ${dentroSLA}%.`):`SLA atual: ${dentroSLA}% dos caminhões concluídos dentro de 2h10.`);
+  bullets.push(ontemDentroSLA?(dentroSLA<ontemDentroSLA?`SLA caiu para ${dentroSLA}% (era ${ontemDentroSLA}% no D-1).`:dentroSLA>ontemDentroSLA?`SLA subiu para ${dentroSLA}% (era ${ontemDentroSLA}% no D-1).`:`SLA estável em ${dentroSLA}%.`):`SLA atual: ${dentroSLA}% dos caminhões concluídos dentro de ${META_TXT}.`);
   if(empresaData.length&&tmacMedio){
     const pctEtapa=Math.round(empresaData[0].avg/tmacMedio*100);
     bullets.push(`${empresaData[0].etapa} (${empresaData[0].lbl}) representa ${pctEtapa}% do tempo total do TMAC — maior gargalo do processo.`);
@@ -2159,7 +2265,7 @@ function renderForecast(){
     return;
   }
 
-  const SLA_MS=2*60*60*1000+10*60*1000;
+  const SLA_MS=META_TMAC_MS;
   const valores=dias.map(d=>{
     const itens=porDia[d];
     const conc=itens.filter(c=>c.setorAtual==="concluido");
@@ -2242,7 +2348,7 @@ function renderSimulador(){
   const el=document.getElementById("sim-resultado");
   if(!el)return;
 
-  const SLA_MS=2*60*60*1000+10*60*1000;
+  const SLA_MS=META_TMAC_MS;
   const stageMap={portaria:["portaria","inicio","fim"],triagem:["triagem","inicio","fim"],carregamento:["carregamento","inicio","fim"],enlonamento:["enlonamento","inicio","fim"]};
   const[sn,ini,fim]=stageMap[SIMETAPA];
   const reducaoMs=SIMREDUCAO*60*1000;
@@ -2278,7 +2384,7 @@ function renderSimulador(){
 // ── Módulo 6: Pareto e Causas ────────────────────────────────────────────────
 function renderCausas(){
   const list=getWeekList();
-  const SLA_MS=2*60*60*1000+10*60*1000;
+  const SLA_MS=META_TMAC_MS;
 
   // Pareto de motivos
   const elP=document.getElementById("pareto-chart");
@@ -2469,7 +2575,7 @@ function renderEstatistica(){
     const bins=Array.from({length:NBINS},()=>0);
     tmacs.forEach(v=>{const idx=Math.min(NBINS-1,Math.floor((v-min)/binW));bins[idx]++;});
     const maxBin=Math.max(...bins,1);
-    const SLA_MS=2*60*60*1000+10*60*1000;
+    const SLA_MS=META_TMAC_MS;
     const slaInRange=SLA_MS>=min&&SLA_MS<=max;
     const Wc=600,Hc=130,barGap=6;
     const barW=(Wc-20)/NBINS-barGap;
@@ -2482,7 +2588,7 @@ function renderEstatistica(){
     let slaLine="";
     if(slaInRange){
       const xSla=10+((SLA_MS-min)/(max-min))*(Wc-20);
-      slaLine=`<line x1="${xSla}" y1="8" x2="${xSla}" y2="118" stroke="var(--ye)" stroke-width="1.5" stroke-dasharray="4,3"/><text x="${xSla+4}" y="16" font-size="8" fill="var(--ye)">SLA 2h10</text>`;
+      slaLine=`<line x1="${xSla}" y1="8" x2="${xSla}" y2="118" stroke="var(--ye)" stroke-width="1.5" stroke-dasharray="4,3"/><text x="${xSla+4}" y="16" font-size="8" fill="var(--ye)">SLA ${META_TXT}</text>`;
     }
     const labels=Array.from({length:NBINS+1},(_,i)=>durStr(min+i*binW));
     elH.innerHTML=`<svg viewBox="0 0 ${Wc} ${Hc}" style="width:100%;display:block">${bars}${slaLine}</svg>
@@ -2494,7 +2600,7 @@ function renderEstatistica(){
 // Para Empresa, o TMAC mostrado é o tempo da ETAPA da empresa (não o ciclo todo),
 // e SLA/Qtd/Prod. referem-se aos caminhões que passaram por aquela etapa.
 function perfGrupos(list){
-  const SLA_MS=2*60*60*1000+10*60*1000;
+  const SLA_MS=META_TMAC_MS;
   function statsCiclo(itens){
     const cc=itens.filter(c=>c.setorAtual==="concluido");
     const tt=itens.map(calcTMAC).filter(v=>v!=null);
@@ -2702,7 +2808,7 @@ function renderEvolucao(){
     return;
   }
 
-  const SLA_MS=2*60*60*1000+10*60*1000;
+  const SLA_MS=META_TMAC_MS;
   const valores=dias.map(d=>{
     const itens=porDia[d];
     const conc=itens.filter(c=>c.setorAtual==="concluido");
@@ -2744,7 +2850,7 @@ function renderEvolucao(){
 
   if(elLeg){
     elLeg.innerHTML=`<span><i style="background:var(--bl)"></i>${legendLabelEvo(EVOMET)} diário</span>`+
-      (META!=null?`<span><i style="background:var(--tm)"></i>Meta ${EVOMET==="tmac"?"2h10":EVOMET==="sla"?"90%":"4/h"}</span><span><i style="background:var(--rd)"></i>Fora da meta</span>`:"")+
+      (META!=null?`<span><i style="background:var(--tm)"></i>Meta ${EVOMET==="tmac"?""+META_TXT+"":EVOMET==="sla"?"90%":"4/h"}</span><span><i style="background:var(--rd)"></i>Fora da meta</span>`:"")+
       `<span style="margin-left:auto;color:var(--t3)">${dias[0].split("-").reverse().slice(0,2).join("/")} a ${dias[dias.length-1].split("-").reverse().slice(0,2).join("/")}</span>`;
   }
 }
@@ -2755,7 +2861,7 @@ function renderHeatmap(){
   const list=getWeekList();
   const grid=document.getElementById("heatmap-grid");
   if(!grid)return;
-  const SLA_MS=2*60*60*1000+10*60*1000;
+  const SLA_MS=META_TMAC_MS;
 
   const cells=Array.from({length:7},()=>Array.from({length:24},()=>[]));
   list.forEach(c=>{
@@ -2851,7 +2957,7 @@ window.exportExcel=()=>{
     const en=getTS(c,"entrada","ts");
     const sa=getTS(c,"faturamento","ts");
     const tmac=calcTMAC(c);
-    const row={"Placa":c.placa,"Turno":getTurno(en)||"","AC":c.ac,"Data":c.data||"","Cimento":cimentoDe(c),"Entrada":fmtEx(en),"Setor":c.setorAtual||""};
+    const row={"Unidade":getConfig(unidadeDe(c)).nome,"Placa":c.placa,"Turno":getTurno(en)||"","AC":c.ac,"Data":c.data||"","Cimento":cimentoDe(c),"Entrada":fmtEx(en),"Setor":c.setorAtual||""};
     etapasEx.forEach(e=>{
       const i=getTS(c,e.sn,e.ini),f=getTS(c,e.sn,e.fim);
       row[e.lb+" Ini"]=fmtEx(i);
@@ -3170,10 +3276,12 @@ async function carregarExcluidos(){
 }
 
 // ═════ Controlador ════════════════════════════════════════════════════════
+const ABAS_POR_UNIDADE=["tab-dec","tab-flx","tab-cep","tab-pla"];
 function renderNova(id){
   if(!NOVAS_SUJAS.has(id))return;
   const el=document.getElementById(id);if(!el)return;
   NOVAS_SUJAS.delete(id);
+  if(MUN==="todas"&&ABAS_POR_UNIDADE.includes(id)){el.innerHTML=avisoEscolherUnidade();return;}
   try{el.innerHTML=({"tab-dec":htmlDec,"tab-flx":htmlFlx,"tab-cep":htmlCep,"tab-pla":htmlPla,"tab-dq":htmlDq,"tab-op":htmlOp,"tab-et":htmlEt})[id]();}
   catch(e){console.error("Erro na aba "+id,e);el.innerHTML=`<div class="empty-state">Não foi possível calcular esta aba (${escHtml(e.message)}).</div>`;}
   if((id==="tab-op"||id==="tab-dq")&&EXC_STATUS==="nao")carregarExcluidos();
@@ -3197,9 +3305,9 @@ function radarRisco(){
       if(cond.length<15)cond=hist.filter(h=>h.a[k]!=null&&h.a[k]<=e&&h.T>e);
       if(cond.length<15)cond=hist.filter(h=>h.T>e);
       let P=null,prev=null;
-      if(e>=130)P=1;else if(cond.length){P=cond.filter(h=>h.T>130).length/cond.length;prev=medN(cond.map(h=>h.T));}
+      if(e>=META_MIN)P=1;else if(cond.length){P=cond.filter(h=>h.T>META_MIN).length/cond.length;prev=medN(cond.map(h=>h.T));}
       const fila=lb==="Fila faturamento";
-      const acao=e>=130?"Acima de 2h10 — registrar justificativa":P==null?"—":P>=.6?(fila?"Emitir NF agora":k==="t0"||k==="pi"||k==="pf"?"Chamar para triagem":k==="tf"?"Priorizar doca de carregamento":k==="ci"?"Priorizar o carregamento":k==="cf"?"Chamar enlonamento":"Acompanhar a etapa"):P>=.3?"Acompanhar":"—";
+      const acao=e>=META_MIN?"Acima de "+META_TXT+" — registrar justificativa":P==null?"—":P>=.6?(fila?"Emitir NF agora":k==="t0"||k==="pi"||k==="pf"?"Chamar para triagem":k==="tf"?"Priorizar doca de carregamento":k==="ci"?"Priorizar o carregamento":k==="cf"?"Chamar enlonamento":"Acompanhar a etapa"):P>=.3?"Acompanhar":"—";
       return{c,e,lb,P,prev:prev!=null?m.t0+prev*MINMS:null,acao,n:cond.length};
     }).filter(Boolean).sort((a,b)=>(b.P??-1)-(a.P??-1)||b.e-a.e);
   });
@@ -3286,9 +3394,9 @@ function htmlDec(){
   const arv=arvore(list),alav=[...arv.folhas].sort((a,b)=>b.ganho-a.ganho)[0];
   const cep=serieCEP(),ut=utilizacao(list),dq=qualidadeDados(list);
   const dv=hP>0?Math.round((hA-hP)/hP*100):null;
-  let h=pergN("quais caminhões vão estourar 2h10 se nada for feito, qual alavanca reduz mais o TMAC e quanto custa o atraso.");
+  let h=pergN("quais caminhões vão estourar "+META_TXT+" se nada for feito, qual alavanca reduz mais o TMAC e quanto custa o atraso.");
   h+=`<div class="kstrip">
-    ${kcN("🚨 Em risco agora",emRisco,"P(estourar 2h10) ≥ 60% · "+rr.length+" em processo",emRisco?"var(--rd)":"var(--gr)")}
+    ${kcN("🚨 Em risco agora",emRisco,"P(estourar "+META_TXT+") ≥ 60% · "+rr.length+" em processo",emRisco?"var(--rd)":"var(--gr)")}
     ${kcN("⏳ Horas-caminhão acima da meta",fnum(hA,1)+" h",dv==null?"período · sem base anterior":`período · <span class="${dv>0?"dn":"ok"}">${dv>0?"▲":"▼"} ${Math.abs(dv)}%</span> vs período anterior`,"var(--tm)")}
     ${kcN("💰 Custo do atraso","R$ "+(hA*PARAM.custoHora>=1000?fnum(hA*PARAM.custoHora/1000,1)+" mil":fnum(hA*PARAM.custoHora,0)),`período · R$ ${fnum(PARAM.custoHora,0)}/h (parâmetro)`,"var(--ye)")}
     ${kcN("🎯 Maior alavanca",alav&&alav.ganho>0?alav.lb:"Nenhuma",alav&&alav.ganho>0?`−${fmm(alav.ganho)} por caminhão se atingir a meta`:"todas as etapas dentro da meta","var(--bl)",18)}
@@ -3298,8 +3406,8 @@ function htmlDec(){
   const lin=rr.slice(0,12).map(r=>{const cor=r.P==null?"var(--t3)":r.P>=.6?"var(--rd)":r.P>=.3?"var(--ye)":"var(--gr)";
     return`<tr><td class="pl">${escHtml(r.c.placa||"—")}</td><td>${r.lb}</td><td class="c">${fmm(r.e)}</td><td class="c">${r.prev?new Date(r.prev).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"—"}</td>
       <td style="min-width:120px"><div style="display:flex;align-items:center;gap:6px"><div style="flex:1">${barN(r.P||0,cor)}</div><b style="color:${cor}">${r.P==null?"—":Math.round(r.P*100)+"%"}</b></div></td><td>${r.acao}</td></tr>`;}).join("");
-  const radar=rr.length?`<table class="dt"><tr><th>Placa</th><th>Etapa atual</th><th class="c">No pátio</th><th class="c">Saída prevista</th><th>P(&gt; 2h10)</th><th>Ação sugerida</th></tr>${lin}</table>`:vazioN("Nenhum caminhão em processo agora");
-  const top=rr.filter(r=>r.P!=null&&r.P>=.6&&r.e<130);
+  const radar=rr.length?`<table class="dt"><tr><th>Placa</th><th>Etapa atual</th><th class="c">No pátio</th><th class="c">Saída prevista</th><th>P(&gt; ${META_TXT})</th><th>Ação sugerida</th></tr>${lin}</table>`:vazioN("Nenhum caminhão em processo agora");
+  const top=rr.filter(r=>r.P!=null&&r.P>=.6&&r.e<META_MIN);
   // Custo do atraso por dia (ou por turno se o período for de 1 dia)
   const{s:ps,e:pe}=getPeriodRange();const porDia=ps!==pe;const grp={};
   list.forEach(c=>{const t=calcTMAC(c);if(t==null)return;const k=porDia?dataRef(c):"Turno "+getTurno(getTS(c,"entrada","ts"));grp[k]=(grp[k]||0)+Math.max(0,t-META_TMAC_MS)/3600000;});
@@ -3307,12 +3415,12 @@ function htmlDec(){
   const ord=[...ks].sort((a,b)=>grp[b]-grp[a]);
   const lbK=k=>porDia?fmtDiaCurto(k):k;
   const cod=ks.length?chartXY({w:420,h:190,labels:ks.map(lbK),bars:{v:ks.map(k=>grp[k]),cor:(i,v)=>v>=tot/ks.length*1.3?"var(--rd)":"var(--tm)",txt:(i,v)=>v>0?fnum(v,1):""},fmtY:v=>fnum(v,0)+"h",maxLabels:10}):vazioN();
-  const decCod=tot>0&&ord.length>1?`${ord.slice(0,2).map(lbK).join(" e ")} concentram ${Math.round((grp[ord[0]]+grp[ord[1]])/tot*100)}% das horas acima da meta (${fnum(tot,1)} h · R$ ${fnum(tot*PARAM.custoHora,0)}). Reforce a escala ou a manutenção nesses ${porDia?"dias":"turnos"}.`:tot>0?`${fnum(tot,1)} h acima da meta no período.`:"Nenhum caminhão acima de 2h10 no período.";
+  const decCod=tot>0&&ord.length>1?`${ord.slice(0,2).map(lbK).join(" e ")} concentram ${Math.round((grp[ord[0]]+grp[ord[1]])/tot*100)}% das horas acima da meta (${fnum(tot,1)} h · R$ ${fnum(tot*PARAM.custoHora,0)}). Reforce a escala ou a manutenção nesses ${porDia?"dias":"turnos"}.`:tot>0?`${fnum(tot,1)} h acima da meta no período.`:"Nenhum caminhão acima de "+META_TXT+" no período.";
   // Árvore
   const esp=arv.folhas.filter(f=>f.tipo==="esp"),at=arv.folhas.filter(f=>f.tipo==="at");
   const node=(lb,v,meta,ganho,extra,row)=>{const cor=meta==null?"var(--bl)":corSt(v,meta);return`<div class="node" style="grid-column:3;grid-row:${row};border-color:${cor}55"><span>${lb}</span><b style="color:${cor}">${fmm(v)}</b><small>${meta!=null?"meta "+fmm(meta)+(ganho>0?` · <span class="dn">ganho −${fmm(ganho)}</span>`:` · <span class="ok">ok</span>`):extra||""}</small></div>`;};
   const tree=arv.tmac==null?vazioN():`<div class="tree">
-    <div class="node" style="grid-column:1;grid-row:1/8;border-color:${corSt(arv.tmac,130,1.15)}"><span>TMAC médio</span><b style="color:${corSt(arv.tmac,130,1.15)};font-size:24px">${fmm(arv.tmac)}</b><small>meta 2h10 · ${arv.nT} caminhões</small></div>
+    <div class="node" style="grid-column:1;grid-row:1/8;border-color:${corSt(arv.tmac,META_MIN,1.15)}"><span>TMAC médio</span><b style="color:${corSt(arv.tmac,META_MIN,1.15)};font-size:24px">${fmm(arv.tmac)}</b><small>meta ${META_TXT} · ${arv.nT} caminhões</small></div>
     <div class="node" style="grid-column:2;grid-row:1/5"><span>⏸️ Espera / fila</span><b style="color:var(--rd)">${fmm(arv.esp)}</b><small>${arv.esp+arv.at>0?Math.round(arv.esp/(arv.esp+arv.at)*100):0}% do ciclo</small></div>
     <div class="node" style="grid-column:2;grid-row:5/8"><span>⚙️ Atendimento</span><b style="color:var(--gr)">${fmm(arv.at)}</b><small>${arv.esp+arv.at>0?Math.round(arv.at/(arv.esp+arv.at)*100):0}% do ciclo</small></div>
     ${[...esp,...at].map((f,i)=>node(f.lb+(f.k==="espTri"&&arv.tml!=null?` <span class="nt">· TML ${fmm(arv.tml)}</span>`:""),f.avg,f.metaV,f.ganho,"",i+1)).join("")}
@@ -3336,18 +3444,18 @@ function htmlDec(){
   const fora=ult7.filter(x=>x.f&&x.f.startsWith("Fora"));const tend=ult7.filter(x=>x.f&&x.f.startsWith("6 pontos seguidos subindo"));
   const sat=[...ut].filter(u=>u.rhoPico!=null).sort((a,b)=>b.rhoPico-a.rhoPico)[0];
   const tmf=srtN(list.map(c=>compVal(c,COMP[3])).filter(v=>v!=null));const tmf90=qsN(tmf,.9);
-  const pend=list.filter(c=>{const t=calcTMAC(c);return t!=null&&t>META_TMAC_MS&&!(c.justificativa&&c.justificativa.motivo);}).length;
+  const pend=list.filter(c=>{const t=calcTMAC(c);return t!=null&&t>metaDe(c)&&!(c.justificativa&&c.justificativa.motivo);}).length;
   const g=[
     ["Processo fora de controle","TMAC diário acima do LSC (média + 3σ) nos últimos 7 dias",!cep.ok?pillN("nt","Sem base (CEP)"):fora.length?pillN("dn","DISPAROU · "+fora.map(x=>fmtDiaCurto(x.d)).join(", ")):pillN("ok","Sob controle"),"Coord. Logística","Análise de causa (5 porquês) em até 24 h"],
     ["Tendência de piora","6 dias seguidos subindo (regra de Nelson 3)",!cep.ok?pillN("nt","Sem base"):tend.length?pillN("dn","DISPAROU · "+fmtDiaCurto(tend[tend.length-1].d)):pillN("nt","Não disparou"),"Coord. Logística","Revisar escala e manutenção"],
     ["Etapa saturada","Utilização no pico ρ &gt; 85%",!sat?pillN("nt","Sem dados"):sat.rhoPico>.85?pillN("dn","DISPAROU · "+sat.lb+" "+fpct(sat.rhoPico)):sat.rhoPico>.7?pillN("wr","ATENÇÃO · "+sat.lb+" "+fpct(sat.rhoPico)):pillN("ok","OK · máx. "+fpct(sat.rhoPico)),sat?sat.emp:"—","Abrir posto/doca extra ou deslocar equipe no pico"],
     ["Fila de faturamento","TMF P90 &gt; 15 min no período",tmf90==null?pillN("nt","Sem dados"):tmf90>15?pillN("dn","DISPAROU · "+fmm(tmf90)):tmf90>8?pillN("wr","ATENÇÃO · "+fmm(tmf90)):pillN("ok","OK · "+fmm(tmf90)),"Apodi · Faturamento","Segundo emissor de NF no pico"],
-    ["Justificativa pendente","Caminhão acima de 2h10 sem motivo registrado",pend?pillN("wr",pend+" pendente"+(pend>1?"s":"")):pillN("ok","Nenhuma"),"Líder de turno",`Registrar em <a href="/justificativas" style="color:var(--bl)">/justificativas</a>`],
+    ["Justificativa pendente","Caminhão acima de "+META_TXT+" sem motivo registrado",pend?pillN("wr",pend+" pendente"+(pend>1?"s":"")):pillN("ok","Nenhuma"),"Líder de turno",`Registrar em <a href="/justificativas" style="color:var(--bl)">/justificativas</a>`],
     ["Dado não confiável","Completude dos apontamentos &lt; 95%",dq.pComp==null?pillN("nt","Sem dados"):dq.pComp<.95?pillN("dn","DISPAROU · "+fpct(dq.pComp,1)):pillN("ok","OK · "+fpct(dq.pComp,1)),"Admin","Treinar operadores da etapa com falha"],
   ];
   h+=`<div class="row" style="grid-template-columns:1.35fr 1fr">
-    ${cardN("🚨","Radar de Risco — caminhões em processo","l","Probabilidade de cada caminhão terminar acima de 2h10. Calculada pela distribuição histórica condicional (8 semanas): dos caminhões que já estavam na mesma etapa com o mesmo tempo decorrido, quantos estouraram.",radar,top.length?`priorizar ${top.slice(0,4).map(r=>"<b>"+escHtml(r.c.placa)+"</b>").join(", ")} antes dos que acabaram de entrar.`:rr.length?"nenhum caminhão em risco alto agora. Manter o ritmo.":"")}
-    ${cardN("💰","Custo do Atraso — horas-caminhão acima de 2h10","p","Soma do excesso de cada caminhão acima da meta. Mede o tamanho do problema em horas e em reais, não só em %.",cod,decCod)}
+    ${cardN("🚨","Radar de Risco — caminhões em processo","l","Probabilidade de cada caminhão terminar acima de "+META_TXT+". Calculada pela distribuição histórica condicional (8 semanas): dos caminhões que já estavam na mesma etapa com o mesmo tempo decorrido, quantos estouraram.",radar,top.length?`priorizar ${top.slice(0,4).map(r=>"<b>"+escHtml(r.c.placa)+"</b>").join(", ")} antes dos que acabaram de entrar.`:rr.length?"nenhum caminhão em risco alto agora. Manter o ritmo.":"")}
+    ${cardN("💰","Custo do Atraso — horas-caminhão acima de "+META_TXT+"","p","Soma do excesso de cada caminhão acima da meta. Mede o tamanho do problema em horas e em reais, não só em %.",cod,decCod)}
   </div>
   <div class="row" style="grid-template-columns:1.35fr 1fr">
     ${cardN("🌳","Árvore de Direcionadores do TMAC","p","Decompõe o TMAC nos componentes que a gestão controla. Cada nó mostra o valor médio, a meta e o ganho por caminhão se a meta for atingida. As esperas usam as metas do ⚙️ Parâmetros.",tree,alav&&alav.ganho>0?`a maior alavanca é <b>${alav.lb}</b> (−${fmm(alav.ganho)} por caminhão). Responsável: ${alav.resp}.`:"")}
@@ -3426,21 +3534,21 @@ function htmlCep(){
   const cep=serieCEP(),wl=ult7();
   const T=wl.map(c=>{const t=calcTMAC(c);return t==null?null:{c,t:t/MINMS};}).filter(Boolean);
   const v=T.map(x=>x.t),mu=avg(v),sg=sdN(v);
-  const cpk=mu!=null&&sg>0?(130-mu)/(3*sg):null,zb=cpk!=null?3*cpk:null;
-  const pEsp=zb!=null?1-PhiN(zb):null,pObs=v.length?v.filter(x=>x>130).length/v.length:null;
+  const cpk=mu!=null&&sg>0?(META_MIN-mu)/(3*sg):null,zb=cpk!=null?3*cpk:null;
+  const pEsp=zb!=null?1-PhiN(zb):null,pObs=v.length?v.filter(x=>x>META_MIN).length/v.length:null;
   const cv=mu&&sg?sg/mu:null;
-  let h=pergN("a variação de hoje é ruído normal ou um problema real (causa especial)? E o processo é capaz de cumprir 2h10?");
+  let h=pergN("a variação de hoje é ruído normal ou um problema real (causa especial)? E o processo é capaz de cumprir "+META_TXT+"?");
   h+=`<div class="kstrip">
-    ${kcN("📏 Capacidade Cpk (LSE 2h10)",fnum(cpk,2),"≥ 1,33 capaz · &lt; 1,0 incapaz",cpk==null?"var(--t3)":cpk>=1.33?"var(--gr)":cpk>=1?"var(--ye)":"var(--rd)")}
-    ${kcN("σ Nível sigma (Z)",zb==null?"—":fnum(zb,1)+" σ","Z = (2h10 − média) ÷ σ · classe mundial 4–6 σ",zb==null?"var(--t3)":zb>=4?"var(--gr)":zb>=3?"var(--ye)":"var(--rd)")}
-    ${kcN("🎯 % esperado acima de 2h10",fpct(pEsp,1),pEsp==null?"—":`DPMO ${fnum(pEsp*1e6,0)} · observado ${fpct(pObs,1)}`,"var(--rd)")}
+    ${kcN("📏 Capacidade Cpk (LSE "+META_TXT+")",fnum(cpk,2),"≥ 1,33 capaz · &lt; 1,0 incapaz",cpk==null?"var(--t3)":cpk>=1.33?"var(--gr)":cpk>=1?"var(--ye)":"var(--rd)")}
+    ${kcN("σ Nível sigma (Z)",zb==null?"—":fnum(zb,1)+" σ","Z = ("+META_TXT+" − média) ÷ σ · classe mundial 4–6 σ",zb==null?"var(--t3)":zb>=4?"var(--gr)":zb>=3?"var(--ye)":"var(--rd)")}
+    ${kcN("🎯 % esperado acima de "+META_TXT+"",fpct(pEsp,1),pEsp==null?"—":`DPMO ${fnum(pEsp*1e6,0)} · observado ${fpct(pObs,1)}`,"var(--rd)")}
     ${kcN("🧭 Estabilidade (CEP)",!cep.ok?"—":cep.viol?cep.viol+" sinal(is)":"Estável",!cep.ok?"menos de 8 dias com dados":"regras de Western Electric / Nelson · 30 dias",!cep.ok?"var(--t3)":cep.viol?"var(--ye)":"var(--gr)",22)}
     ${kcN("📊 Coef. de variação",fpct(cv),"alvo &lt; 15% (processo previsível)",cv==null?"var(--t3)":cv<.15?"var(--gr)":cv<.25?"var(--ye)":"var(--rd)")}
   </div>`;
   // Carta I-MR
   const fl=cep.fl||[];
   const carta=cep.ok?chartXY({w:1000,h:220,l:46,labels:cep.dias.map(d=>{const[y,m,dd]=d.split("-");return dd+"/"+m;}),series:[{v:cep.v,cor:"var(--bl)",w:2,pts:i=>fl[i]?"var(--rd)":"var(--bl)"}],
-    hlines:[{v:cep.ucl,cor:"var(--rd)",dash:"5 4",lb:"LSC "+fmm(cep.ucl)},{v:cep.cl,cor:"var(--gr)",lb:"LC "+fmm(cep.cl)},{v:cep.lcl,cor:"var(--rd)",dash:"5 4",lb:"LIC "+fmm(cep.lcl)},{v:130,cor:"var(--tm)",dash:"2 3",lb:"meta 2h10"}],
+    hlines:[{v:cep.ucl,cor:"var(--rd)",dash:"5 4",lb:"LSC "+fmm(cep.ucl)},{v:cep.cl,cor:"var(--gr)",lb:"LC "+fmm(cep.cl)},{v:cep.lcl,cor:"var(--rd)",dash:"5 4",lb:"LIC "+fmm(cep.lcl)},{v:META_MIN,cor:"var(--tm)",dash:"2 3",lb:"meta "+META_TXT+""}],
     ymin:Math.max(0,Math.min(cep.lcl,...cep.v)*.9),fmtY:v=>fmm(v),maxLabels:15}):vazioN("São necessários pelo menos 8 dias com 3 ou mais TMACs");
   const esp=cep.ok?cep.dias.map((d,i)=>fl[i]?{d,f:fl[i]}:null).filter(Boolean):[];
   h+=cardN("📉","Carta de Controle I-MR — TMAC médio diário (últimos 30 dias completos com operação)","c","Linha central (LC) = média dos dias; limites LSC/LIC = média ± 2,66 × amplitude móvel média. Ponto vermelho = causa especial (fora do limite ou regra violada). Ponto dentro dos limites = variação natural: não reagir a ele.",carta,
@@ -3449,9 +3557,9 @@ function htmlCep(){
   let cap=vazioN();
   if(v.length>=10){const bw=10,mx=Math.max(150,Math.ceil(qsN(srtN(v),.99)/bw)*bw);const nb=mx/bw;const bins=new Array(nb).fill(0);v.forEach(x=>bins[Math.min(nb-1,Math.floor(x/bw))]++);
     const curva=bins.map((_,i)=>sg>0?v.length*bw*Math.exp(-((((i+.5)*bw-mu)/sg)**2)/2)/(sg*Math.sqrt(2*Math.PI)):null);
-    cap=chartXY({w:440,h:200,labels:bins.map((_,i)=>i%3===0?fmm(i*bw):""),bars:{v:bins,cor:(i)=>(i+1)*bw>130?"rgba(255,68,102,.75)":"rgba(0,212,255,.6)"},series:[{v:curva,cor:"var(--ye)",w:1.8}],vlines:[{f:130/mx,cor:"var(--rd)",lb:"LSE 2h10"}],maxLabels:nb});}
-  const sAlvo=mu!=null&&mu<130?(130-mu)/3:null,mAlvo=sg!=null?130-3*sg:null;
-  const decCap=cpk==null?"":cpk>=1?"o processo é capaz: manter o controle e mirar Cpk 1,33.":mu>=130?`a média (${fmm(mu)}) já está acima do limite: reduzir a média é a prioridade.`:`para Cpk 1,0: reduzir σ de ${fmm(sg)} para ${fmm(sAlvo)} (mantendo a média) <i>ou</i> reduzir a média de ${fmm(mu)} para ${fmm(mAlvo)} (mantendo σ). ${sg/mu>.2?"O problema é mais <b>variação</b> que média.":"O problema é mais <b>média</b> que variação."}`;
+    cap=chartXY({w:440,h:200,labels:bins.map((_,i)=>i%3===0?fmm(i*bw):""),bars:{v:bins,cor:(i)=>(i+1)*bw>META_MIN?"rgba(255,68,102,.75)":"rgba(0,212,255,.6)"},series:[{v:curva,cor:"var(--ye)",w:1.8}],vlines:[{f:META_MIN/mx,cor:"var(--rd)",lb:"LSE "+META_TXT+""}],maxLabels:nb});}
+  const sAlvo=mu!=null&&mu<META_MIN?(META_MIN-mu)/3:null,mAlvo=sg!=null?META_MIN-3*sg:null;
+  const decCap=cpk==null?"":cpk>=1?"o processo é capaz: manter o controle e mirar Cpk 1,33.":mu>=META_MIN?`a média (${fmm(mu)}) já está acima do limite: reduzir a média é a prioridade.`:`para Cpk 1,0: reduzir σ de ${fmm(sg)} para ${fmm(sAlvo)} (mantendo a média) <i>ou</i> reduzir a média de ${fmm(mu)} para ${fmm(mAlvo)} (mantendo σ). ${sg/mu>.2?"O problema é mais <b>variação</b> que média.":"O problema é mais <b>média</b> que variação."}`;
   // Testes
   const dias=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
   const grp=(fn)=>{const g={};T.forEach(x=>{const k=fn(x.c);if(k==null||k==="")return;(g[k]=g[k]||[]).push(x.t);});return Object.entries(g).map(([k,v])=>({k,v}));};
@@ -3479,7 +3587,7 @@ function htmlCep(){
       const en=getTS(x.c,"entrada","ts");const jm=x.c.justificativa?.motivo;
       return`<tr><td class="pl">${escHtml(x.c.placa||"—")}</td><td>${en?en.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—"}</td><td class="c ${x.z>0?"dn":""}" ${x.z<0?'style="color:var(--bl)"':""}>${fmm(x.t)}</td><td class="c">${fnum(x.z,1)}</td><td>${comp}</td><td>${jm?escHtml(jm):x.t>130?'<span class="wr">Pendente</span>':"—"}</td></tr>`;}).join("")}</table>`:vazioN("Nenhum caso com |z| &gt; 3,5 nos últimos 7 dias");}
   h+=`<div class="row" style="grid-template-columns:1fr 1.25fr">
-    ${cardN("📐","Capacidade do Processo × limite 2h10","w",`Histograma do TMAC (${v.length} caminhões) com curva normal ajustada. Cpk = (LSE − média) ÷ 3σ (limite unilateral). O TMAC é assimétrico à direita, então o Cpk normal é uma aproximação — compare sempre com o % observado.`,cap,decCap)}
+    ${cardN("📐","Capacidade do Processo × limite "+META_TXT+"","w",`Histograma do TMAC (${v.length} caminhões) com curva normal ajustada. Cpk = (LSE − média) ÷ 3σ (limite unilateral). O TMAC é assimétrico à direita, então o Cpk normal é uma aproximação — compare sempre com o % observado.`,cap,decCap)}
     ${cardN("🔬","Testes de Significância — a diferença é real?","w","Kruskal-Wallis (não paramétrico, robusto à assimetria do TMAC), com p-valor e tamanho de efeito ε². p &lt; 0,05 com efeito ≥ pequeno = diferença real. Evita agir sobre diferenças que são só acaso.",`<table class="dt"><tr><th>Comparação</th><th class="c">n</th><th class="c">p-valor</th><th class="c">Efeito ε²</th><th>Conclusão</th></tr>${tbl}</table>`)}
   </div>
   <div class="row" style="grid-template-columns:1fr 1.25fr">
@@ -3750,9 +3858,9 @@ const METS={
   tmac:{lb:"TMAC",tempo:true,v:c=>{const t=calcTMAC(c);return t==null?null:t/MINMS;}},
   tml:{lb:"TML",tempo:true,v:c=>durMin(marcos(c),"t0","p1")},
   tmf:{lb:"TMF",tempo:true,v:c=>compVal(c,COMP[3])},
-  exc:{lb:"horas acima de 2h10",soma:true,v:c=>{const t=calcTMAC(c);return t==null?null:Math.max(0,t-META_TMAC_MS)/3600000;}},
+  exc:{get lb(){return"horas acima de "+META_TXT;},soma:true,v:c=>{const t=calcTMAC(c);return t==null?null:Math.max(0,t-metaDe(c))/3600000;}},
   qtd:{lb:"caminhões/dia",qtd:true,v:()=>1},
-  atraso:{lb:"atrasos/dia",qtd:true,menor:true,v:c=>{const t=calcTMAC(c);return t!=null&&t>META_TMAC_MS?1:null;}},
+  atraso:{lb:"atrasos/dia",qtd:true,menor:true,v:c=>{const t=calcTMAC(c);return t!=null&&t>metaDe(c)?1:null;}},
   dq:{lb:"% registros com falha",pct:true,v:c=>falhaDado(c)},
 };
 function falhaDado(c){
@@ -3876,7 +3984,7 @@ const AN_NOVAS={
   "Tendência semanal da produtividade":{esc:"7",dim:"etapa"},
   "Produtividade por Tipo de Carga":{esc:"p",dim:"tipo"},
 };
-function specNova(tit){const t=String(tit).replace(/<[^>]*>/g,"");const k=Object.keys(AN_NOVAS).find(x=>t.startsWith(x));return k?AN_NOVAS[k]:null;}
+function specNova(tit){const t=String(tit).replace(/<[^>]*>/g,"").split(META_TXT).join("2h10");const k=Object.keys(AN_NOVAS).find(x=>t.startsWith(x));return k?AN_NOVAS[k]:null;}
 
 // Cartões das 5 abas originais: id do gráfico → especificação
 const AN_ANTIGAS={
