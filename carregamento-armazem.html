@@ -642,7 +642,7 @@ tr.alerta .turno{opacity:.7}
       <div class="e2-col">
         <div class="e2-col-head" style="--accent:#a78bfa">
           <div class="e2-col-head-top"><div class="e2-col-title">🪢 ENLONAMENTO</div><div class="e2-col-count" id="e2-cnt-col-enlonamento">0</div></div>
-          <div class="e2-col-empresa">Sousa Clean</div>
+          <div class="e2-col-empresa" id="e2-emp-enl">Renaux</div>
           <div class="e2-col-meta">Meta TMEI ≤15min</div>
         </div>
         <div class="e2-col-body" id="e2-col-body-enlonamento"></div>
@@ -708,6 +708,7 @@ function aplicarUnidadeArm(){
   ajustarSelectUnidade("e2-f-cimento",cimentosVisiveis());
   ajustarSelectUnidade("e2-f-carga",cargasVisiveis());
   if(typeof e2AtualizarSubtipos==="function")e2AtualizarSubtipos();
+  const ee=document.getElementById("e2-emp-enl");if(ee)ee.textContent=[...new Set(unidadesVisiveis().map(u=>getConfig(u).empresas.enlonamento))].join(" / ");
 }
 window.setUnidadeArm=u=>{MUN=setUnidadeGestao(u);ALL=filtrarPorUnidade(RAW_A,MUN);aplicarUnidadeArm();render();if(typeof e2Render==="function")try{e2Render();}catch(ignore){}};
 

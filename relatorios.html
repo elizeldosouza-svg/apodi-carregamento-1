@@ -195,7 +195,7 @@ svg.chart-svg{width:100%;height:auto;display:block;overflow:visible}
         <option value="Seguro Segurança">Seguro Segurança</option>
         <option value="Reforme Paletes">Reforme Paletes</option>
         <option value="Ambipar">Ambipar</option>
-        <option value="Sousa Clean">Sousa Clean</option>
+        <option value="Sousa Clean">Sousa Clean (até 15/11)</option>
         <option value="Renaux">Renaux</option>
       </select>
     </div>
@@ -273,8 +273,8 @@ svg.chart-svg{width:100%;height:auto;display:block;overflow:visible}
         <div>
           <div class="legend-row"><span>Carreg. Ini</span><span>Ambipar</span></div>
           <div class="legend-row"><span>Carreg. Fim</span><span>Ambipar</span></div>
-          <div class="legend-row"><span>Enlon. Ini</span><span>Sousa Clean</span></div>
-          <div class="legend-row"><span>Enlon. Fim</span><span>Sousa Clean</span></div>
+          <div class="legend-row"><span>Enlon. Ini</span><span>Renaux</span></div>
+          <div class="legend-row"><span>Enlon. Fim</span><span>Renaux</span></div>
           <div class="legend-row"><span>Posto 1</span><span>Apodi</span></div>
           <div class="legend-row"><span>Faturamento</span><span>Apodi</span></div>
         </div>
@@ -346,7 +346,7 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-ap
 import{getFirestore,collection,onSnapshot,query,orderBy,where,Timestamp}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 import{turnoDe,diaDoTurno,isoDiaDoTurno,periodoTemLegado,turnosDoPeriodo,mostrarTurnosLegados,injetarCssTurnos,rotuloTurno,TURNOS_INFO,TURNOS_TODOS,vincularTurnosLegados}from"./turnos.js";
 injetarCssTurnos();
-import{UNIDADES,getConfig,unidadeDe,filtrarPorUnidade,getUnidadeGestao,setUnidadeGestao}from"./unidade.js";
+import{UNIDADES,getConfig,unidadeDe,filtrarPorUnidade,getUnidadeGestao,setUnidadeGestao,empresaEnlonamentoEm,nomeEnlonamentoPeriodo,EMPRESA_ENL_ANTERIOR}from"./unidade.js";
 let MUN=getUnidadeGestao(); // quixere | pecem | todas (mesma escolha do Master e da Analise)
 function unidadesVisiveis(){return MUN==="todas"?Object.keys(UNIDADES):[MUN];}
 function cargasVisiveis(){return[...new Set(unidadesVisiveis().flatMap(u=>getConfig(u).cargas.map(x=>x.id)))];}
@@ -363,7 +363,8 @@ function ajustarSelectUnidade(id,validos){
   if(s.value&&!validos.includes(s.value))s.value="";
 }
 let RAW_HD=[];
-function empresasVisiveis(){return[...new Set(unidadesVisiveis().flatMap(u=>Object.values(getConfig(u).empresas).filter(Boolean)))];}
+// Sousa Clean fica disponivel para consultar o historico de Quixere (ate 15/11/2026)
+function empresasVisiveis(){const l=[...new Set(unidadesVisiveis().flatMap(u=>Object.values(getConfig(u).empresas).filter(Boolean)))];if(unidadesVisiveis().includes("quixere"))l.push(EMPRESA_ENL_ANTERIOR);return l;}
 function aplicarUnidadeRel(){
   marcarSeletorUnidade();
   ajustarSelectUnidade("f-carga",cargasVisiveis());
@@ -429,7 +430,7 @@ function operadoresPorEmpresa(c){
     "Seguro Segurança":[c.portaria?.operador].filter(Boolean),
     "Reforme Paletes":[c.triagem?.operadorInicio,c.triagem?.operadorFim].filter(Boolean),
     "Ambipar":[c.carregamento?.operadorInicio,c.carregamento?.operadorFim].filter(Boolean),
-    [getConfig(unidadeDe(c)).empresas.enlonamento]:[c.enlonamento?.operadorInicio,c.enlonamento?.operadorFim].filter(Boolean)
+    [empresaEnlonamentoEm(c)]:[c.enlonamento?.operadorInicio,c.enlonamento?.operadorFim].filter(Boolean)
   };
 }
 
@@ -640,7 +641,7 @@ function linhaCells(c,n){
 // Colunas dinamicas exibidas na tabela principal entre TMF e Operador(es),
 // conforme a Empresa selecionada no filtro do topo (mesma logica usada no drawer).
 function extraColsConfig(fe){
-  if(fe==="Sousa Clean")return{headers:["Enlon. Ini","Enlon. Fim","TMEI"],cells:m=>[fmtT(m.tEnlI),fmtT(m.tEnlF),fmtDur(m.TMEI)]};
+  if(fe==="Sousa Clean"||fe==="Renaux")return{headers:["Enlon. Ini","Enlon. Fim","TMEI"],cells:m=>[fmtT(m.tEnlI),fmtT(m.tEnlF),fmtDur(m.TMEI)]};
   if(fe==="Ambipar")return{headers:["Carreg. Ini","Carreg. Fim","TMCI"],cells:m=>[fmtT(m.tCarI),fmtT(m.tCarF),fmtDur(m.TMCI)]};
   if(fe==="Reforme Paletes")return{headers:["Triagem Ini","Triagem Fim","TMTI"],cells:m=>[fmtT(m.tTriI),fmtT(m.tTriF),fmtDur(m.TMTI)]};
   if(fe==="Seguro Segurança")return{headers:["Portaria Ini","Portaria Fim"],cells:m=>[fmtT(m.tPortI),fmtT(m.tPortF)]};
@@ -656,15 +657,15 @@ const EMPRESAS_KPI=[
   {nome:"Seguro Segurança",etapa:"Portaria",vol:c=>c._m.tPortI!=null,label:"Tempo médio portaria",val:c=>diffMs(c._m.tPortI,c._m.tPortF),metaMs:()=>null},
   {nome:"Reforme Paletes",etapa:"Triagem (TMTI)",vol:c=>c._m.tTriI!=null,label:"TMTI médio",val:c=>c._m.TMTI,metaMs:()=>META_TEMPOS.TMTI*60000},
   {nome:"Ambipar",etapa:"Carregamento (TMCI)",vol:c=>c._m.tCarI!=null,label:"TMCI médio",val:c=>c._m.TMCI,metaMs:()=>META_TEMPOS.TMCI*60000},
-  {nome:"Sousa Clean",etapa:"Enlonamento (TMEI)",vol:c=>c._m.tEnlI!=null&&unidadeDe(c)==="quixere",label:"TMEI médio",val:c=>unidadeDe(c)==="quixere"?c._m.TMEI:null,metaMs:()=>META_TEMPOS.TMEI*60000},
-  {nome:"Renaux",etapa:"Enlonamento (TMEI)",vol:c=>c._m.tEnlI!=null&&unidadeDe(c)==="pecem",label:"TMEI médio",val:c=>unidadeDe(c)==="pecem"?c._m.TMEI:null,metaMs:()=>META_TEMPOS.TMEI*60000}
+  {nome:"Sousa Clean",etapa:"Enlonamento (TMEI)",vol:c=>c._m.tEnlI!=null&&empresaEnlonamentoEm(c)==="Sousa Clean",label:"TMEI médio",val:c=>empresaEnlonamentoEm(c)==="Sousa Clean"?c._m.TMEI:null,metaMs:()=>META_TEMPOS.TMEI*60000},
+  {nome:"Renaux",etapa:"Enlonamento (TMEI)",vol:c=>c._m.tEnlI!=null&&empresaEnlonamentoEm(c)==="Renaux",label:"TMEI médio",val:c=>empresaEnlonamentoEm(c)==="Renaux"?c._m.TMEI:null,metaMs:()=>META_TEMPOS.TMEI*60000}
 ];
 
 const ADERENCIA_CONFIG=[
   {nome:"Portaria",empresa:"Seguro Segurança",ok:c=>c._m.tPortI!=null&&c._m.tPortF!=null},
   {nome:"Triagem",empresa:"Reforme Paletes",ok:c=>c._m.tTriI!=null&&c._m.tTriF!=null},
   {nome:"Carregamento",empresa:"Ambipar",ok:c=>c._m.tCarI!=null&&c._m.tCarF!=null},
-  {nome:"Enlonamento",get empresa(){return unidadesVisiveis().map(u=>getConfig(u).empresas.enlonamento).join(" / ");},ok:c=>c._m.tEnlI!=null&&c._m.tEnlF!=null}
+  {nome:"Enlonamento",get empresa(){return nomeEnlonamentoPeriodo(document.getElementById("f-ini").value||null,document.getElementById("f-fim").value||null);},ok:c=>c._m.tEnlI!=null&&c._m.tEnlF!=null}
 ];
 
 window.render=()=>{
@@ -787,7 +788,7 @@ function montarStageTablesDrawer(c,m){
     {key:"Portaria",empresa:"Seguro Segurança",ini:m.tPortI,fim:m.tPortF,tm:null,tmLbl:null,op:c.portaria&&c.portaria.operador},
     {key:"Triagem",empresa:"Reforme Paletes",ini:m.tTriI,fim:m.tTriF,tm:m.TMTI,tmLbl:"TMTI",op:c.triagem&&(c.triagem.operadorInicio||c.triagem.operadorFim)},
     {key:"Carregamento",empresa:"Ambipar",ini:m.tCarI,fim:m.tCarF,tm:m.TMCI,tmLbl:"TMCI",op:c.carregamento&&(c.carregamento.operadorInicio||c.carregamento.operadorFim)},
-    {key:"Enlonamento",empresa:"Sousa Clean",ini:m.tEnlI,fim:m.tEnlF,tm:m.TMEI,tmLbl:"TMEI",op:c.enlonamento&&(c.enlonamento.operadorInicio||c.enlonamento.operadorFim)}
+    {key:"Enlonamento",empresa:empresaEnlonamentoEm(c),ini:m.tEnlI,fim:m.tEnlF,tm:m.TMEI,tmLbl:"TMEI",op:c.enlonamento&&(c.enlonamento.operadorInicio||c.enlonamento.operadorFim)}
   ].filter(s=>s.ini||s.fim)
    .filter(s=>!feEmpresa||feEmpresa==="Apodi"||s.empresa===feEmpresa)
    .filter(s=>!feOperador||s.op===feOperador);
@@ -848,7 +849,7 @@ window.abrirDrawer=(id)=>{
       "<div class='row'><span>Métrica</span><span>Empresa responsável</span></div>"+
       "<div class='row'><span>TMTI</span><span>Reforme Paletes</span></div>"+
       "<div class='row'><span>TMCI</span><span>Ambipar</span></div>"+
-      "<div class='row'><span>TMEI</span><span>Sousa Clean</span></div>"+
+      "<div class='row'><span>TMEI</span><span>Renaux (Sousa Clean até 15/11)</span></div>"+
     "</div>"+
     "<div class='dsec'><h4>Observações / justificativa</h4>"+
       "<div class='drow'><span>Observação</span><span>"+(c.observacao||"—")+"</span></div>"+

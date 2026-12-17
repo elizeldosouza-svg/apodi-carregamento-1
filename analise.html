@@ -482,7 +482,7 @@ table.hm{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fix
       <button class="fopt pb-emp" onclick="setEmpresa('seguro',this)"><span class="fic">🛡️</span>Seguro Segurança <small>Portaria</small></button>
       <button class="fopt pb-emp" onclick="setEmpresa('reforme',this)"><span class="fic">📦</span>Reforme Paletes <small>Triagem</small></button>
       <button class="fopt pb-emp" onclick="setEmpresa('ambipar',this)"><span class="fic">🏗️</span>Ambipar <small>Carregamento</small></button>
-      <button class="fopt pb-emp" onclick="setEmpresa('sousa',this)"><span class="fic">🪢</span>Sousa Clean <small>Enlonamento</small></button>
+      <button class="fopt pb-emp" onclick="setEmpresa('sousa',this)"><span class="fic">🪢</span><span class="enl-nome">Sousa Clean</span> <small>Enlonamento</small></button>
     </div></div>
   <button class="hbtn" id="btn-filters" style="color:var(--bl);border-color:var(--b2)" onclick="toggleFilters()">🎛️ <span id="filters-label">Mais filtros</span><span class="fbadge" id="more-badge" style="display:none">0</span></button>
   <button class="hbtn" style="color:var(--tm);border-color:rgba(255,159,67,.4)" onclick="openPreview()">👁️ Visualizar</button>
@@ -833,7 +833,7 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-ap
 import{getFirestore,collection,onSnapshot,query,orderBy,getDocs}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 import{turnoDe,diaDoTurno,isoDiaDoTurno,periodoTemLegado,turnosDoPeriodo,mostrarTurnosLegados,injetarCssTurnos,rotuloTurno,TURNOS_INFO,TURNOS_TODOS,vincularTurnosLegados}from"./turnos.js";
 injetarCssTurnos();
-import{UNIDADES,getConfig,unidadeDe,filtrarPorUnidade,getUnidadeGestao,setUnidadeGestao}from"./unidade.js";
+import{UNIDADES,getConfig,unidadeDe,filtrarPorUnidade,getUnidadeGestao,setUnidadeGestao,nomeEnlonamentoPeriodo}from"./unidade.js";
 let MUN=getUnidadeGestao(); // quixere | pecem | todas (mesma escolha do Master)
 let RAW=[];                 // todos os caminhoes; ALL = RAW filtrado pela unidade
 
@@ -1036,7 +1036,7 @@ function atualizarChips(){
   const per=MDATA?(MDATA_FIM&&MDATA_FIM!==MDATA?fd(MDATA)+" → "+fd(MDATA_FIM):fd(MDATA)):(PL[MP]||MP);
   const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
   const act=(id,on)=>{const el=document.getElementById(id);if(el)el.classList.toggle("act",!!on);};
-  const EMP={t:"Todas",apodi:"Apodi",seguro:"Seguro Segurança",sousa:"Sousa Clean",ambipar:"Ambipar",reforme:"Reforme Paletes"};
+  const EMP={t:"Todas",apodi:"Apodi",seguro:"Seguro Segurança",sousa:nomeEnl(),ambipar:"Ambipar",reforme:"Reforme Paletes"};
   const CAR={t:"Todas",ensacado:"Ensacado",granel:"Granel",bigbag:"Big Bag"};
   const hIni=document.getElementById("f-h-ini")?.value||"00:00",hFim=document.getElementById("f-h-fim")?.value||"23:59";
   const horaOn=hIni!=="00:00"||hFim!=="23:59";
@@ -1146,7 +1146,7 @@ window.limparFiltros=()=>{
 };
 // ── Helpers compartilhados pelos 3 relatórios (Visualizar/Excel/PDF) ────────
 function buildFiltrosTxt(){
-  const empresaLbl={apodi:"Apodi",seguro:"Seguro Segurança",sousa:"Sousa Clean",ambipar:"Ambipar",reforme:"Reforme Paletes"};
+  const empresaLbl={apodi:"Apodi",seguro:"Seguro Segurança",sousa:nomeEnl(),ambipar:"Ambipar",reforme:"Reforme Paletes"};
   return[
     MDATA?(MDATA_FIM&&MDATA_FIM!==MDATA?`${MDATA} a ${MDATA_FIM}`:MDATA):MP,
     MDIA!=="t"?"Dia: "+["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"][+MDIA]:null,
@@ -1476,7 +1476,7 @@ function etapasVsMeta(etapaData){
   const def=[
     {lb:"Triagem",nome:"Triagem",sigla:"TMTI",empresa:"Reforme Paletes",icon:"📦",cor:"#ffd000",meta:5},
     {lb:"Carga",nome:"Carregamento",sigla:"TMCI",empresa:"Ambipar",icon:"🏗️",cor:"#fb923c",meta:20},
-    {lb:"Enlonamento",nome:"Enlonamento",sigla:"TMEI",empresa:"Sousa Clean",icon:"🪢",cor:"#a78bfa",meta:15},
+    {lb:"Enlonamento",nome:"Enlonamento",sigla:"TMEI",empresa:nomeEnl(),icon:"🪢",cor:"#a78bfa",meta:15},
     {lb:"Faturamento",nome:"Faturamento",sigla:"TMF",empresa:"Apodi",icon:"🧾",cor:"#00e896",meta:8},
   ];
   const st=(v,meta)=>v==null?"na":v<=meta*60000?"ok":v<=meta*60000*1.25?"wr":"dn";
@@ -1500,6 +1500,8 @@ function donutHtml(itens,centro){
 
 // ── Render ────────────────────────────────────────────────────────────────
 // ── Unidade ─────────────────────────────────────────────────────────────
+// Empresa do Enlonamento no periodo: Renaux desde 16/11/2026; Sousa Clean antes (Quixere)
+function nomeEnl(){if(MUN==="pecem")return"Renaux";try{const{s,e}=getPeriodRange();return nomeEnlonamentoPeriodo(s,e);}catch(x){return"Renaux";}}
 function cargasVisiveis(){const l=MUN==="todas"?Object.keys(UNIDADES):[MUN];return[...new Set(l.flatMap(u=>getConfig(u).cargas.map(x=>x.id)))];}
 function cimentosVisiveis(){const l=MUN==="todas"?Object.keys(UNIDADES):[MUN];return[...new Set(l.flatMap(u=>getConfig(u).cimentos))];}
 function aplicarFiltrosUnidade(){
@@ -1508,6 +1510,7 @@ function aplicarFiltrosUnidade(){
   document.querySelectorAll("#fp-cimento .ci-opt").forEach(b=>{const v=b.dataset.ci;if(v==="t")return;const ok=ci.includes(v);b.style.display=ok?"":"none";if(!ok&&MCI.has(v)){MCI.delete(v);b.classList.remove("on");}});
   document.querySelectorAll("#fp-unidade .un-opt").forEach(b=>b.classList.toggle("on",b.dataset.un===MUN));
   const ch=document.getElementById("chip-unidade");if(ch)ch.textContent=MUN==="todas"?"Todas":getConfig(MUN).nome;
+  document.querySelectorAll(".enl-nome").forEach(x=>x.textContent=nomeEnl());
   const ts=document.getElementById("tab-stat");
   if(ts){ts.classList.toggle("bloq",MUN==="todas");const av=document.getElementById("aviso-stat-todas");if(av&&MUN==="todas")av.innerHTML=avisoEscolherUnidade();}
 }
@@ -1567,6 +1570,7 @@ function render(){
   invalidarCache();
   const list=getList();
   atualizarMeta(list);
+  document.querySelectorAll(".enl-nome").forEach(x=>x.textContent=nomeEnl());
   renderComparativoUnidades();
   const conc=list.filter(c=>c.setorAtual==="concluido");
 
@@ -2052,7 +2056,7 @@ function renderAvancados(){
   const empresaEtapas=[
     {lbl:"Reforme Paletes",etapa:"Triagem",sn:"triagem",ini:"inicio",fim:"fim"},
     {lbl:"Ambipar",etapa:"Carregamento",sn:"carregamento",ini:"inicio",fim:"fim"},
-    {lbl:"Sousa Clean",etapa:"Enlonamento",sn:"enlonamento",ini:"inicio",fim:"fim"},
+    {lbl:nomeEnl(),etapa:"Enlonamento",sn:"enlonamento",ini:"inicio",fim:"fim"},
   ];
   const empresaData=empresaEtapas.map(e=>{
     const times=list.map(c=>{const i=getTS(c,e.sn,e.ini),f=getTS(c,e.sn,e.fim);return(i&&f)?f-i:null;}).filter(v=>v!=null);
@@ -2611,7 +2615,7 @@ function perfGrupos(list){
     return[
       {lbl:"Reforme Paletes",etapa:"Triagem",sn:"triagem"},
       {lbl:"Ambipar",etapa:"Carregamento",sn:"carregamento"},
-      {lbl:"Sousa Clean",etapa:"Enlonamento",sn:"enlonamento"},
+      {lbl:nomeEnl(),etapa:"Enlonamento",sn:"enlonamento"},
     ].map(e=>{
       const itens=list.filter(c=>getTS(c,e.sn,"inicio"));
       const times=itens.map(c=>{const i=getTS(c,e.sn,"inicio"),f=getTS(c,e.sn,"fim");return(i&&f)?f-i:null;}).filter(v=>v!=null);
@@ -3037,7 +3041,7 @@ window.exportExcel=()=>{
   const empresaEtapasEx=[
     {lbl:"Reforme Paletes",etapa:"Triagem",sn:"triagem"},
     {lbl:"Ambipar",etapa:"Carregamento",sn:"carregamento"},
-    {lbl:"Sousa Clean",etapa:"Enlonamento",sn:"enlonamento"},
+    {lbl:nomeEnl(),etapa:"Enlonamento",sn:"enlonamento"},
   ];
   const rankingEmpresaRows=empresaEtapasEx.map(e=>{
     const times=weekListEx.map(c=>{const i=getTS(c,e.sn,"inicio"),f=getTS(c,e.sn,"fim");return(i&&f)?f-i:null;}).filter(v=>v!=null);
@@ -3159,11 +3163,11 @@ const durMin=(m,a,b)=>(m[a]!=null&&m[b]!=null&&m[b]>=m[a])?(m[b]-m[a])/MINMS:nul
 const COMP=[
   {k:"espTri",lb:"Espera até a triagem",ab:"Esp. triagem",tipo:"esp",a:"t0",b:"ti",meta:()=>PARAM.metaPatio,esf:1,resp:"Apodi · Posto 1 / Portaria"},
   {k:"espCar",lb:"Espera p/ carregamento",ab:"Esp. carreg.",tipo:"esp",a:"tf",b:"ci",meta:()=>PARAM.metaEntre,esf:2,resp:"Ambipar"},
-  {k:"espEnl",lb:"Espera p/ enlonamento",ab:"Esp. enlon.",tipo:"esp",a:"cf",b:"ei",meta:()=>PARAM.metaEntre,esf:1,resp:"Sousa Clean"},
+  {k:"espEnl",lb:"Espera p/ enlonamento",ab:"Esp. enlon.",tipo:"esp",a:"cf",b:"ei",meta:()=>PARAM.metaEntre,esf:1,get resp(){return nomeEnl();}},
   {k:"fat",lb:"Faturamento (TMF)",ab:"Faturam.",tipo:"esp",a:"mf",b:"ft",meta:()=>8,esf:1,resp:"Apodi · Faturamento"},
   {k:"tri",lb:"Triagem",ab:"Triagem",tipo:"at",a:"ti",b:"tf",meta:()=>5,esf:2,resp:"Reforme Paletes"},
   {k:"car",lb:"Carregamento",ab:"Carreg.",tipo:"at",a:"ci",b:"cf",meta:()=>20,esf:3,resp:"Ambipar"},
-  {k:"enl",lb:"Enlonamento",ab:"Enlon.",tipo:"at",a:"ei",b:"ef",meta:()=>15,esf:2,resp:"Sousa Clean"},
+  {k:"enl",lb:"Enlonamento",ab:"Enlon.",tipo:"at",a:"ei",b:"ef",meta:()=>15,esf:2,get resp(){return nomeEnl();}},
 ];
 const ORDEM_VSM=["espTri","tri","espCar","car","espEnl","enl","fat"];
 function compVal(c,cp){
@@ -3177,7 +3181,7 @@ const ETP=[
   {k:"por",lb:"Portaria",emp:"Seguro Segurança",a:"pi",b:"pf",meta:null,pk:"portaria",pronto:"p1"},
   {k:"tri",lb:"Triagem",emp:"Reforme Paletes",a:"ti",b:"tf",meta:5,pk:"triagem",pronto:"pf"},
   {k:"car",lb:"Carregamento",emp:"Ambipar",a:"ci",b:"cf",meta:20,pk:"carregamento",pronto:"tf"},
-  {k:"enl",lb:"Enlonamento",emp:"Sousa Clean",a:"ei",b:"ef",meta:15,pk:"enlonamento",pronto:"cf"},
+  {k:"enl",lb:"Enlonamento",get emp(){return nomeEnl();},a:"ei",b:"ef",meta:15,pk:"enlonamento",pronto:"cf"},
   {k:"fat",lb:"Faturamento",emp:"Apodi",a:"mf",b:"ft",meta:8,pk:"faturamento",pronto:null},
 ];
 const etpDur=(c,e)=>{const m=marcos(c);if(e.k==="enl"&&c.tipoCarga==="granel")return null;return durMin(m,e.a,e.b);};

@@ -71,6 +71,15 @@ tr:hover td{background:rgba(0,212,255,.04)}
 .msg-toast{position:fixed;bottom:20px;right:20px;padding:12px 20px;border-radius:8px;font-size:13px;font-weight:600;z-index:999;display:none}
 .msg-toast.ok{background:rgba(0,232,150,.15);border:1px solid var(--gr);color:var(--gr)}
 .msg-toast.er{background:rgba(255,68,102,.15);border:1px solid var(--rd);color:var(--rd)}
+.useg{display:flex;border:1px solid var(--b2,#1e3a58);border-radius:22px;overflow:hidden;flex-shrink:0}
+.useg button{background:transparent;border:0;color:var(--t2,#7a9fd4);font:800 10.5px 'Inter',sans-serif;letter-spacing:.5px;text-transform:uppercase;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.useg button+button{border-left:1px solid var(--b2,#1e3a58)}
+.useg .u-quixere.on{background:rgba(0,212,255,.14);color:#00d4ff}
+.useg .u-pecem.on{background:rgba(167,139,250,.16);color:#a78bfa}
+.useg .u-todas.on{background:rgba(255,208,0,.12);color:#ffd000}
+.un-chip{font-size:8.5px;font-weight:800;padding:1px 6px;border-radius:9px;border:1px solid;margin-left:5px;vertical-align:middle;letter-spacing:.4px;font-family:'Inter',sans-serif}
+.un-chip.u-quixere{color:#00d4ff;border-color:rgba(0,212,255,.45);background:rgba(0,212,255,.1)}
+.un-chip.u-pecem{color:#a78bfa;border-color:rgba(167,139,250,.5);background:rgba(167,139,250,.12)}
 </style>
 </head>
 <body>
@@ -92,6 +101,10 @@ tr:hover td{background:rgba(0,212,255,.04)}
 <div id="app-screen" style="display:none">
   <div class="top">
     <div class="logo">🗑️ ACs EXCLUÍDAS</div>
+  <div class="useg" id="useg" role="group" aria-label="Unidade">
+    <button class="u-quixere" data-un="quixere" onclick="setUnidadeX('quixere')">📍 Quixeré</button><button class="u-pecem" data-un="pecem" onclick="setUnidadeX('pecem')">📍 Pecém</button><button class="u-todas" data-un="todas" onclick="setUnidadeX('todas')">Todas</button>
+  </div>
+
     <a class="nav-btn" href="/admin">← Admin</a>
     <a class="nav-btn" href="/master" target="_blank">📊 Master</a>
     <button class="sair-btn" onclick="doLogout()">Sair</button>
@@ -135,6 +148,12 @@ tr:hover td{background:rgba(0,212,255,.04)}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
 import{getFirestore,collection,onSnapshot,addDoc,deleteDoc,doc,Timestamp}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+import{UNIDADES,getConfig,unidadeDe,filtrarPorUnidade,getUnidadeGestao,setUnidadeGestao}from"./unidade.js";
+let MUN=getUnidadeGestao(),RAW_X=[];
+function unChip(c){if(MUN!=="todas")return"";const u=unidadeDe(c);return`<span class="un-chip u-${u}">${UNIDADES[u].sigla}</span>`;}
+function marcarUnX(){document.querySelectorAll("#useg button").forEach(b=>b.classList.toggle("on",b.dataset.un===MUN));}
+window.setUnidadeX=u=>{MUN=setUnidadeGestao(u);marcarUnX();ALL=filtrarPorUnidade(RAW_X,MUN);populaUsuarios();renderStats();render();};
+setTimeout(marcarUnX,0);
 const app=initializeApp({apiKey:"AIzaSyCMacFP0kGkgOTCqdWzf6Y65LN2q4tw28Y",authDomain:"cimento-6163b.firebaseapp.com",projectId:"cimento-6163b",storageBucket:"cimento-6163b.firebasestorage.app",messagingSenderId:"773785464621",appId:"1:773785464621:web:02dc9de04a7e2af231ada4"});
 const db=getFirestore(app);
 const CREDS={user:"administrador",pwd:"admin2026"};
@@ -253,7 +272,7 @@ window.render=()=>{
   }
   tb.innerHTML=list.map(c=>{
     return "<tr>"+
-      "<td class='placa'>"+(c.placa||"—")+"</td>"+
+      "<td class='placa'>"+(c.placa||"—")+unChip(c)+"</td>"+
       "<td>"+(c.ac||"—")+"</td>"+
       "<td class='muted'>"+(c.notaFiscal||"—")+"</td>"+
       "<td class='muted'>"+((c.setorAtual||"—").replace(/_/g," "))+"</td>"+
@@ -293,7 +312,7 @@ window.exportExcel=()=>{
   const list=getFiltered();
   if(!list.length){alert("Nenhum dado para exportar.");return;}
   const rows=list.map(c=>({
-    "Placa":c.placa||"","AC":c.ac||"","Nota Fiscal":c.notaFiscal||"",
+    "Unidade":getConfig(unidadeDe(c)).nome,"Placa":c.placa||"","AC":c.ac||"","Nota Fiscal":c.notaFiscal||"",
     "Setor no momento":(c.setorAtual||"").replace(/_/g," "),
     "Data original":c.data||"","Excluído em":fmtDT(c.excluidoEm),
     "Excluído por":c.excluidoPor||"","Motivo":c.excluidoMotivo||""
@@ -308,7 +327,8 @@ function boot(){
   document.getElementById("login-wrap").style.display="none";
   document.getElementById("app-screen").style.display="block";
   onSnapshot(collection(db,"caminhoes_excluidos"),snap=>{
-    ALL=snap.docs.map(d=>({id:d.id,...d.data()}));
+    RAW_X=snap.docs.map(d=>({id:d.id,...d.data()}));
+    ALL=filtrarPorUnidade(RAW_X,MUN);
     populaUsuarios();
     renderStats();
     render();

@@ -306,8 +306,7 @@ body.admin-mode .card{outline:1px dashed rgba(255,68,102,.25);outline-offset:2px
       <option value="Seguro Segurança">Seguro Segurança</option>
       <option value="Reforme Paletes">Reforme Paletes</option>
       <option value="Ambipar">Ambipar</option>
-      <option value="Sousa Clean">Sousa Clean</option>
-      <option value="Renaux">Renaux</option>
+            <option value="Renaux">Renaux</option>
     </select>
   </div>
   <div class="grp"><label>Tipo de carga</label>
@@ -557,7 +556,7 @@ function aplicarUnidadeKanban(){
   ajustarSelectUnidade("f-tipo",cargasVisiveis());
   ajustarSelectUnidade("f-empresa",empresasVisiveisK());
   const en=COLUNAS.find(x=>x.id==="enlonamento");
-  if(en)en.empresa=unidadesVisiveis().map(u=>getConfig(u).empresas.enlonamento).join(" / ");
+  if(en)en.empresa=[...new Set(unidadesVisiveis().map(u=>getConfig(u).empresas.enlonamento))].join(" / ");
 }
 window.setUnidadeK=u=>{MUN=setUnidadeGestao(u);DADOS=filtrarPorUnidade(RAW_K,MUN);aplicarUnidadeKanban();montarOperadores();render();};
 setTimeout(()=>{const sel=document.getElementById("f-turno");if(sel)mostrarTurnosLegados(periodoTemLegado(new Date(Date.now()-86400000)),sel);},0);
@@ -588,7 +587,7 @@ window.addEventListener("offline",()=>console.warn("Kanban: rede offline"));
 const TIPO_CARGA_LABELS={ensacado:"Ensacado",granel:"Granel",bigbag:"Big Bag"};
 const TIPO_CARGA_ICON={ensacado:"🧱",granel:"🚛",bigbag:"📦"};
 const TIPO_CARGA_TAG={ensacado:"tp-ensacado",granel:"tp-granel",bigbag:"tp-bigbag"};
-const EMPRESA_TELA={posto1:"Apodi",portaria:"Seguro Segurança",triagem:"Reforme Paletes",carregamento:"Ambipar",enlonamento:"Sousa Clean",faturamento:"Apodi",portaria_fim:"Seguro Segurança"};
+const EMPRESA_TELA={posto1:"Apodi",portaria:"Seguro Segurança",triagem:"Reforme Paletes",carregamento:"Ambipar",enlonamento:"Renaux",faturamento:"Apodi",portaria_fim:"Seguro Segurança"};
 const LIMITE_TMAC_MS=2*3600000+10*60000;   // 2h10
 const LIMITE_TME_MS=1*3600000;             // 1h — meta de espera no Posto 1
 const LIMITE_TMTI_MS=5*60000;              // 5min
@@ -686,7 +685,7 @@ const COLUNAS=[
   {id:"carregamento",label:"⚙️ CARREGAMENTO",accent:"var(--c-carreg)",empresa:"Ambipar",
     inicio:c=>c.carregamento?.inicio, subStatus:c=>c.carregamento?.fim?"Carregamento concluído":"Carregando",
     limiteMs:LIMITE_TMCI_MS,metaLabel:"Meta TMCI ≤20min"},
-  {id:"enlonamento",label:"🪢 ENLONAMENTO",accent:"var(--c-enlon)",empresa:"Sousa Clean",
+  {id:"enlonamento",label:"🪢 ENLONAMENTO",accent:"var(--c-enlon)",empresa:"Renaux",
     inicio:c=>c.enlonamento?.inicio, subStatus:()=>"Enlonando",
     limiteMs:LIMITE_TMEI_MS,metaLabel:"Meta TMEI ≤15min"},
   {id:"faturamento",label:"🧾 FATURAMENTO",accent:"var(--c-fat)",empresa:"Apodi",

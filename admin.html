@@ -509,6 +509,21 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
 .bd-log .d{font-family:monospace;font-weight:700}
 .bd-log .i{color:var(--t3);font-size:10px}
 .bd-log .ok{margin-left:auto;color:var(--gr);font-weight:800;font-size:10px}
+.useg{display:flex;border:1px solid var(--b2,#1e3a58);border-radius:22px;overflow:hidden;flex-shrink:0}
+.useg button{background:transparent;border:0;color:var(--t2,#7a9fd4);font:800 10.5px 'Inter',sans-serif;letter-spacing:.5px;text-transform:uppercase;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.useg button+button{border-left:1px solid var(--b2,#1e3a58)}
+.useg .u-quixere.on{background:rgba(0,212,255,.14);color:#00d4ff}
+.useg .u-pecem.on{background:rgba(167,139,250,.16);color:#a78bfa}
+.useg .u-todas.on{background:rgba(255,208,0,.12);color:#ffd000}
+.un-chip{font-size:8.5px;font-weight:800;padding:1px 6px;border-radius:9px;border:1px solid;margin-left:5px;vertical-align:middle;letter-spacing:.4px;font-family:'Inter',sans-serif}
+.un-chip.u-quixere{color:#00d4ff;border-color:rgba(0,212,255,.45);background:rgba(0,212,255,.1)}
+.un-chip.u-pecem{color:#a78bfa;border-color:rgba(167,139,250,.5);background:rgba(167,139,250,.12)}
+.top .useg{margin:0 6px}
+.bd-useg{display:flex;gap:6px;margin:4px 0 8px}
+.bd-useg button{flex:1;background:var(--bg3);border:1px solid var(--bd);border-radius:10px;color:var(--t2);font:800 11px 'Inter',sans-serif;padding:8px 10px;cursor:pointer}
+.bd-useg button.on.u-quixere{border-color:#00d4ff;color:#00d4ff;background:rgba(0,212,255,.1)}
+.bd-useg button.on.u-pecem{border-color:#a78bfa;color:#a78bfa;background:rgba(167,139,250,.12)}
+.bk-useg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
 </style>
 </head>
 <body>
@@ -530,6 +545,10 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
 <div id="app-screen" style="display:none">
   <div class="top">
     <div class="logo">🔧 ADMIN — GESTÃO DE PROCESSOS</div>
+  <div class="useg" id="useg" role="group" aria-label="Unidade">
+    <button class="u-quixere" data-un="quixere" onclick="setUnidadeAdm('quixere')">📍 Quixeré</button><button class="u-pecem" data-un="pecem" onclick="setUnidadeAdm('pecem')">📍 Pecém</button><button class="u-todas" data-un="todas" onclick="setUnidadeAdm('todas')">Todas</button>
+  </div>
+
     <button class="nav-btn" onclick="abrirRelatorioAdmin()" style="cursor:pointer">📋 Visualizar PDF</button>
     <button class="nav-btn" onclick="exportExcel()" style="cursor:pointer">📊 Exportar Excel</button>
     <button class="nav-btn" onclick="verificarSetorInconsistente()" style="cursor:pointer;border-color:var(--ye);color:var(--ye)">🔧 Corrigir Setor Atual</button>
@@ -669,7 +688,7 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
               <option value="portaria">Portaria — Seguro Segurança</option>
               <option value="triagem">Triagem — Reforme Paletes</option>
               <option value="carregamento">Carregamento — Ambipar</option>
-              <option value="enlonamento">Enlonamento — Sousa Clean</option>
+              <option value="enlonamento">Enlonamento — Renaux</option>
               <option value="faturamento">Faturamento — Apodi</option>
             </select>
             <select class="dselect-filter" id="f-operador-filter" onchange="render()">
@@ -781,7 +800,7 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
               <label class="tela-chk" data-tela="portaria"><input type="checkbox" value="portaria"/><div><div class="tname">Portaria</div><div class="tsub">Seguro Segurança · só Quixeré</div></div></label>
               <label class="tela-chk" data-tela="triagem"><input type="checkbox" value="triagem"/><div><div class="tname">Triagem</div><div class="tsub">Reforme Paletes</div></div></label>
               <label class="tela-chk" data-tela="carregamento"><input type="checkbox" value="carregamento"/><div><div class="tname">Carregamento</div><div class="tsub">Ambipar</div></div></label>
-              <label class="tela-chk" data-tela="enlonamento"><input type="checkbox" value="enlonamento"/><div><div class="tname">Enlonamento</div><div class="tsub">Sousa Clean</div></div></label>
+              <label class="tela-chk" data-tela="enlonamento"><input type="checkbox" value="enlonamento"/><div><div class="tname">Enlonamento</div><div class="tsub">Renaux</div></div></label>
               <label class="tela-chk" data-tela="faturamento"><input type="checkbox" value="faturamento"/><div><div class="tname">Faturamento</div><div class="tsub">Apodi</div></div></label>
               <label class="tela-chk" data-tela="justificativas"><input type="checkbox" value="justificativas"/><div><div class="tname">Justificativas</div><div class="tsub">Supervisão</div></div></label>
             </div>
@@ -802,7 +821,7 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
             <option value="portaria">Portaria — Seguro Segurança</option>
             <option value="triagem">Triagem — Reforme Paletes</option>
             <option value="carregamento">Carregamento — Ambipar</option>
-            <option value="enlonamento">Enlonamento — Sousa Clean</option>
+            <option value="enlonamento">Enlonamento — Renaux</option>
             <option value="faturamento">Faturamento — Apodi</option>
             <option value="justificativas">Justificativas — Supervisão</option>
           </select>
@@ -1009,6 +1028,15 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
                 <label class="bk-opt"><input type="checkbox" checked disabled><span>Remover o campo <code>senha</code> dos operadores<small>A senha nunca é exportada — o restante do cadastro sai normalmente.</small></span></label>
               </div>
             </div>
+            <div class="bk-card">
+              <div class="bk-ct">Unidade <span class="sp">o que entra no arquivo</span></div>
+              <div class="bk-useg">
+                <button class="pb bk-un on" data-un="todas" onclick="bkSetUn('todas',this)">Todas (Quixeré + Pecém)</button>
+                <button class="pb bk-un" data-un="quixere" onclick="bkSetUn('quixere',this)">📍 Quixeré</button>
+                <button class="pb bk-un" data-un="pecem" onclick="bkSetUn('pecem',this)">📍 Pecém</button>
+              </div>
+              <div style="font-size:10.5px;color:var(--t3);margin-top:6px">Com "Todas", cada linha leva a coluna Unidade. O "Marcar Unidade" só aceita backup completo com "Todas".</div>
+            </div>
             <button class="bk-go" id="bk-go" onclick="gerarBackup()">Gerar backup</button>
             <div class="bk-gosub" id="bk-gosub">Gera 2 arquivos · leitura completa de todas as coleções</div>
             <div class="bk-alert">Cada backup lê todos os documentos. No plano gratuito do Firebase o limite é de 50 mil leituras por dia, compartilhado com as telas operacionais.</div>
@@ -1040,7 +1068,7 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
             <div>
               <div class="bk-card">
                 <div class="bk-ct">Destino <span class="sp">pasta sincronizada do OneDrive</span></div>
-                <span class="bd-uni">🏭 Unidade: Quixeré</span>
+                <div class="bd-useg"><button class="u-quixere on" data-un="quixere" onclick="bdSetUn('quixere')">📍 Quixeré · Faturamento_Quixere</button><button class="u-pecem" data-un="pecem" onclick="bdSetUn('pecem')">📍 Pecém · Faturamento_Pecem</button></div>
                 <div class="bd-pasta" id="bd-pasta"></div>
                 <div class="bd-perm" id="bd-perm">🔒 O Chrome pede permissão novamente a cada sessão.<button class="pb" onclick="bdPermitir()">Permitir acesso</button></div>
                 <div class="bd-serie">📌 Início da série: <input type="date" id="bd-serie" onchange="bdSerieMudou()"> <span style="color:var(--t3)">dias anteriores não são cobrados como faltantes</span></div>
@@ -1320,7 +1348,7 @@ tr.data-row.selected td:first-child{border-left:3px solid var(--rd)}
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-import{UNIDADES,unidadesDoOperador}from"./unidade.js";
+import{UNIDADES,unidadesDoOperador,getConfig,unidadeDe,filtrarPorUnidade,getUnidadeGestao,setUnidadeGestao,empresaEnlonamentoEm}from"./unidade.js";
 import{getFirestore,collection,onSnapshot,query,orderBy,where,addDoc,getDocs,updateDoc,deleteDoc,deleteField,doc,getDoc,setDoc,Timestamp,getCountFromServer,limit,writeBatch}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 import{turnoDe,diaDoTurno,isoDiaDoTurno,periodoTemLegado,turnosDoPeriodo,mostrarTurnosLegados,injetarCssTurnos,rotuloTurno,TURNOS_INFO,TURNOS_TODOS,vincularTurnosLegados,CORTE_TURNOS}from"./turnos.js";
 injetarCssTurnos();
@@ -1341,6 +1369,16 @@ function isAdminLogado(){
   return false;
 }
 let logado=isAdminLogado();
+let MUN=getUnidadeGestao(); // unidade da lista de registros e paradas (mesma escolha das telas de gestao)
+let RAW_ADM=[];
+function unChipAdm(c){if(MUN!=="todas")return"";const u=unidadeDe(c);return`<span class="un-chip u-${u}">${UNIDADES[u].sigla}</span>`;}
+window.setUnidadeAdm=u=>{
+  MUN=setUnidadeGestao(u);
+  document.querySelectorAll("#useg button").forEach(b=>b.classList.toggle("on",b.dataset.un===MUN));
+  ALL=filtrarPorUnidade(RAW_ADM,MUN);render();
+  const t=document.getElementById("paradas-screen");if(t&&t.style.display!=="none")renderParadasList();
+};
+setTimeout(()=>document.querySelectorAll("#useg button").forEach(b=>b.classList.toggle("on",b.dataset.un===MUN)),0);
 let ALL=[],MP="hoje",MDIA="t",MT="t",MTC="t",MSTATUS="t",SELECTED_ID=null,MDATA=null,MDATA_FIM=null;
 let SELECTED_IDS=new Set();
 let SORT_COL=null,SORT_DIR=-1;
@@ -1558,7 +1596,7 @@ function durStrAdmin(ms){
 function statusTmacCell(c){
   const tmac=calcTMAC(c);
   if(tmac==null)return`<span style="color:var(--t3);font-size:10px;font-style:italic">em processo</span>`;
-  const ok=tmac<=TMAC_LIMITE_MS;
+  const ok=tmac<=getConfig(unidadeDe(c)).metas.tmac; // meta da unidade do caminhao
   return`<span style="font-weight:700;color:${ok?"#00e896":"#ff4466"}">${durStrAdmin(tmac)} ${ok?"✅":"❌"}</span>`;
 }
 function fmtDataBR(iso){
@@ -1746,7 +1784,7 @@ window.render=()=>{
     return`<tr class="data-row${sel?" selected":""}" onclick="openDrawer('${c.id}')">
       <td style="text-align:center" onclick="event.stopPropagation()"><input type="checkbox" ${chk?"checked":""} onclick="toggleSelect('${c.id}',this.checked)"/></td>
       <td style="text-align:center;color:var(--t3);font-size:10px">${numSeq}</td>
-      <td><span class="ptag">${c.placa}</span></td>
+      <td><span class="ptag">${c.placa}</span>${unChipAdm(c)}</td>
       <td style="color:var(--t2)">${c.ac}${justFlag(c)}</td>
       <td style="color:var(--t2);font-size:10px">${c.notaFiscal||"—"}</td>
       <td style="color:var(--t2);font-size:10px">${fmtDataBR(c.data)}</td>
@@ -2186,6 +2224,7 @@ window.excluir=async()=>{
 // -- Item 08: seleção de colunas para exportação Excel ------------------------
 const EXPORT_COLS=[
   {key:"num",label:"Nº",def:true},
+  {key:"unidade",label:"Unidade",def:true},
   {key:"placa",label:"Placa",def:true},
   {key:"ac",label:"AC",def:true},
   {key:"notaFiscal",label:"Nota Fiscal",def:false},
@@ -2248,9 +2287,9 @@ window.exportExcel=async()=>{
     const sa=getTS(c,"faturamento","ts");
     const dia=getDiaSemana(c);
     const tmac=calcTMAC(c);
-    const statusTxt=tmac==null?"em processo":(tmac<=TMAC_LIMITE_MS?"✅ ":"❌ ")+durStrAdmin(tmac);
+    const statusTxt=tmac==null?"em processo":(tmac<=getConfig(unidadeDe(c)).metas.tmac?"✅ ":"❌ ")+durStrAdmin(tmac);
     const valores={
-      num:idx+1,placa:c.placa,ac:c.ac,notaFiscal:c.notaFiscal||"",data:fmtDataBR(c.data),
+      num:idx+1,unidade:getConfig(unidadeDe(c)).nome,placa:c.placa,ac:c.ac,notaFiscal:c.notaFiscal||"",data:fmtDataBR(c.data),
       dia:dia!=null?DIAS[dia]:"",turno:getTurno(en)||"",tipoCarga:c.tipoCargaLabel||"",
       setorAtual:c.setorAtual||"",entrada:fmtEx(en),ptI:fmtEx(ptI),ptF:fmtEx(ptF),
       trI:fmtEx(trI),trF:fmtEx(trF),caI:fmtEx(caI),caF:fmtEx(caF),
@@ -2301,7 +2340,8 @@ window.doLogout=()=>{
 function iniciar(){
   calInit();
   onSnapshot(query(collection(db,"caminhoes_rastreio"),orderBy("criadoEm","desc")),snap=>{
-    ALL=snap.docs.map(d=>({id:d.id,...d.data()}));
+    RAW_ADM=snap.docs.map(d=>({id:d.id,...d.data()}));
+    ALL=filtrarPorUnidade(RAW_ADM,MUN);
     document.getElementById("ld").style.display="none";
     document.getElementById("tbl").style.display="block";
     calRender();calRenderExtras();
@@ -2431,7 +2471,7 @@ window.exportarPDFAdmin=()=>{
 };
 
 // ── Gestão de Operadores das Telas ──────────────────────────────────
-const TELA_LABEL={posto1:"Posto 1 — Apodi",portaria:"Portaria — Seguro Segurança",triagem:"Triagem — Reforme Paletes",carregamento:"Carregamento — Ambipar",enlonamento:"Enlonamento — Sousa Clean",faturamento:"Faturamento — Apodi",justificativas:"Justificativas — Supervisão"};
+const TELA_LABEL={posto1:"Posto 1 — Apodi",portaria:"Portaria — Seguro Segurança",triagem:"Triagem — Reforme Paletes",carregamento:"Carregamento — Ambipar",enlonamento:"Enlonamento — Renaux",faturamento:"Faturamento — Apodi",justificativas:"Justificativas — Supervisão"};
 
 // Empresa -> se o registro "tocou" aquela etapa (detecção por presença de timestamp, não por operador)
 function empresaTocaEtapa(c,empresa){
@@ -2565,7 +2605,7 @@ onSnapshot(query(collection(db,"caminhoes_rastreio"),where("tipo","==","parada_s
   if(tela&&tela.style.display!=="none")renderParadasList();
 });
 function buildRegistrosParadasAdmin(){
-  const inicios=PARADAS_CACHE.filter(c=>c.subtipo==="inicio");
+  const inicios=PARADAS_CACHE.filter(c=>c.subtipo==="inicio"&&(MUN==="todas"||unidadeDe(c)===MUN));
   const fins={};
   PARADAS_CACHE.filter(c=>c.subtipo==="fim").forEach(f=>{fins[f.paradaId]=f;});
   return inicios.map(ini=>{
@@ -2575,7 +2615,7 @@ function buildRegistrosParadasAdmin(){
       tempoMs=new Date(`${fim.dataEncerramento}T${fim.horarioFinalParada}:00`)-new Date(`${ini.data}T${ini.horarioInicialParada}:00`);
     }
     return{
-      paradaId:ini.paradaId,iniId:ini.id,fimId:fim?fim.id:null,
+      paradaId:ini.paradaId,iniId:ini.id,fimId:fim?fim.id:null,unidade:unidadeDe(ini),
       data:ini.data||"",situacao:ini.situacao||"",setor:ini.setor||"",horarioInicialParada:ini.horarioInicialParada||"",
       turno:ini.turno||"-",operadorIni:ini.operador||"-",
       dataEncerramento:fim?.dataEncerramento||"",horarioFinalParada:fim?.horarioFinalParada||"",
@@ -2615,7 +2655,7 @@ window.renderParadasList=function(){
     const badge=r.aberta?'<span class="op-badge pend">Em aberto</span>':'<span class="op-badge ok">Encerrada</span>';
     return`<div class="op-row">
       <div class="op-nome-col"><b>${r.paradaId} · ${r.situacao||"—"} / ${r.setor||"—"}</b>
-        <div class="op-meta">${fmtDataBR(r.data)} ${r.horarioInicialParada||"—"} → ${r.aberta?"—":fmtDataBR(r.dataEncerramento)+" "+r.horarioFinalParada} · ${durStrParadaAdmin(r.tempoMs)} · Turno ${r.turno} ${badge}</div>
+        <div class="op-meta">${fmtDataBR(r.data)} ${r.horarioInicialParada||"—"} → ${r.aberta?"—":fmtDataBR(r.dataEncerramento)+" "+r.horarioFinalParada} · ${durStrParadaAdmin(r.tempoMs)} · Turno ${r.turno} ${badge}${MUN==="todas"?`<span class="un-chip u-${r.unidade}">${UNIDADES[r.unidade].sigla}</span>`:""}</div>
         <div class="op-meta">Aberta por ${r.operadorIni}${r.operadorFim?" · Encerrada por "+r.operadorFim:""}${r.observacao?" · Obs: "+r.observacao:""}</div>
       </div>
       <div class="op-actions">
@@ -2671,7 +2711,8 @@ window.salvarParadaAdmin=async()=>{
       await addDoc(collection(db,"caminhoes_rastreio"),{
         tipo:"parada_sistema",subtipo:"fim",paradaId:EDIT_PARADA_ID,
         data,ts:Timestamp.fromDate(new Date()),dataEncerramento:dataEnc,horarioFinalParada:hf,
-        status,observacao:obs,turno:"-",operador:"Administrador"
+        status,observacao:obs,turno:"-",operador:"Administrador",
+        unidade:r.unidade // fim da parada fica na mesma unidade do inicio
       });
     }
     fecharFormParada();
@@ -3269,7 +3310,7 @@ const BK_SHEETS=[
  {nm:"fParadas",k:"f",desc:"<b>1 linha por parada.</b> Une os documentos de início e fim (tipo = parada_sistema) pelo paradaId — mesma lógica da tela ⚠️ Paradas.",
   cols:[["paradaId","Texto","Chave da parada"],["inicio","Data/hora","data + horarioInicialParada"],["fim","Data/hora","dataEncerramento + horarioFinalParada (vazio se aberta)"],["situacao / setor / status","Texto","Opções da Config. Paradas"],["turno","Texto","Turno do registro"],["operador_inicio / operador_fim","Texto","Quem abriu / encerrou"],["duracao_min","Minutos","fim − início (vazio se aberta)"],["aberta","Sim/Não","Sem documento de fim"],["observacao","Texto","Observação do encerramento"]]},
  {nm:"dEtapas",k:"d",desc:"<b>Dimensão fixa</b> com empresa terceirizada e meta de cada etapa.",
-  cols:[["etapa","Texto","Chave"],["empresa","Texto","Reforme Paletes, Ambipar, Sousa Clean, Apodi..."],["indicador","Texto","TME, TMTI, TMCI, TMEI, TMF, TMA, TMAC"],["meta_min","Minutos","5 / 20 / 15 / 8 · TMA 40 · TMAC 130"]]},
+  cols:[["etapa","Texto","Chave"],["empresa","Texto","Reforme Paletes, Ambipar, Renaux, Apodi... (Sousa Clean até 15/11/2026)"],["indicador","Texto","TME, TMTI, TMCI, TMEI, TMF, TMA, TMAC"],["meta_min","Minutos","5 / 20 / 15 / 8 · TMA 40 · TMAC 130"]]},
  {nm:"fExcluidos",k:"f",desc:"Mesmas colunas de <b>fCaminhoes</b> + dados da exclusão.",
   cols:[["(colunas de fCaminhoes)","—","Mesma estrutura"],["idOriginal","Texto","ID antes da exclusão"],["excluidoMotivo","Texto","Motivo informado"],["excluidoPor","Texto","Quem excluiu"],["excluidoEm","Data/hora","Momento da exclusão"]]},
  {nm:"fJustificativas",k:"f",desc:"1 linha por justificativa. Todos os campos do documento, achatados (campos internos viram coluna.subcampo).",
@@ -3286,7 +3327,7 @@ const BK_ETAPAS=[
  {etapa:"Portaria",empresa:"Seguro Segurança",indicador:"TME",meta_min:null},
  {etapa:"Triagem",empresa:"Reforme Paletes",indicador:"TMTI",meta_min:5},
  {etapa:"Carregamento",empresa:"Ambipar",indicador:"TMCI",meta_min:20},
- {etapa:"Enlonamento",empresa:"Sousa Clean",indicador:"TMEI",meta_min:15},
+ {etapa:"Enlonamento",empresa:"Renaux",indicador:"TMEI",meta_min:15},
  {etapa:"Faturamento",empresa:"Apodi",indicador:"TMF",meta_min:8},
  {etapa:"Armazém",empresa:"—",indicador:"TMA",meta_min:40},
  {etapa:"Ciclo total",empresa:"—",indicador:"TMAC",meta_min:130}
@@ -3457,7 +3498,7 @@ function bkLinhasEtapas(c){
     ["Portaria","Seguro Segurança",en,g("portaria","inicio"),"",""],
     ["Triagem","Reforme Paletes",g("triagem","inicio"),g("triagem","fim"),c.triagem?.operadorInicio,c.triagem?.operadorFim],
     ["Carregamento","Ambipar",g("carregamento","inicio"),g("carregamento","fim"),c.carregamento?.operadorInicio,c.carregamento?.operadorFim],
-    ["Enlonamento","Sousa Clean",g("enlonamento","inicio"),g("enlonamento","fim"),c.enlonamento?.operadorInicio,c.enlonamento?.operadorFim],
+    ["Enlonamento",empresaEnlonamentoEm(c),g("enlonamento","inicio"),g("enlonamento","fim"),c.enlonamento?.operadorInicio,c.enlonamento?.operadorFim],
     ["Faturamento","Apodi",marco,sa,"",c.faturamento?.operador]
   ];
   return defs.filter(d=>!(granel&&d[0]==="Enlonamento")).map(d=>({
@@ -3695,6 +3736,17 @@ function bkCalRender(){
   }
   document.getElementById("bk-cal-meses").innerHTML=mh;
 }
+// Unidade do backup manual/completo: todas | quixere | pecem
+let BK_UN="todas";
+window.bkSetUn=function(u,el){BK_UN=u;document.querySelectorAll(".bk-un").forEach(b=>b.classList.toggle("on",b===el));if(typeof bkUpdNome==="function")bkUpdNome();};
+const BK_COLS_COM_UNIDADE=["caminhoes_rastreio","caminhoes_excluidos","chamadas_fila","justificativas"];
+function bkFiltrarUnidade(nm,docs){
+  if(BK_UN==="todas")return docs;
+  if(BK_COLS_COM_UNIDADE.includes(nm))return filtrarPorUnidade(docs,BK_UN);
+  if(nm==="operadores_acesso")return docs.filter(o=>unidadesDoOperador(o).includes(BK_UN));
+  return docs;
+}
+function bkSufixoUn(){return BK_UN==="todas"?"":"_"+getConfig(BK_UN).nomeBackup;}
 window.gerarBackup=async function(){
   if(BK_RODANDO)return;
   const formatos=[...document.querySelectorAll(".bk-fbtn.on")].map(b=>b.dataset.fmt);
@@ -3710,7 +3762,7 @@ window.gerarBackup=async function(){
       row.classList.add("lendo");bar.style.display="block";bar.firstChild.style.width="35%";
       try{
         const snap=await getDocs(bkQueryColecao(c,F));
-        dados[c.nm]=bkAplicarFiltro(c.nm,snap.docs.map(d=>({id:d.id,...d.data()})),F);
+        dados[c.nm]=bkFiltrarUnidade(c.nm,bkAplicarFiltro(c.nm,snap.docs.map(d=>({id:d.id,...d.data()})),F));
         if(c.nm==="operadores_acesso")dados[c.nm].forEach(o=>{delete o.senha;});
         BK_COUNTS[c.nm]=dados[c.nm].length;
         row.querySelector(".qt b").textContent=bkFmtN(dados[c.nm].length);
@@ -3727,12 +3779,13 @@ window.gerarBackup=async function(){
       const exc=dados.caminhoes_excluidos.filter(c=>c.tipo!=="parada_sistema");
       const dJ=new Set(),dC=new Set(),dO=new Set();
       const wb=XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb,bkSheet(cam.map(c=>bkLinhaCaminhao(c,calc))),"fCaminhoes");
+      const comUn=(c,r)=>({unidade:getConfig(unidadeDe(c)).nome,...r});
+      XLSX.utils.book_append_sheet(wb,bkSheet(cam.map(c=>comUn(c,bkLinhaCaminhao(c,calc)))),"fCaminhoes");
       XLSX.utils.book_append_sheet(wb,bkSheet(cam.flatMap(bkLinhasEtapas)),"fEtapas");
       XLSX.utils.book_append_sheet(wb,bkSheet(bkLinhasParadas(par)),"fParadas");
       XLSX.utils.book_append_sheet(wb,bkSheet(BK_ETAPAS.map(e=>({...e}))),"dEtapas");
       XLSX.utils.book_append_sheet(wb,bkSheet(exc.map(c=>{
-        const r=bkLinhaCaminhao(c,calc);
+        const r=comUn(c,bkLinhaCaminhao(c,calc));
         r.idOriginal=c.idOriginal||"";r.excluidoMotivo=c.excluidoMotivo||"";r.excluidoPor=c.excluidoPor||"";
         r.excluidoEm=bkSerial(c.excluidoEm?.toDate?c.excluidoEm.toDate():null);
         return r;
@@ -3744,15 +3797,15 @@ window.gerarBackup=async function(){
       const info=[{colecao:"(backup)",documentos:totalDocs,geradoEm:bkSerial(agora),geradoPor:"Administrador",versaoEstrutura:"v1",...pInfo}]
         .concat(Object.keys(porColecao).map(k=>({colecao:k,documentos:porColecao[k],geradoEm:bkSerial(agora),geradoPor:"Administrador",versaoEstrutura:"v1",...pInfo})));
       XLSX.utils.book_append_sheet(wb,bkSheet(info),"_Info");
-      const nome=bkNomeXlsx(F,stamp);
+      const nome=bkNomeXlsx(F,stamp).replace(/\.xlsx$/,bkSufixoUn()+".xlsx");
       XLSX.writeFile(wb,nome);
     }
     if(formatos.includes("json")){
-      const pacote={geradoEm:agora.toISOString(),geradoPor:"Administrador",projeto:"cimento-6163b",versaoEstrutura:"v1",periodo:bkPeriodoLog(F),documentosPorColecao:porColecao,colecoes:bkSerializar(dados)};
-      bkBaixar(JSON.stringify(pacote,null,1),"TMAC_Backup_"+stamp+(F.ativo?"_"+bkSufixoPeriodo(F):"")+".json","application/json");
+      const pacote={geradoEm:agora.toISOString(),geradoPor:"Administrador",projeto:"cimento-6163b",versaoEstrutura:"v1",unidade:BK_UN,periodo:bkPeriodoLog(F),documentosPorColecao:porColecao,colecoes:bkSerializar(dados)};
+      bkBaixar(JSON.stringify(pacote,null,1),"TMAC_Backup_"+stamp+(F.ativo?"_"+bkSufixoPeriodo(F):"")+bkSufixoUn()+".json","application/json");
     }
     try{
-      await addDoc(collection(db,"backups_log"),{geradoEm:Timestamp.fromDate(agora),geradoPor:"Administrador",totalDocs,porColecao,formatos,calculados:calc,periodo:bkPeriodoLog(F)});
+      await addDoc(collection(db,"backups_log"),{geradoEm:Timestamp.fromDate(agora),geradoPor:"Administrador",totalDocs,porColecao,formatos,calculados:calc,periodo:bkPeriodoLog(F),unidade:BK_UN});
     }catch(e){console.error("backups_log (gravação)",e);}
     bkRenderCols();
     bkCarregarHistorico();
@@ -3765,14 +3818,26 @@ window.gerarBackup=async function(){
   }
 };
 // ── Backup diário incremental → OneDrive (File System Access API, Chrome/Edge) ──
-const BD_UNIDADE="Quixere",BD_PASTA="Faturamento_Quixere",BD_SERIE_PADRAO="2026-09-01";
+// Uma pasta por unidade: Faturamento_Quixere e Faturamento_Pecem (cada uma conectada uma vez)
+let BD_UN="quixere",BD_UNIDADE="Quixere",BD_PASTA="Faturamento_Quixere";
+const BD_SERIE_PADRAO_UN={quixere:"2026-09-01",pecem:"2026-12-17"};
+let BD_SERIE_PADRAO=BD_SERIE_PADRAO_UN.quixere;
+const bdChaveRoot=()=>BD_UN==="quixere"?"root":"root_"+BD_UN; // Quixere mantem a chave antiga
+const bdChaveSerie=()=>BD_UN==="quixere"?"tmac_bk_serie":"tmac_bk_serie_"+BD_UN;
+window.bdSetUn=async function(u){
+  if(BK_RODANDO||BD_GERANDO){bkToast("Aguarde o backup terminar.",true);return;}
+  BD_UN=u;const cfg=getConfig(u);BD_UNIDADE=cfg.nomeBackup;BD_PASTA=cfg.pastaBackup;BD_SERIE_PADRAO=BD_SERIE_PADRAO_UN[u];
+  document.querySelectorAll(".bd-useg button").forEach(b=>b.classList.toggle("on",b.dataset.un===u));
+  BD_ROOT=null;BD_PERM=false;BD_SEL=null;BD_ST={};BD_CAD=false;BD_INIT=false;
+  await bdInit();
+};
 let BD_ROOT=null,BD_PERM=false,BD_SEL=null,BD_ST={},BD_CAD=false,BD_VY=null,BD_VM=null,BD_INIT=false,BD_GERANDO=null;
 const bdHoje=()=>bkIsoLocal(bkHojeFtz());
 function bdSomar(dia,n){const[y,m,d]=dia.split("-").map(Number);return bkIsoLocal(new Date(y,m-1,d+n));}
 const bdOntem=()=>bdSomar(bdHoje(),-1);
 const bdInicioDia=dia=>new Date(dia+"T00:00:00-03:00"); // Fortaleza = UTC-3 fixo
 const bdEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function bdSerie(){try{return localStorage.getItem("tmac_bk_serie")||BD_SERIE_PADRAO;}catch(e){return BD_SERIE_PADRAO;}}
+function bdSerie(){try{return localStorage.getItem(bdChaveSerie())||BD_SERIE_PADRAO;}catch(e){return BD_SERIE_PADRAO;}}
 // Guarda a pasta escolhida (handle) no IndexedDB para não precisar escolher de novo
 function bdIDB(){return new Promise((res,rej)=>{const r=indexedDB.open("tmac_backup_diario",1);r.onupgradeneeded=()=>r.result.createObjectStore("handles");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
 async function bdIDBGet(k){const idb=await bdIDB();return new Promise((res,rej)=>{const q=idb.transaction("handles").objectStore("handles").get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error);});}
@@ -3791,10 +3856,10 @@ window.bdEscolherPasta=async function(){
   if(BK_RODANDO)return;
   if(!window.showDirectoryPicker){bkToast("Este navegador não permite gravar em pasta. Use o Chrome ou Edge no computador.",true);return;}
   try{
-    const h=await window.showDirectoryPicker({id:"tmac-faturamento-quixere",mode:"readwrite"});
+    const h=await window.showDirectoryPicker({id:"tmac-faturamento-"+BD_UN,mode:"readwrite"});
     if(h.name!==BD_PASTA&&!confirm('A pasta escolhida se chama "'+h.name+'" e não "'+BD_PASTA+'".\nUsar mesmo assim?'))return;
     BD_ROOT=h;BD_PERM=true;
-    try{await bdIDBSet("root",h);}catch(e){console.warn("Pasta não persistida (será pedida de novo na próxima vez)",e);}
+    try{await bdIDBSet(bdChaveRoot(),h);}catch(e){console.warn("Pasta não persistida (será pedida de novo na próxima vez)",e);}
     bkToast("📁 Pasta conectada: "+h.name);
     await bdCarregarPasta();
   }catch(e){if(!e||e.name!=="AbortError"){console.error(e);bkToast("Não foi possível abrir a pasta: "+(e&&e.message),true);}}
@@ -3850,7 +3915,7 @@ window.bdMes=function(d){BD_VM+=d;if(BD_VM<0){BD_VM=11;BD_VY--;}if(BD_VM>11){BD_
 window.bdClick=function(d){if(BK_RODANDO)return;BD_SEL=BD_SEL===d?null:d;bdRender();};
 window.bdSerieMudou=function(){
   const v=document.getElementById("bd-serie").value;
-  if(v){try{localStorage.setItem("tmac_bk_serie",v);}catch(e){}}
+  if(v){try{localStorage.setItem(bdChaveSerie(),v);}catch(e){}}
   bdCarregarPasta();
 };
 window.bdAcao=function(a){
@@ -3912,7 +3977,7 @@ async function bdCarregarLog(){
   const el=document.getElementById("bd-log");if(!el)return;
   try{
     const snap=await getDocs(query(collection(db,"backups_log"),orderBy("geradoEm","desc"),limit(20)));
-    const its=snap.docs.map(d=>d.data()).filter(r=>r.modo==="diario").slice(0,5);
+    const its=snap.docs.map(d=>d.data()).filter(r=>r.modo==="diario"&&(r.unidade||"Quixere")===BD_UNIDADE).slice(0,5);
     el.innerHTML=its.length?its.map(r=>{
       const dt=r.geradoEm?.toDate?r.geradoEm.toDate().toLocaleString("pt-BR",{timeZone:"America/Fortaleza",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).replace(",",""):"—";
       const ds=r.dias||[];
@@ -3923,7 +3988,7 @@ async function bdCarregarLog(){
 async function bdInit(){
   if(!BD_INIT){
     BD_INIT=true;
-    try{BD_ROOT=await bdIDBGet("root");}catch(e){BD_ROOT=null;}
+    try{BD_ROOT=await bdIDBGet(bdChaveRoot());}catch(e){BD_ROOT=null;}
     const t=bkHojeFtz();BD_VY=t.getFullYear();BD_VM=t.getMonth();
     document.getElementById("bd-serie").value=bdSerie();
   }
@@ -3946,20 +4011,21 @@ async function bdColetarDia(dia){
   const ini=Timestamp.fromDate(bdInicioDia(dia)),fim=Timestamp.fromDate(bdInicioDia(bdSomar(dia,1)));
   const docs=s=>s.docs.map(d=>({id:d.id,...d.data()}));
   // concluídos: pela data do faturamento (mesma âncora do dataRef)
-  const cam=docs(await getDocs(query(collection(db,"caminhoes_rastreio"),where("faturamento.ts",">=",ini),where("faturamento.ts","<",fim)))).filter(c=>c.tipo!=="parada_sistema");
+  const daUn=c=>unidadeDe(c)===BD_UN; // so a unidade da pasta
+  const cam=docs(await getDocs(query(collection(db,"caminhoes_rastreio"),where("faturamento.ts",">=",ini),where("faturamento.ts","<",fim)))).filter(c=>c.tipo!=="parada_sistema"&&daUn(c));
   // paradas: documentos "inicio" do dia + documentos "fim" ligados pelo paradaId
   let pIni;
   try{pIni=docs(await getDocs(query(collection(db,"caminhoes_rastreio"),where("tipo","==","parada_sistema"),where("data","==",dia))));}
   catch(e){console.warn("Consulta de paradas em modo alternativo",e);pIni=docs(await getDocs(query(collection(db,"caminhoes_rastreio"),where("data","==",dia)))).filter(c=>c.tipo==="parada_sistema");}
-  const inicios=pIni.filter(c=>c.subtipo==="inicio"),ids=[...new Set(inicios.map(c=>c.paradaId).filter(Boolean))];
+  const inicios=pIni.filter(c=>c.subtipo==="inicio"&&daUn(c)),ids=[...new Set(inicios.map(c=>c.paradaId).filter(Boolean))];
   let fins=[];
   for(let i=0;i<ids.length;i+=30){
     const r=docs(await getDocs(query(collection(db,"caminhoes_rastreio"),where("paradaId","in",ids.slice(i,i+30)))));
     fins=fins.concat(r.filter(c=>c.subtipo==="fim"));
   }
-  const exc=docs(await getDocs(query(collection(db,"caminhoes_excluidos"),where("excluidoEm",">=",ini),where("excluidoEm","<",fim)))).filter(c=>c.tipo!=="parada_sistema");
-  const jus=docs(await getDocs(query(collection(db,"justificativas"),where("data","==",dia))));
-  const cha=docs(await getDocs(query(collection(db,"chamadas_fila"),where("data","==",dia))));
+  const exc=docs(await getDocs(query(collection(db,"caminhoes_excluidos"),where("excluidoEm",">=",ini),where("excluidoEm","<",fim)))).filter(c=>c.tipo!=="parada_sistema"&&daUn(c));
+  const jus=docs(await getDocs(query(collection(db,"justificativas"),where("data","==",dia)))).filter(daUn);
+  const cha=docs(await getDocs(query(collection(db,"chamadas_fila"),where("data","==",dia)))).filter(daUn);
   return{cam,par:inicios.concat(fins),exc,jus,cha};
 }
 // Esquema fixo (o Power BI combina os arquivos da pasta pelas colunas do primeiro) — dia sem registro sai só com o cabeçalho
@@ -4006,7 +4072,7 @@ async function bdEscrever(dir,nome,blob){
 }
 async function bdGravarCadastros(agora){
   const snap=await getDocs(collection(db,"operadores_acesso"));
-  const ops=snap.docs.map(d=>{const o={id:d.id,...d.data()};delete o.senha;return o;});
+  const ops=snap.docs.map(d=>{const o={id:d.id,...d.data()};delete o.senha;return o;}).filter(o=>unidadesDoOperador(o).includes(BD_UN));
   const dO=new Set(),wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,bkSheet(ops.map(o=>bkAchatar(o,"",{},dO)),dO),"dOperadores");
   XLSX.utils.book_append_sheet(wb,bkSheet(BK_ETAPAS.map(e=>({...e}))),"dEtapas");
@@ -4097,7 +4163,7 @@ window.muIrBackup=()=>{muEl("mu-overlay").classList.remove("show");abrirBackup()
 async function muVerificarBackup(){
   try{
     const snap=await getDocs(query(collection(db,"backups_log"),orderBy("geradoEm","desc"),limit(20)));
-    const r=snap.docs.map(d=>d.data()).find(x=>!x.modo&&!x.periodo&&Array.isArray(x.formatos)&&x.formatos.includes("json"));
+    const r=snap.docs.map(d=>d.data()).find(x=>!x.modo&&!x.periodo&&(!x.unidade||x.unidade==="todas")&&Array.isArray(x.formatos)&&x.formatos.includes("json"));
     const ts=r&&r.geradoEm&&r.geradoEm.toDate?r.geradoEm.toDate():null;
     const fmt=d=>d.toLocaleString("pt-BR",{timeZone:"America/Fortaleza",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
     if(ts&&(Date.now()-ts.getTime())<=MU_JANELA_BK_MS){

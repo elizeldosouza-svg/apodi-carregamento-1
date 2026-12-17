@@ -21,7 +21,7 @@ export const UNIDADES = {
       portaria: "Seguro Segurança",
       triagem: "Reforme Paletes",
       carregamento: "Ambipar",
-      enlonamento: "Sousa Clean",
+      enlonamento: "Renaux", // desde 16/11/2026 (antes: Sousa Clean, ver empresaEnlonamentoEm)
       faturamento: "Apodi"
     },
     cargas: [
@@ -210,4 +210,37 @@ export function cimentosTodos() {
 
 export function subtiposTodos() {
   return [...new Set(LISTA_UNIDADES.flatMap(u => Object.values(getConfig(u).subtiposPorCarga).flat()))];
+}
+
+// -- Empresa do Enlonamento ao longo do tempo ------------------------------
+// Desde 16/11/2026 o Enlonamento das duas unidades e da Renaux.
+// Antes disso, em Quixere, era da Sousa Clean (Pecem nao operava).
+export const TROCA_ENLONAMENTO_ISO = "2026-11-16";
+export const EMPRESA_ENL_ANTERIOR = "Sousa Clean";
+function _isoFortaleza(d) {
+  return d.toLocaleDateString("sv-SE", { timeZone: "America/Fortaleza" });
+}
+function _dataRef(c) {
+  const p = [c && c.enlonamento && c.enlonamento.inicio, c && c.enlonamento && c.enlonamento.fim, c && c.entrada && c.entrada.ts];
+  for (const v of p) {
+    if (!v) continue;
+    const d = typeof v.toDate === "function" ? v.toDate() : new Date(v);
+    if (!isNaN(d.getTime())) return d;
+  }
+  return null;
+}
+// Empresa responsavel pelo Enlonamento de um caminhao (pela data do enlonamento)
+export function empresaEnlonamentoEm(c) {
+  const u = unidadeDe(c);
+  const d = _dataRef(c);
+  const iso = d ? _isoFortaleza(d) : (c && c.data) || null;
+  if (u === "quixere" && iso && iso < TROCA_ENLONAMENTO_ISO) return EMPRESA_ENL_ANTERIOR;
+  return UNIDADES[u].empresas.enlonamento;
+}
+// Nome para titulos e filtros de um periodo ("YYYY-MM-DD"): Renaux, Sousa Clean ou as duas
+export function nomeEnlonamentoPeriodo(ini, fim) {
+  const antes = !ini || ini < TROCA_ENLONAMENTO_ISO;
+  const depois = !fim || fim >= TROCA_ENLONAMENTO_ISO;
+  if (antes && depois) return EMPRESA_ENL_ANTERIOR + " / Renaux";
+  return antes ? EMPRESA_ENL_ANTERIOR : "Renaux";
 }

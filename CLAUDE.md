@@ -37,8 +37,14 @@ Antes do sistema, a operação era gerenciada com papel, planilhas manuais e com
 ### Regras de Negócio de Alto Nível
 - Um veículo **não pode ser registrado duas vezes** com a mesma Placa + AC em processo
 - Veículos que **não concluíram o processo** aparecem no dia atual mesmo após virada de meia-noite
-- O **TMAC limite** é de 2h10min — acima disso, exige justificativa obrigatória
-- **Turnos:** A (23h–07h), B (07h–15h), C (15h–23h)
+- **Duas unidades** no mesmo projeto Firebase: **Quixeré** e **Pecém**, separadas pelo campo `unidade` do registro (sem o campo = Quixeré). Cada operador pertence a uma única unidade; as telas de gestão têm seletor de unidade
+- O **TMAC limite** é por unidade: **Quixeré 130 min (2h10)** e **Pecém 90 min (1h30)** — acima disso, exige justificativa obrigatória. Sempre usar `getConfig(unidadeDe(c)).metas.tmac`, nunca valor fixo
+- **Turnos:** D (07h–19h) e N (19h–07h) a partir de **16/12/2026 07:00**, nas duas unidades. O turno N pertence ao dia em que começa. Registros anteriores continuam A (23h–07h), B (07h–15h), C (15h–23h). Usar sempre `turnos.js`
+- **Enlonamento:** empresa **Renaux** desde **16/11/2026** nas duas unidades; antes disso, Quixeré era **Sousa Clean**. Usar `empresaEnlonamentoEm(c)` / `nomeEnlonamentoPeriodo()` de `unidade.js`
+- **TMF:** Granel e Container contam a partir do **fim do Carregamento** (não têm Enlonamento)
+- **TMFI** (Master): Triagem, Carregamento e Enlonamento — fim da última placa até o início da próxima; meta ≤ 20 min
+- **Pecém:** sem Portaria e sem Big Bag; cimentos CP II F / CP III / CP IV; subtipo Despaletizado
+- **Backup diário:** uma pasta por unidade no OneDrive (`Faturamento_Quixere` / `Faturamento_Pecem`); backup manual permite escolher Todas / Quixeré / Pecém
 - Filtros de **período/data** usam data de **saída** para veículos concluídos e data de **entrada** para em processo
 - Filtros de **turno, carga e cimento** usam sempre a data/hora de **entrada**
 - O token de autenticação Admin expira em **8 horas**
@@ -198,7 +204,10 @@ apodi-carregamento-1/
 ├── justificativas.html  # Registro e consulta de justificativas
 ├── placas.html          # Histórico por placa/veículo
 ├── admin.html           # Painel administrativo com autenticação
-├── senha.html           # Painel de chamada para TV (motoristas)
+├── senha.html           # Painel de chamada para TV (motoristas) — Pecém: /senha?unidade=pecem
+├── unidade.js           # Config por unidade (metas, empresas, cimentos), filtros e seletor de unidade, empresa do Enlonamento por data
+├── turnos.js            # Turnos D/N (desde 16/12/2026) e A/B/C legados: turnoDe, diaDoTurno, turnosDoPeriodo
+├── auth-tela.js         # Login de operador por tela (operador ligado a uma unidade)
 ├── editor_visual.html   # Editor WYSIWYG de telas
 └── vercel.json          # Configuração de rotas do Vercel
 ```
@@ -724,7 +733,9 @@ Sistema web de rastreio logístico para fábrica de cimento. **Zero backend pró
 2. Filtro de período para concluídos usa **data de saída**; para em processo usa **data de entrada**
 3. Filtros de turno/carga/cimento usam sempre **data de entrada**
 4. Veículo em processo de dia anterior sempre aparece no filtro "Hoje"
-5. TMAC > 2h10 exige justificativa no módulo de Justificativas
+5. TMAC acima da meta da unidade (Quixeré 2h10, Pecém 1h30) exige justificativa no módulo de Justificativas
+6. Turnos D/N desde 16/12/2026 07:00; antes, A/B/C — sempre via `turnos.js`
+7. Registro sem `unidade` = Quixeré; telas filtram por `filtrarPorUnidade`
 
 ### Decisões Arquiteturais Relevantes
 | Decisão | Motivo |
@@ -768,4 +779,4 @@ https://apodi-carregamento.vercel.app/editor
 
 ---
 
-*Documento gerado em 01/06/2026 · Versão 1.0 · Apodi Cimentos · Sistema de Rastreio de Carregamento*
+*Documento gerado em 01/06/2026 · Atualizado em 17/12/2026 (unidade Pecém, turnos D/N, Renaux) · Versão 1.1 · Apodi Cimentos · Sistema de Rastreio de Carregamento*

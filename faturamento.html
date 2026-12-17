@@ -892,7 +892,7 @@ function baRenderResultados(list){
   el.innerHTML=list.map(c=>{
     const pos=ordem.indexOf(c.id)+1;
     const ms=Date.now()-baEntradaMs(c);
-    const tm=baEntradaMs(c)?`<span class="ba-tm${ms>130*60000?" al":""}">⏱ ${fatfDurStr(ms)}</span>`:"";
+    const tm=baEntradaMs(c)?`<span class="ba-tm${ms>getConfig(unidadeDe(c)).metas.tmac?" al":""}">⏱ ${fatfDurStr(ms)}</span>`:"";
     const cim=c.tipoCimento||c.tipoCimentoLabel||"";
     const tp=FATF_CARGA_LB[c.tipoCarga]||c.tipoCarga||"-";
     const op=c.entrada?.operador||"-";

@@ -1127,7 +1127,7 @@ window.render=()=>{
       <td>${tml!=null?`<span class="tmac-cell" style="color:#38bdf8">${durStr(tml)}</span>`:`<span class="tmac-cell w">—</span>`}</td>
       <td>${tma!=null?`<span class="tmac-cell" style="color:var(--tm)">${durStr(tma)}</span>`:`<span class="tmac-cell w">—</span>`}</td>
       <td>${tmf!=null?`<span class="tmac-cell" style="color:#c084fc">${durStr(tmf)}</span>`:`<span class="tmac-cell w">—</span>`}</td>
-      <td>${tmac!=null?`<span class="tmac-cell" style="color:${tmac>130*60*1000?'var(--rd)':'var(--gr)'}">${durStr(tmac)}</span>`:`<span class="tmac-cell w">${incompleto?"não concluído":"em processo"}</span>`}</td>
+      <td>${tmac!=null?`<span class="tmac-cell" style="color:${tmac>getConfig(unidadeDe(c)).metas.tmac?'var(--rd)':'var(--gr)'}">${durStr(tmac)}</span>`:`<span class="tmac-cell w">${incompleto?"não concluído":"em processo"}</span>`}</td>
       <td style="text-align:center;font-size:16px">${statusFinal(c)}</td>
     </tr>`;
   }).join("");
@@ -1155,7 +1155,7 @@ window.render=()=>{
       <div class="crd-grid">${etapas}</div>
       ${sa?`<div style="font-size:11px;color:var(--gr);margin-top:8px;font-weight:700">🧾 Saída: ${fmtT(sa)}</div>`:""}
       <div class="crd-tmac">
-        <div><div class="el">⏱️ TMAC</div><div class="ei ${tmac!=null?"":"w"}" style="${tmac!=null?`color:${tmac>130*60*1000?'var(--rd)':'var(--gr)'}`:''}"> ${tmac!=null?durStr(tmac):"em processo"}</div></div>
+        <div><div class="el">⏱️ TMAC</div><div class="ei ${tmac!=null?"":"w"}" style="${tmac!=null?`color:${tmac>getConfig(unidadeDe(c)).metas.tmac?'var(--rd)':'var(--gr)'}`:''}"> ${tmac!=null?durStr(tmac):"em processo"}</div></div>
       </div>
     </div>`;
   }).join("");
@@ -1227,7 +1227,7 @@ function buildRelRows(list){
     const enI=getTS(c,"enlonamento","inicio"),enF=getTS(c,"enlonamento","fim");
     const sa=getTS(c,"faturamento","ts");
     const tmacMs=sa&&en?sa-en:en?Date.now()-en:null;
-    const over=tmacMs&&tmacMs>LIMITE_MS;
+    const over=tmacMs&&tmacMs>getConfig(unidadeDe(c)).metas.tmac;
     const tml=calcTML(c),tma=calcTMA(c),tmf=calcTMF(c);
     const durPt=ptI&&ptF?durStr(ptF-ptI):"";
     const durTrg=trI&&trF?durStr(trF-trI):"";
@@ -1310,7 +1310,7 @@ window.exportarPDFMaster=()=>{
     const caI=getTS(c,"carregamento","inicio"),caF=getTS(c,"carregamento","fim");
     const enI=getTS(c,"enlonamento","inicio"),enF=getTS(c,"enlonamento","fim");
     const tmacMs=sa&&en?sa-en:en?Date.now()-en:null;
-    const over=tmacMs&&tmacMs>LIMITE_MS;
+    const over=tmacMs&&tmacMs>getConfig(unidadeDe(c)).metas.tmac;
     const bg=i%2===1?"#f5f8ff":"#fff";
     const td=(v,ex="")=>"<td style='padding:4px 5px;border:1px solid #ccc;font-size:7.5pt;"+ex+"'>"+(v||"")+"</td>";
     return "<tr style='background:"+bg+"'>"
