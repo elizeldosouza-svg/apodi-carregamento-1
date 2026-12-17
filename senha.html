@@ -125,6 +125,10 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 
 .fila-bloco{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
 .fila-bloco+.fila-bloco{border-top:1px solid var(--bd)}
+.un-tv{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;text-transform:uppercase;padding:6px 18px;border-radius:24px;border:2px solid;white-space:nowrap}
+.un-tv:empty{display:none}
+.un-tv.u-quixere{color:#00d4ff;border-color:rgba(0,212,255,.55);background:rgba(0,212,255,.1)}
+.un-tv.u-pecem{color:#a78bfa;border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.12)}
 
 .fila-head{padding:9px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0}
 .fh-granel{background:linear-gradient(90deg,rgba(251,146,60,.22),rgba(251,146,60,.04));border-bottom:2px solid var(--or)}
@@ -236,6 +240,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
       <div style="font-size:9px;color:var(--t2);letter-spacing:2px;text-transform:uppercase;margin-top:1px">Painel de Chamada de Veículos</div>
     </div>
   </div>
+  <div class="un-tv" id="un-tv"></div>
   <div class="live-pill"><div class="dot"></div><span class="lp-txt">Ao Vivo</span></div>
   <div class="clock-wrap">
     <div class="clock" id="clock">00:00:00</div>
@@ -322,7 +327,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
       <div class="fila-body" id="list-ensacado"><div class="fila-scroll"><div class="fila-empty">Fila vazia</div></div></div>
     </div>
     <!-- BIG BAG -->
-    <div class="fila-bloco">
+    <div class="fila-bloco" id="bloco-bigbag">
       <div class="fila-head fh-bigbag">
         <span class="fila-ic fila-ic-bigbag"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjAwIDI0MCIgcm9sZT0iaW1nIj4KPHRpdGxlPkJpZyBiYWc8L3RpdGxlPgo8ZGVzYz5JbHVzdHJhw6fDo28gZGUgdW0gYmlnIGJhZyBicmFuY28gY29tIGFsw6dhczwvZGVzYz4KPCEtLSBBbMOnYXMgLS0+CjxyZWN0IHg9IjU1IiB5PSIxNSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI2RkZDhkMCIgc3Ryb2tlPSIjYmJiOGIwIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSIxMjciIHk9IjE1IiB3aWR0aD0iMTgiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZGRkOGQwIiBzdHJva2U9IiNiYmI4YjAiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjwhLS0gQWJlcnR1cmEgYWzDp2FzIChsb29wcykgLS0+CjxyZWN0IHg9IjUzIiB5PSI4IiB3aWR0aD0iMjIiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNiYmI4YjAiIHN0cm9rZS13aWR0aD0iMyIvPgo8cmVjdCB4PSIxMjUiIHk9IjgiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JiYjhiMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjwhLS0gQ29ycG8gcHJpbmNpcGFsIC0tPgo8cmVjdCB4PSIyMCIgeT0iNDgiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTY1IiByeD0iNiIgZmlsbD0iI2U4ZTRkZSIvPgo8IS0tIEZhY2UgZnJvbnRhbCBtYWlzIGNsYXJhIC0tPgo8cmVjdCB4PSIyNSIgeT0iNTMiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTU1IiByeD0iNCIgZmlsbD0iI2YwZWNlNiIvPgo8IS0tIENvc3R1cmFzIHZlcnRpY2FpcyAtLT4KPGxpbmUgeDE9IjM1IiB5MT0iNTMiIHgyPSIzNSIgeTI9IjIwOCIgc3Ryb2tlPSIjZDBjY2M2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIi8+CjxsaW5lIHgxPSIxNjUiIHkxPSI1MyIgeDI9IjE2NSIgeTI9IjIwOCIgc3Ryb2tlPSIjZDBjY2M2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIi8+CjwhLS0gQ29zdHVyYXMgaG9yaXpvbnRhaXMgLS0+CjxsaW5lIHgxPSIyNSIgeTE9IjEwMCIgeDI9IjE3NSIgeTI9IjEwMCIgc3Ryb2tlPSIjZDBjY2M2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIi8+CjxsaW5lIHgxPSIyNSIgeTE9IjE2MCIgeDI9IjE3NSIgeTI9IjE2MCIgc3Ryb2tlPSIjZDBjY2M2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIi8+CjwhLS0gUmVmb3LDp28gdG9wbyAtLT4KPHJlY3QgeD0iMjAiIHk9IjQ4IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE0IiByeD0iNCIgZmlsbD0iI2Q4ZDRjZSIvPgo8IS0tIFJlZm9yw6dvIGJhc2UgLS0+CjxyZWN0IHg9IjIwIiB5PSIyMDAiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTMiIHJ4PSI0IiBmaWxsPSIjZDBjY2M2Ii8+CjwhLS0gUmVmb3LDp28gY2FudG9zIC0tPgo8cmVjdCB4PSIyMCIgeT0iNDgiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNjUiIHJ4PSI0IiBmaWxsPSIjZDhkNGNlIi8+CjxyZWN0IHg9IjE2NCIgeT0iNDgiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNjUiIHJ4PSI0IiBmaWxsPSIjZDhkNGNlIi8+CjwhLS0gVGV4dG8gQklHIEJBRyAtLT4KPHRleHQgeD0iMTAwIiB5PSIxMzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNhOGE0OWUiIGxldHRlci1zcGFjaW5nPSIxIj5CSUcgQkFHPC90ZXh0Pgo8dGV4dCB4PSIxMDAiIHk9IjE1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZpbGw9IiNiOGI0YWUiPjEwMDAga2c8L3RleHQ+CjwhLS0gU29tYnJhIGJhc2UgLS0+CjxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMTgiIHJ4PSI3OCIgcnk9IjciIGZpbGw9IiNjMGJjYjYiIG9wYWNpdHk9IjAuNSIvPgo8L3N2Zz4K" alt="Big Bag"></span>
         <div class="fila-titulo">Big Bag</div>
@@ -371,20 +376,32 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 
 <!-- BOTTOM -->
 <div class="bottom">
-  <div class="bt-info">Sistema de chamada — Fábrica Apodi Cimentos</div>
+  <div class="bt-info" id="bt-info">Sistema de chamada — Fábrica Apodi Cimentos</div>
   <div class="bt-div"></div>
   <div class="bt-val">Total: <b class="c-ye" id="bt-tot">0</b></div>
   <div class="bt-div"></div>
   <div class="bt-val">Granel: <b class="c-or" id="bt-g">0</b></div>
   <div class="bt-div"></div>
   <div class="bt-val">Ensacado: <b class="c-bl" id="bt-e">0</b></div>
-  <div class="bt-div"></div>
-  <div class="bt-val">Big Bag: <b class="c-gr" id="bt-b">0</b></div>
+  <div class="bt-div" id="bt-div-b"></div>
+  <div class="bt-val" id="bt-val-b">Big Bag: <b class="c-gr" id="bt-b">0</b></div>
 </div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
 import{getFirestore,collection,onSnapshot}from"https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+import{unidadeDaURL,getConfig,unidadeDe,filtrarPorUnidade,canalTV}from"./unidade.js";
+// Unidade da TV pela URL: /senha = Quixere (padrao) e /senha?unidade=pecem = Pecem
+const UNIDADE=unidadeDaURL();
+const CFG_UN=getConfig(UNIDADE);
+(function aplicarUnidadeTV(){
+  const el=document.getElementById("un-tv");
+  if(el){el.className="un-tv u-"+CFG_UN.id;el.textContent="📍 "+CFG_UN.nome;}
+  document.title="Painel de Chamada — TV · "+CFG_UN.nome;
+  const bi=document.getElementById("bt-info");if(bi)bi.textContent="Sistema de chamada — Fábrica Apodi Cimentos · "+CFG_UN.nome;
+  const temBB=CFG_UN.cargas.some(c=>c.id==="bigbag");
+  ["bloco-bigbag","bt-div-b","bt-val-b"].forEach(id=>{const x=document.getElementById(id);if(x)x.style.display=temBB?"":"none";});
+})();
 const app=initializeApp({apiKey:"AIzaSyCMacFP0kGkgOTCqdWzf6Y65LN2q4tw28Y",authDomain:"cimento-6163b.firebaseapp.com",projectId:"cimento-6163b",storageBucket:"cimento-6163b.firebasestorage.app",messagingSenderId:"773785464621",appId:"1:773785464621:web:02dc9de04a7e2af231ada4"});
 const db=getFirestore(app);
 
@@ -477,7 +494,7 @@ window.ativarSom=()=>{
 };
 
 // ── BroadcastChannel: recebe chamadas do posto1 (mesmo computador, mesma origem) ──
-const BC=new BroadcastChannel("tmac_chamada");
+const BC=new BroadcastChannel(canalTV(UNIDADE)); // canal da unidade: tmac_chamada (Quixere) ou tmac_chamada_pecem
 BC.onmessage=(ev)=>{
   const msg=ev.data;
   if(!msg)return;
@@ -528,7 +545,7 @@ onSnapshot(collection(db,"caminhoes_rastreio"),snap=>{
   const hj=hoje();
   const allDocs=snap.docs.map(d=>({id:d.id,...d.data()}));
   rastreioPorId=Object.fromEntries(allDocs.map(c=>[c.id,c]));
-  const all=allDocs
+  const all=filtrarPorUnidade(allDocs,UNIDADE)
     .filter(c=>c.data<=hj&&c.setorAtual==="posto1"&&!c.posto1Confirmado)
     .sort((a,b)=>(a.criadoEm?.toDate?.()?.getTime()||0)-(b.criadoEm?.toDate?.()?.getTime()||0));
   idsAtivosPosto1=new Set(all.map(c=>c.id));
@@ -545,6 +562,7 @@ onSnapshot(collection(db,"chamadas_fila"),snap=>{
   const hj=hoje();
   const docs=snap.docs.map(d=>({id:d.id,...d.data()}))
     .filter(c=>{
+      if(unidadeDe(c)!==UNIDADE)return false; // chamada de outra unidade nao aparece nesta TV
       if(c.status!=="chamado")return false; // só considera chamadas ainda em aberto (ignora resolvidas/excluídas)
       // Segunda camada de segurança, permanente: só é válida se o veículo ainda está
       // mesmo esperando no Posto 1 agora — auto-corrige qualquer resíduo sozinho,
@@ -607,7 +625,7 @@ onSnapshot(collection(db,"justificativas"),snap=>{
   const dois_h=Date.now()-2*60*60*1000;
   // Fecha overlay se estava aberto e chegou justificativa nova
   const novos=snap.docs.map(d=>({id:d.id,...d.data()}))
-    .filter(c=>c.data===hj&&c.tipo==="nao_compareceu");
+    .filter(c=>c.data===hj&&c.tipo==="nao_compareceu"&&unidadeDe(c)===UNIDADE);
   
   // Atualiza lista de ausentes (últimas 2h)
   ausentes=novos.filter(c=>{
