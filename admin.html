@@ -2344,7 +2344,7 @@ window.doLogout=()=>{
 function iniciar(){
   calInit();
   onSnapshot(query(collection(db,"caminhoes_rastreio"),orderBy("criadoEm","desc")),snap=>{
-    RAW_ADM=snap.docs.map(d=>({id:d.id,...d.data()}));
+    RAW_ADM=snap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.tipo!=="parada_sistema"); // paradas ficam so na secao Paradas
     ALL=filtrarPorUnidade(RAW_ADM,MUN);
     document.getElementById("ld").style.display="none";
     document.getElementById("tbl").style.display="block";
