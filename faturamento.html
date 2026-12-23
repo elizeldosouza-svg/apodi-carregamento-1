@@ -1059,16 +1059,11 @@ function buildRegistrosRel(){
     if(MFCIMENTO!=="todos"&&(c.tipoCimento||c.tipoCimentoLabel)!==MFCIMENTO)return false;
     const ft=c.faturamento?.ts?.toDate?.();
     if(!ft)return false;
-    if(MT==="A"||MT==="N"){
-      // Turnos que cruzam a meia-noite: compara pela data "efetiva" do turno.
-      // A (ate 16/12): 23:00-23:59 pertence ao Turno A do dia SEGUINTE.
-      // N (desde 16/12): 00:00-06:59 pertence ao Turno N do dia ANTERIOR.
-      if(getTurno(ft)!==MT)return false;
-      let dataEfetiva=c.data;
-      if((MT==="A"&&ft.getHours()>=23)||(MT==="N"&&ft.getHours()<7))dataEfetiva=isoDiaDoTurno(ft);
-      return dataEfetiva>=dataIniVal&&dataEfetiva<=dataFimVal;
-    }
-    if(!c.data||c.data<dataIniVal||c.data>dataFimVal)return false;
+    // Período pela data do FATURAMENTO (não pela entrada no Posto 1).
+    // Turnos que cruzam a meia-noite (N e A) usam o dia a que o turno pertence.
+    const p2=n=>String(n).padStart(2,"0");
+    const diaRef=MT==="geral"?ft.getFullYear()+"-"+p2(ft.getMonth()+1)+"-"+p2(ft.getDate()):isoDiaDoTurno(ft);
+    if(diaRef<dataIniVal||diaRef>dataFimVal)return false;
     if(MT==="geral"){
       const min=ft.getHours()*60+ft.getMinutes();
       return min>=iniMin&&min<=fimMin;

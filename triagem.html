@@ -543,9 +543,13 @@ function buildRegistrosRel(){
   const [hfH,hfM]=hFim.split(":").map(Number);
   const iniMin=hiH*60+hiM,fimMin=hfH*60+hfM;
   let r=HD_REL.filter(c=>{
-    if(!c.data||c.data<dataIniVal||c.data>dataFimVal)return false;
     const fim=c.triagem?.fim?.toDate?.();
     if(!fim)return false;
+    // Período pela data do FIM da etapa (não pela entrada no Posto 1).
+    // Turnos que cruzam a meia-noite (N e A) usam o dia a que o turno pertence.
+    const p2=n=>String(n).padStart(2,"0");
+    const diaRef=MT.size===0?fim.getFullYear()+"-"+p2(fim.getMonth()+1)+"-"+p2(fim.getDate()):isoDiaDoTurno(fim);
+    if(diaRef<dataIniVal||diaRef>dataFimVal)return false;
     const operador=c.triagem?.operadorFim||c.triagem?.operadorInicio;
     if(MOP.size&&!MOP.has(operador))return false;
     if(MC.size&&!MC.has(c.tipoCarga))return false;
