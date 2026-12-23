@@ -800,7 +800,9 @@ function renderFilaFat(){
   const el=document.getElementById("fatf-list");
   const cntEl=document.getElementById("fatf-count");
   if(!el)return;
-  const fila=HD.filter(c=>c.setorAtual==="faturamento_aguardando").sort((a,b)=>{
+  // Granel e Container nao tem Enlonamento: entram na fila ao fim do Carregamento
+  const semEnl=c=>c.tipoCarga==="granel"||c.subtipoCarga==="Granel"||c.subtipoCarga==="Container";
+  const fila=HD.filter(c=>c.setorAtual==="faturamento_aguardando"||(c.setorAtual==="carregamento_fim"&&semEnl(c))).sort((a,b)=>{
     const ta=fatfEnlOuCarFim(a)?.getTime()||0;
     const tb=fatfEnlOuCarFim(b)?.getTime()||0;
     return ta-tb;

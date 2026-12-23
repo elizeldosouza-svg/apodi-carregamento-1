@@ -328,7 +328,7 @@ body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,sa
       <button class="btn-chegou" onclick="confirmarChegada()">✓ Chegou</button>
     </div>
     <div style="display:none;margin-bottom:6px" id="btn-excluir-atual-wrap">
-      <button onclick="abrirModalExcluir(CHAMADO_ATUAL&&CHAMADO_ATUAL.id)" style="width:100%;padding:8px;border:1.5px dashed rgba(122,175,204,.3);border-radius:10px;background:transparent;color:var(--t3);font-size:10.5px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.4px">🗑 Excluir esta AC</button>
+      <button onclick="excluirChamadoAtual()" style="width:100%;padding:8px;border:1.5px dashed rgba(122,175,204,.3);border-radius:10px;background:transparent;color:var(--t3);font-size:10.5px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.4px">🗑 Excluir esta AC</button>
     </div>
     <div style="display:none;margin-bottom:6px" id="btn-cancelar-wrap">
       <button onclick="cancelarChamada()" style="width:100%;padding:9px;border:1.5px solid rgba(255,208,0,.35);border-radius:10px;background:rgba(255,208,0,.06);color:#ffd000;font-size:12px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.4px">⏹ Cancelar Chamada</button>
@@ -1047,6 +1047,8 @@ window.cancelarChamada=async()=>{
 
 // ── Exclusão de AC (soft-delete) ──
 let EX_ALVO=null,EX_MOT_SEL=null;
+// Botao do quadro do veiculo chamado: CHAMADO_ATUAL fica dentro do modulo, por isso a funcao no window
+window.excluirChamadoAtual=()=>{if(CHAMADO_ATUAL)abrirModalExcluir(CHAMADO_ATUAL.id);};
 window.abrirModalExcluir=(id)=>{
   const alvo=(CHAMADO_ATUAL&&CHAMADO_ATUAL.id===id)?CHAMADO_ATUAL:FILA.find(c=>c.id===id);
   if(!alvo)return;
