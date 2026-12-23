@@ -132,7 +132,26 @@ export function unidadesDoOperador(op) {
 
 const CHAVE_GESTAO = "tmac_unidade_gestao";
 
+// Link direto: ?unidade=pecem (ou quixere / todas) abre a tela de gestao nessa unidade e guarda a escolha
+function unidadeGestaoDaURL() {
+  try {
+    const v = (new URLSearchParams(location.search).get("unidade") || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+    if (v === "todas" || ehUnidadeValida(v)) return v;
+  } catch (ignore) {}
+  return null;
+}
+let URL_GESTAO_LIDA = false;
+
 export function getUnidadeGestao() {
+  if (!URL_GESTAO_LIDA) {
+    URL_GESTAO_LIDA = true;
+    const daURL = unidadeGestaoDaURL();
+    if (daURL) {
+      try { localStorage.setItem(CHAVE_GESTAO, daURL); } catch (ignore) {}
+      return daURL;
+    }
+  }
   try {
     const v = localStorage.getItem(CHAVE_GESTAO);
     if (v === "todas" || ehUnidadeValida(v)) return v;
